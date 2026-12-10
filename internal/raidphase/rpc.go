@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"strconv"
 	"sync/atomic"
@@ -28,15 +28,11 @@ type RPC struct {
 }
 
 func NewRPC(endpoint string, verify func(context.Context) error, transport http.RoundTripper) (*RPC, error) {
-	u, err := url.Parse(endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("invalid SDK endpoint: %w", err)
+	if verify == nil {
+		return nil, fmt.Errorf("SDK RPC requires an ownership verifier")
 	}
-	ip := net.ParseIP(u.Hostname())
-	port, portErr := strconv.Atoi(u.Port())
-	if verify == nil || u.Scheme != "http" || ip == nil || !ip.IsLoopback() || portErr != nil || port < 1 || port > 65535 ||
-		u.Path != "/rpc" || u.RawPath != "" || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || u.User != nil || u.Opaque != "" {
-		return nil, fmt.Errorf("SDK RPC requires a numeric loopback /rpc endpoint, explicit port and ownership verifier")
+	if _, err := rpcTarget(endpoint); err != nil {
+		return nil, err
 	}
 	if transport == nil {
 		transport = &http.Transport{MaxIdleConnsPerHost: 10, IdleConnTimeout: 30 * time.Second, ResponseHeaderTimeout: 15 * time.Second}
@@ -45,6 +41,20 @@ func NewRPC(endpoint string, verify func(context.Context) error, transport http.
 		Transport:     transport,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}}, nil
+}
+
+func rpcTarget(endpoint string) (netip.AddrPort, error) {
+	u, err := url.Parse(endpoint)
+	if err != nil {
+		return netip.AddrPort{}, fmt.Errorf("invalid SDK endpoint: %w", err)
+	}
+	ip, ipErr := netip.ParseAddr(u.Hostname())
+	port, portErr := strconv.Atoi(u.Port())
+	if u.Scheme != "http" || ipErr != nil || !ip.IsLoopback() || ip.Zone() != "" || portErr != nil || port < 1 || port > 65535 ||
+		u.Path != "/rpc" || u.RawPath != "" || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || u.User != nil || u.Opaque != "" {
+		return netip.AddrPort{}, fmt.Errorf("SDK RPC requires a numeric loopback /rpc endpoint and explicit port")
+	}
+	return netip.AddrPortFrom(ip.Unmap(), uint16(port)), nil
 }
 
 func (r *RPC) CloseIdleConnections() { r.client.CloseIdleConnections() }

@@ -105,6 +105,12 @@ callbacks. Its phase-owned helper cache reduces request code bytes by 45–48%
 in offline 10/40-actor fixtures while preserving RPC counts and cleanup. Python
 remains the default live coordinator; no running actor is adopted by this work.
 
+The Go transport now also provides `NewOwnedRPC` with native Windows process and
+IPv4/IPv6 listener verification, pinning the exact selected registry owner for
+the client's lifetime. `azphase verify` exposes the same read-only check without
+contacting RPC or adopting a controller. Test-process/listener checks establish
+the OS boundary; native raid pacing and live adoption remain separate evidence.
+
 ## Gameplay learning from retained runs
 
 Recorded gameplay lessons and the v26 raid policy are documented in

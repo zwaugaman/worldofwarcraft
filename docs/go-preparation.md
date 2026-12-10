@@ -54,8 +54,9 @@ Pass an `Evaluate` function that preserves routing and verification, or use
 constructor requires a verifier and a numeric loopback HTTP `/rpc` URL with an
 explicit port. The verifier must check the chosen realm's recorded process
 identity and native TCP listener ownership within the supplied context. It runs
-before a request and again before accepting a reply. This callback is a required
-integration boundary, not a native verifier implemented by the Go package.
+before a request and again before accepting a reply. Windows callers can use
+`NewOwnedRPC(ctx, registry, service, endpoint, transport)` to install the package's
+native verifier instead of supplying their own callback.
 
 The default HTTP transport uses no proxy. Redirects and application retries are
 disabled; a lost mutation reply remains a failure requiring token-owned cleanup.
@@ -80,10 +81,52 @@ completion, lost replies and asynchronous task errors. These are SDK glue checks
 not native gameplay evidence. Default Python routing is unchanged, and no live
 realm or another owner's controller is needed for these checks.
 
+## Verify an explicit Windows SDK endpoint
+
+```powershell
+./var/local/tools/go/bin/go.exe run ./cmd/azphase verify C:/path/to/owned-realm/processes.json scenario-raid http://127.0.0.1:12345/rpc
+```
+
+`verify` reads the selected process record and Windows state without sending
+RPCs, opening a connection or controlling any process. Success reports the exact
+record and endpoint with `verified: true`; exit one reports a refusal, while exit
+two reports invalid usage/output. It neither discovers an endpoint nor transfers
+ownership of the actors or their controller. This is a current observation, not
+a promise that a future request will reach the same process.
+
+`NewEndpointVerifier` pins the registry path, service, endpoint and exact
+`{pid, created, exe}` record. `NewOwnedRPC` repeats its check before every request
+and before accepting the response. Registry reads bracket each native check;
+changing other registry entries is allowed, while replacing the selected owner
+requires constructing a new verifier. A lost owner is never silently adopted.
+
+The native check holds a query/synchronize handle to the recorded process,
+compares its executable and exact creation FILETIME, reads the matching IPv4 or
+IPv6 listener table, and verifies that the process is still running. Matching
+wildcard listeners are included; conflicting matching PIDs are refused rather
+than resolved by table order. The implementation uses Windows
+[GetProcessTimes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes)
+and [GetExtendedTcpTable](https://learn.microsoft.com/en-us/windows/win32/api/iphlpapi/nf-iphlpapi-getextendedtcptable),
+without a PowerShell/netstat child process.
+
+Creation timestamps remain exact integers above float64 precision. UTF-8 and
+BOM-marked UTF-8/UTF-16 registries are supported. Legacy `started`-only records
+are refused; no approximate timestamp tolerance establishes a native owner.
+Transient permission/sharing denials retry only the read within a two-second
+verification budget or a shorter caller deadline. Missing records, malformed
+JSON, changed identities and foreign listeners are explicit failures. Deadlines
+are checked around synchronous file/Windows calls; they do not interrupt a
+blocked operating-system call. Native verification is refused on other systems.
+
+Tests verify only the test's own Windows process and temporary IPv4/IPv6
+listeners. A small local HTTP fixture uses the real RPC handler to confirm that
+owner changes and a closed listener prevent later requests. Byte fixtures cover
+ambiguous/truncated native tables; virtual time covers retry deadlines. These
+checks establish native OS ownership and SDK glue, not native WoW gameplay.
+
 ## Replay a preparation receipt
 
-Builds discover `cmd/azphase` automatically. The command currently exposes only
-read-only replay:
+Builds discover `cmd/azphase` automatically. Replay is also read-only:
 
 ```powershell
 ./var/local/tools/go/bin/go.exe run ./cmd/azphase replay path/to/rest-cleanup.json
@@ -140,7 +183,8 @@ fewer wipes or a measured runtime improvement. Reproduce with
 python -X utf8 -m unittest discover -s scripts -p 'test_raid_phase_trace.py'
 ```
 
-The Windows source check includes the package and command. Live Go adoption
-still needs integration of the existing native process/realm verifier and an
-explicit owner-controlled handoff. Native pacing and survival claims require
-an owned run.
+The Windows source check includes the package and command. The Go transport now
+provides native endpoint verification; default Python routing remains in place.
+Live Go adoption still requires an explicit owner-controlled handoff, preserving
+the actor/controller checkpoint. Native pacing and survival claims require an
+owned run.

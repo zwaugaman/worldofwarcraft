@@ -117,3 +117,10 @@ engine fixtures this cuts request code bytes by 45–48% across 10/40 actors wit
 the same 44/164 RPCs. The RPC adapter requires process/listener verifier callbacks,
 refuses redirects and never automatically retries mutations. Default Python
 routing stays in place; these checks do not establish native raid improvement.
+
+`NewOwnedRPC` now supplies that verifier on Windows, using the exact recorded
+creation FILETIME and executable plus native IPv4/IPv6 listener ownership.
+The selected identity stays pinned across requests, preventing a replaced SDK
+from being silently adopted. Permission/sharing retries apply only to reads
+within the verification deadline. `azphase verify` checks an explicit endpoint
+without RPC traffic; passing it does not authorize a controller handoff.
