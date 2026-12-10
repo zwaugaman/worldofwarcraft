@@ -46,7 +46,7 @@ try {
                 # Keep test executables with the checkout's other build outputs.
                 $env:GOTMPDIR = Join-Path $PSScriptRoot "$checkOutput/tmp"
                 New-Item -ItemType Directory -Path $env:GOTMPDIR -Force | Out-Null
-                Invoke-WindowsGo -Arguments (@('test', '-p', '2', '-timeout', '5m', './azsdk/...', './world', './gamelog', './runfiles/...', './trajectory', './internal/bench/account', './internal/bench/loadout', './internal/bench/monitor', './scripts/raidpolicy') + $buildPackages)
+                Invoke-WindowsGo -Arguments (@('test', '-p', '2', '-timeout', '5m', './azsdk/...', './world', './gamelog', './runfiles/...', './trajectory', './internal/bench/account', './internal/bench/loadout', './internal/bench/monitor', './internal/raidphase', './scripts/raidpolicy') + $buildPackages)
             } finally {
                 $env:GOTMPDIR = $previousGoTmp
             }

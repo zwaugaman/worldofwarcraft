@@ -1,0 +1,140 @@
+{
+  "fixture_qualification": "Synthetic replies captured from production Python prepare_phase. Frames grouped by actor; each actor response order is retained. No native gameplay is claimed.",
+  "replay": {
+    "version": 1,
+    "owner": "parityowner",
+    "phase": "parity",
+    "game_budget_s": 20,
+    "characters": [
+      "Actor00",
+      "Actor01"
+    ],
+    "frames": [
+      {
+        "character": "Actor00",
+        "operation": "start",
+        "response": {
+          "task_id": 1,
+          "started_ms": 0,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor00",
+        "operation": "sample",
+        "response": {
+          "owned": true,
+          "state": {
+            "owner": "parityowner",
+            "done": true
+          },
+          "tasks": [],
+          "task_id": 1,
+          "now_ms": 1000,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor00",
+        "operation": "sample",
+        "response": {
+          "owned": true,
+          "state": {
+            "owner": "parityowner",
+            "done": true
+          },
+          "tasks": [],
+          "task_id": 1,
+          "now_ms": 2000,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor00",
+        "operation": "stop",
+        "response": {
+          "owner": "parityowner",
+          "stopped": true,
+          "task_ids": [
+            1
+          ]
+        }
+      },
+      {
+        "character": "Actor01",
+        "operation": "start",
+        "response": {
+          "task_id": 2,
+          "started_ms": 0,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor01",
+        "operation": "sample",
+        "response": {
+          "owned": true,
+          "state": {
+            "owner": "parityowner",
+            "done": false
+          },
+          "tasks": [],
+          "task_id": 2,
+          "now_ms": 1000,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor01",
+        "operation": "sample",
+        "response": {
+          "owned": true,
+          "state": {
+            "owner": "parityowner",
+            "done": false
+          },
+          "tasks": [],
+          "task_id": 2,
+          "now_ms": 2000,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor01",
+        "operation": "sample",
+        "response": {
+          "owned": true,
+          "state": {
+            "owner": "parityowner",
+            "done": true
+          },
+          "tasks": [],
+          "task_id": 2,
+          "now_ms": 3000,
+          "simulation_speed": 1
+        }
+      },
+      {
+        "character": "Actor01",
+        "operation": "stop",
+        "response": {
+          "owner": "parityowner",
+          "stopped": true,
+          "task_ids": [
+            2
+          ]
+        }
+      }
+    ],
+    "omitted_frames": 0,
+    "complete": true,
+    "expected": {
+      "outcome": "completed",
+      "rpc_calls": {
+        "start": 2,
+        "sample": 5,
+        "stop": 2
+      }
+    }
+  }
+}

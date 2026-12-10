@@ -99,3 +99,13 @@ raid survival or encounter acceptance. Regression tests also exercise lost
 replies, interrupted cleanup, changed ownership, task progress and joined
 workers. Existing live processes retain their loaded controller; normal owned
 adoption and a native run are needed to measure the viewing experience.
+
+## Go migration and replay
+
+`internal/raidphase` now provides the typed Go executor and `azphase replay`
+compares its behavior with bounded control-protocol traces recorded by Python.
+The live Python transport and ownership checks remain in place. Shared 10/40-
+actor profiles retain the same RPC counts, while real Lua-engine tests exercise
+the existing preparation claim and retirement helper. See
+[Go preparation and trace replay](go-preparation.md) for commands, cancellation
+contracts, unsupported historical evidence and the remaining adoption boundary.

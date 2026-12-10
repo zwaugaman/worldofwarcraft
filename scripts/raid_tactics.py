@@ -24,6 +24,7 @@ from urllib.error import URLError
 
 import windows_lab as lab
 from raid_concurrency import Raid, GameDeadline, finish_raid, restore_guard, recover_raid as base_recover_raid, restore as legacy_restore_scenario
+from raid_phase_trace import PhaseTrace
 
 
 def restoration_snapshot(scenario,char,owner,retries):
@@ -260,6 +261,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
     owner=uuid.uuid4().hex
     quoted_owner=lua_value(owner)
     names=[a["Char"] for a in raid.actors if a["Char"] in configs]
+    trace=PhaseTrace(owner,label,game_seconds,names)
     ids,starts,states={},{},{}
     attempted=set()
     window=None
@@ -286,6 +288,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
             with lock:
                 entered.add(name)
                 scheduling["rpc_calls"][action]+=1
+                trace.begin(name)
             try:
                 value=fn(name)
                 with lock:
@@ -293,6 +296,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
             except (Exception,KeyboardInterrupt) as error:
                 with lock:
                     errors[name]=error
+                    trace.record(name,action,error=error)
             finally:
                 with lock:
                     scheduling["rpc_wall_seconds"][action]+=time.monotonic()-begin
@@ -329,6 +333,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
         code=prefix+'return control.start('+quoted_owner+','+lua_value(configs[name])+',function()\n'+script+'\nend)'
         with lab.deadline_scope(deadline):
             started=raid.lua(name,code)
+        with lock: trace.record(name,"start",response=started)
         if not isinstance(started,dict):
             raise RuntimeError(f"{label}: preparation start was not acknowledged for {name}")
         task_id=started["task_id"]
@@ -350,9 +355,12 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
         return started
 
     def observe(selected):
+        def sample(name):
+            value=raid.lua(name,prefix+'return control.sample('+quoted_owner+')')
+            with lock: trace.record(name,"sample",response=value)
+            return value
         with lab.deadline_scope(window.wall_deadline):
-            observed,errors=batch(selected,"sample",
-                lambda name:raid.lua(name,prefix+'return control.sample('+quoted_owner+')'))
+            observed,errors=batch(selected,"sample",sample)
         states.update(observed)
         try:
             lab.write_json(directory/(label+".json"),states)
@@ -376,6 +384,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
     def stop(name):
         with lab.deadline_scope(time.monotonic()+12):
             acknowledged=raid.lua(name,prefix+'return control.stop('+quoted_owner+')')
+        with lock: trace.record(name,"stop",response=acknowledged)
         if not isinstance(acknowledged,dict) or acknowledged.get("owner")!=owner or acknowledged.get("stopped") is not True:
             raise RuntimeError("Preparation task stop was not acknowledged: "+repr(acknowledged))
         return acknowledged
@@ -425,6 +434,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
             cleanup["errors"]=[{"character":n,"stage":"stop_task" if n is not None else "dispatch_stop_tasks","task_id":ids.get(n),
                 "error":str(e) or type(e).__name__,"error_type":type(e).__name__} for n,e in errors.items()]
             cleanup["outcome"]="failed" if primary_error is not None or errors else "completed"
+            cleanup["replay"]=trace.finish(cleanup["outcome"],scheduling["rpc_calls"],primary_error)
             if primary_error is not None:
                 cleanup["phase_failure"]={"error":str(primary_error) or type(primary_error).__name__,
                     "error_type":type(primary_error).__name__}

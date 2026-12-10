@@ -94,6 +94,13 @@ pacing](raid-harness-reliability.md) for shared failure lessons, offline
 comparisons and the read-only `scripts/raid_pacing.py` command. Source checks do
 not establish a faster native clear or transfer ownership of a running raid.
 
+The first Go migration slice is in `internal/raidphase`, with typed game clocks,
+bounded and drained actor workers, independent cleanup and read-only replay of
+Python's new control-protocol traces. Eight shared failure/progress profiles
+exercise both implementations. The live transport remains Python; see
+[Go preparation and trace replay](go-preparation.md) for the measured scope and
+the explicit process/realm verification boundary before live adoption.
+
 ## Gameplay learning from retained runs
 
 Recorded gameplay lessons and the v26 raid policy are documented in

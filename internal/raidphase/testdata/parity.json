@@ -1,0 +1,10 @@
+[
+  {"name":"ten_progress","actors":10,"slow_after":6,"budget_s":20,"fault":"","expected":{"outcome":"completed","start":10,"sample":24,"stop":10}},
+  {"name":"forty_progress","actors":40,"slow_after":6,"budget_s":20,"fault":"","expected":{"outcome":"completed","start":40,"sample":84,"stop":40}},
+  {"name":"forty_ready","actors":40,"slow_after":1,"budget_s":20,"fault":"","expected":{"outcome":"completed","start":40,"sample":40,"stop":40}},
+  {"name":"lost_start_reply","actors":2,"slow_after":1,"budget_s":20,"fault":"start","expected":{"outcome":"failed","start":2,"sample":0,"stop":2}},
+  {"name":"lost_stop_reply","actors":2,"slow_after":1,"budget_s":20,"fault":"stop","expected":{"outcome":"failed","start":2,"sample":2,"stop":2}},
+  {"name":"owner_changed_final","actors":2,"slow_after":3,"budget_s":20,"fault":"owner","expected":{"outcome":"failed","start":2,"sample":5,"stop":2}},
+  {"name":"completion_changed_final","actors":2,"slow_after":3,"budget_s":20,"fault":"completion","expected":{"outcome":"failed","start":2,"sample":5,"stop":2}},
+  {"name":"game_budget_expired","actors":2,"slow_after":6,"budget_s":2,"fault":"","expected":{"outcome":"failed","start":2,"sample":3,"stop":2}}
+]
