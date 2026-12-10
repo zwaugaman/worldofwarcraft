@@ -653,6 +653,9 @@ func (o *WorldObject) EquippedSlot(entry uint32) (uint8, bool) {
 func (o *WorldObject) setValue(field uint16, v uint32) {
 	o.valuesMu.Lock()
 	defer o.valuesMu.Unlock()
+	if o.Values == nil {
+		o.Values = make(map[uint16]uint32)
+	}
 	o.Values[field] = v
 }
 

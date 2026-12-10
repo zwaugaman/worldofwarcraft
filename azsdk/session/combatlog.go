@@ -7,11 +7,11 @@ package session
 import (
 	"bytes"
 	"encoding/binary"
-	"github.com/pthm/leeroy/azsdk/simtime"
 	"math"
 	"sort"
 	"sync"
 
+	"github.com/pthm/leeroy/azsdk/simtime"
 	"github.com/pthm/leeroy/azsdk/types"
 )
 
@@ -26,6 +26,17 @@ const (
 	fieldVisibleItem1 = 0x11B // PLAYER_VISIBLE_ITEM_1_ENTRYID; 19 slots, 2 fields each
 	combatLogCap      = 5000  // ponytail: ring buffer; ~10-20 min of a busy fight nearby
 )
+
+// SMSG_PARTYKILLLOG names the credited player and exact victim. Share framing
+// validation between meters and typed events so neither invents partial kills.
+func parsePartyKillLog(data []byte) (credited, victim uint64, ok bool) {
+	if len(data) < 16 {
+		return 0, 0, false
+	}
+	credited = binary.LittleEndian.Uint64(data[:8])
+	victim = binary.LittleEndian.Uint64(data[8:16])
+	return credited, victim, victim != 0
+}
 
 type combatEvent struct {
 	T      int64  // ms
@@ -126,9 +137,10 @@ func (c *combatLog) onPacket(op uint16, data []byte) {
 		binary.Read(r, binary.LittleEndian, &dst)
 		c.add(combatEvent{T: now, Src: src, Dst: dst, Spell: u32(), Kind: "spell"})
 	case smsgPartyKillLog: // the player credited (the tapper), victim (sent to their party)
-		var credited, victim uint64
-		binary.Read(r, binary.LittleEndian, &credited)
-		binary.Read(r, binary.LittleEndian, &victim)
+		credited, victim, ok := parsePartyKillLog(data)
+		if !ok {
+			return
+		}
 		c.add(combatEvent{T: now, Src: c.killingBlow(victim, credited, nil), Dst: victim, Kind: "kill"})
 	}
 }

@@ -26,7 +26,7 @@ Each `UnitObservation` contains a decimal-string `guid`, `kind` (`creature` or
 | Field | Cached observation |
 | --- | --- |
 | `entry`, `name`, `level` | Existing template entry, name and raw level; no lookup fills gaps. |
-| `health`, `max_health` | Raw cached values. An explicit zero stays zero. |
+| `health`, `max_health` | Cached health values. An explicit zero stays zero. |
 | `unit_flags`, `dynamic_flags` | Raw update fields, when present. |
 | `player_flags` | Raw player flags for a player, when present. |
 | `target`, `target_observed` | Exact target GUID only when both raw words are cached. `target_observed=true` with nil target means an explicit zero pair (no target); false means missing or partial evidence. |
@@ -34,8 +34,18 @@ Each `UnitObservation` contains a decimal-string `guid`, `kind` (`creature` or
 | `distance` | Straight-line 3D yards from the cached observer position. |
 
 Absent raw fields remain nil (omitted in JSON). Sparse creates can omit zero
-fields; this API does not turn an absent health field into zero, an alive state,
-or any other inferred value. GUIDs remain strings to preserve all 64 bits.
+fields; absence alone does not establish zero health or an alive state. GUIDs
+remain strings to preserve all 64 bits.
+
+A valid native party-kill packet supplies a separate death observation. The SDK
+sets that exact known victim's cached health to zero before publishing its
+`kill` or `party_kill` event, so cached and rich unit queries agree without
+waiting for a delayed object-values update. This does not create a missing
+object, fill unknown maximum health or flags, or infer death from a failed
+spell. Later native positive health updates supersede this cache value,
+including after a respawn or resurrection. No persistent GUID exclusion is added.
+Metering and typed events share the packet decoder; truncated payloads and a
+zero victim GUID cannot introduce a kill into either stream.
 
 `observe` can return a unit without a known position; its `position` and
 `distance` will then be absent. Its distance is also absent when the observer's

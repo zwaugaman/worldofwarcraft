@@ -104,6 +104,14 @@ ordinary follow movement using the existing triage rules. Saved native hunter
 refusals and captured earlier policies provide regression controls; synthetic
 policy checks do not establish a faster native clear.
 
+The SDK now updates the exact known victim's cached health when its native
+party-kill packet arrives, before publishing the kill event. Thirty-six saved
+actor/event witnesses overlap 90 later retained target refusals. Replays and
+fresh-life controls cover the correction without a permanent GUID exclusion;
+compiled SDK adoption needs the owned client's verified checkpoint and
+replacement, while its world stays running. See the playbook and
+[cached unit observations](unit-observation.md) for evidence and limits.
+
 ## Chat references
 
 The titles in the table are the app's chat titles. Their local IDs, in table

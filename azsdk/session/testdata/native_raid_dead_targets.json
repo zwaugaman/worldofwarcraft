@@ -1,0 +1,3678 @@
+{
+  "source": {
+    "report": "var/local/raid-attempts/20261206-205054/report.json",
+    "sha256": "da6e9d055ae280155622c383019ceb797997d4a791e491bc894336ffe46d303c",
+    "event_streams": {
+      "Fenold": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Fenold.events.jsonl",
+        "sha256": "3476fb2f134ca8d265b881b91e28ce017c80e304b6064feb80f1d743be394aaa"
+      },
+      "Dunina": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Dunina.events.jsonl",
+        "sha256": "902699429ed30502d13f5163e768798a99052767dd0dcd9d918eef3db8bfe396"
+      },
+      "Cyneth": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Cyneth.events.jsonl",
+        "sha256": "2e9a94045e824eba605858727936ce17f4f7513b107dabf4c2936ad8aeebca12"
+      },
+      "Cassia": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Cassia.events.jsonl",
+        "sha256": "b60883d39271a9b3aebe4f0648569cabcbc46daf1dd41e3e4cd1d3074f652c00"
+      },
+      "Branwyn": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Branwyn.events.jsonl",
+        "sha256": "b2eadf2eb6eb675be5e79fea667f014d7f4fa017529131508d6f2bd1e564cebd"
+      },
+      "Beorn": {
+        "path": "var/local/scenarios/raid/event-runs/b1de5fd773d94f30b025a543051c4150/Beorn.events.jsonl",
+        "sha256": "07982d5ff6b040af0ec3f97e54f4545766fe719d8a5d1a989262f90337dac362"
+      }
+    }
+  },
+  "qualification": "Selected typed native events and request fields from retained histories, not full-fight rates or raw wire captures. Decoder tests reconstruct the two-GUID packet with synthetic tapper credit and positive cached health; the native victim identity and event are exact. Temporal correlation alone does not diagnose all bad_targets refusals.",
+  "summary": {
+    "retained_bad_targets": 99,
+    "preceded_by_same_actor_native_kill_for_exact_target": 90,
+    "distinct_kill_witnesses": 36,
+    "unmatched_refusals": 9,
+    "delay_ms": {
+      "minimum": 2,
+      "maximum": 6520
+    },
+    "kill_witnesses_by_actor": {
+      "Fenold": 11,
+      "Dunina": 6,
+      "Cyneth": 1,
+      "Cassia": 3,
+      "Branwyn": 8,
+      "Beorn": 7
+    }
+  },
+  "cases": [
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 467,
+        "t": 1796590324587,
+        "game_t": 1796590324587,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545823",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590324787,
+          "name": "Hammer of the Righteous",
+          "spell": 53595,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.450059980352552,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590325385,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.450059980352552,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590326186,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.450059980352552,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 593,
+        "t": 1796590331054,
+        "game_t": 1796590331054,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697828",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590331387,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697828",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4299250978793965,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 620,
+        "t": 1796590333184,
+        "game_t": 1796590333184,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697830",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590333985,
+          "name": "Avenger's Shield",
+          "spell": 48827,
+          "target": "17379391242168697830",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.5001563944348175,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 1027,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590334585,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697830",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.5001563944348175,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 1167,
+        "t": 1796590393617,
+        "game_t": 1796590393617,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545836",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590396585,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391240071545836",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6699061585126307,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590397186,
+          "name": "Avenger's Shield",
+          "spell": 48827,
+          "target": "17379391240071545836",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6699061585126307,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 1027,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590397785,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391240071545836",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6699061585126307,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 1280,
+        "t": 1796590405867,
+        "game_t": 1796590405867,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697846",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "4",
+            "name": "Cyneth",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590409987,
+          "name": "Hand of Reckoning",
+          "spell": 62124,
+          "target": "17379391242168697846",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.7125351644650744,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 117,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590410585,
+          "name": "Hammer of the Righteous",
+          "spell": 53595,
+          "target": "17379391242168697846",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.7125351644650744,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590411188,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697846",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.7125351644650744,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590411784,
+          "name": "Avenger's Shield",
+          "spell": 48827,
+          "target": "17379391242168697846",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.7125351644650744,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 1027,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590412387,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697846",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.7125351644650744,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 1937,
+        "t": 1796590489481,
+        "game_t": 1796590489481,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697861",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590490184,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.8732745756556883,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590490985,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.8732745756556883,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 1951,
+        "t": 1796590493105,
+        "game_t": 1796590493105,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697862",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590496585,
+          "name": "Hand of Reckoning",
+          "spell": 62124,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 19.22628631455432,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 117,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 2640,
+        "t": 1796590575075,
+        "game_t": 1796590575075,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697869",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "4",
+            "name": "Cyneth",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590575185,
+          "name": "Hammer of the Righteous",
+          "spell": 53595,
+          "target": "17379391242168697869",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000386235611844,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590575785,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697869",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000386235611844,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590576585,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697869",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000386235611844,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 2727,
+        "t": 1796590584392,
+        "game_t": 1796590584392,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697871",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "6",
+            "name": "Beorn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590587785,
+          "name": "Hand of Reckoning",
+          "spell": 62124,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3719659800413733,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 117,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588385,
+          "name": "Hammer of the Righteous",
+          "spell": 53595,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3719659800413733,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588984,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3719659800413733,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590589785,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3719659800413733,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 3404,
+        "t": 1796590665813,
+        "game_t": 1796590665813,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697884",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "4",
+            "name": "Cyneth",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590666585,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697884",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.9801533983419253,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590667385,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697884",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.9801533983419253,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Fenold",
+      "actor_guid": "5",
+      "controller_started_ms": 1796590274787,
+      "kill_event": {
+        "seq": 3484,
+        "t": 1796590674329,
+        "game_t": 1796590674329,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697887",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590674785,
+          "name": "Hammer of the Righteous",
+          "spell": 53595,
+          "target": "17379391242168697887",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.4241302818312005,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590675385,
+          "name": "Shield of Righteousness",
+          "spell": 61411,
+          "target": "17379391242168697887",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.4241302818312005,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 236,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590676185,
+          "name": "Judgement of Light",
+          "spell": 20271,
+          "target": "17379391242168697887",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.4241302818312005,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 197,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 10,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 289,
+        "t": 1796590333184,
+        "game_t": 1796590333184,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697830",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590335676,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391242168697830",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.0090034010741107,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 485,
+        "t": 1796590393617,
+        "game_t": 1796590393617,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545836",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590393679,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391240071545836",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.379293895921518,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 570,
+        "t": 1796590405898,
+        "game_t": 1796590405898,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697837",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590409879,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391242168697837",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 1.8457839221526504,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 1255,
+        "t": 1796590586911,
+        "game_t": 1796590586911,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697873",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590587078,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.4769958694540612,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 1546,
+        "t": 1796590665814,
+        "game_t": 1796590665814,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697883",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "4",
+            "name": "Cyneth",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590665876,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391242168697883",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.210408782124146,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Dunina",
+      "actor_guid": "3",
+      "controller_started_ms": 1796590274678,
+      "kill_event": {
+        "seq": 1587,
+        "t": 1796590674329,
+        "game_t": 1796590674329,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697887",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590674676,
+          "name": "Sinister Strike",
+          "spell": 48638,
+          "target": "17379391242168697887",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.326169229683164,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 40,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 5,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Cyneth",
+      "actor_guid": "4",
+      "controller_started_ms": 1796590274757,
+      "kill_event": {
+        "seq": 2450,
+        "t": 1796590481729,
+        "game_t": 1796590481729,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545851",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590481755,
+          "name": "Frostbolt",
+          "spell": 42842,
+          "target": "17379391240071545851",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 17.79199494796791,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 312,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Cassia",
+      "actor_guid": "10",
+      "controller_started_ms": 1796590274661,
+      "kill_event": {
+        "seq": 386,
+        "t": 1796590333515,
+        "game_t": 1796590333515,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697829",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590333669,
+          "name": "Seed of Corruption",
+          "spell": 47836,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 1232,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590334261,
+          "name": "Corruption",
+          "spell": 47813,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 506,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590334860,
+          "name": "Unstable Affliction",
+          "spell": 47843,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 543,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590335461,
+          "name": "Curse of Agony",
+          "spell": 47864,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 361,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590336059,
+          "name": "Haunt",
+          "spell": 59164,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 434,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590336661,
+          "name": "Shadow Bolt",
+          "spell": 47809,
+          "target": "17379391242168697829",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.6295504411326545,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 655,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Cassia",
+      "actor_guid": "10",
+      "controller_started_ms": 1796590274661,
+      "kill_event": {
+        "seq": 1326,
+        "t": 1796590493105,
+        "game_t": 1796590493105,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697862",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590493478,
+          "name": "Curse of Agony",
+          "spell": 47864,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3662038843141886,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 361,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590494060,
+          "name": "Haunt",
+          "spell": 59164,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3662038843141886,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 434,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590494659,
+          "name": "Shadow Bolt",
+          "spell": 47809,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.3662038843141886,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 655,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Cassia",
+      "actor_guid": "10",
+      "controller_started_ms": 1796590274661,
+      "kill_event": {
+        "seq": 1908,
+        "t": 1796590586910,
+        "game_t": 1796590586910,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697873",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590587059,
+          "name": "Corruption",
+          "spell": 47813,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.510096950406389,
+            "facing": false,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 506,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590587663,
+          "name": "Unstable Affliction",
+          "spell": 47843,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.510096950406389,
+            "facing": false,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 543,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588259,
+          "name": "Curse of Agony",
+          "spell": 47864,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.510096950406389,
+            "facing": false,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 361,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588859,
+          "name": "Haunt",
+          "spell": 59164,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.510096950406389,
+            "facing": false,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 434,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "reason": "unit_not_infront",
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": false
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590589661,
+          "name": "Shadow Bolt",
+          "spell": 47809,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.510096950406389,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 655,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 323,
+        "t": 1796590324587,
+        "game_t": 1796590324587,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545823",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          },
+          "killer": {
+            "guid": "5",
+            "name": "Fenold",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590325101,
+          "name": "Serpent Sting",
+          "spell": 49001,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 25.571545331951732,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590325901,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 25.571545331951732,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590326501,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 25.571545331951732,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 402,
+        "t": 1796590334898,
+        "game_t": 1796590334898,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697827",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "6",
+            "name": "Beorn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590334900,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697827",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.027721664797858,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 828,
+        "t": 1796590404731,
+        "game_t": 1796590404731,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697842",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "6",
+            "name": "Beorn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590404901,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697842",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590405503,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697842",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 1329,
+        "t": 1796590489481,
+        "game_t": 1796590489481,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697861",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590489707,
+          "name": "Serpent Sting",
+          "spell": 49001,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.824467514575854,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590490301,
+          "name": "Chimera Shot",
+          "spell": 53209,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.824467514575854,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590490905,
+          "name": "Aimed Shot",
+          "spell": 49050,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.824467514575854,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590491501,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.824467514575854,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590492100,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.824467514575854,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 1355,
+        "t": 1796590493105,
+        "game_t": 1796590493105,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697862",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590493301,
+          "name": "Chimera Shot",
+          "spell": 53209,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 37.885887268237,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590493900,
+          "name": "Aimed Shot",
+          "spell": 49050,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 37.885887268237,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590494501,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 37.885887268237,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590495101,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697862",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 37.885887268237,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 1898,
+        "t": 1796590580518,
+        "game_t": 1796590580518,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697874",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "6",
+            "name": "Beorn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590580901,
+          "name": "Serpent Sting",
+          "spell": 49001,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590581501,
+          "name": "Chimera Shot",
+          "spell": 53209,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590582101,
+          "name": "Aimed Shot",
+          "spell": 49050,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590582701,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590583301,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 1920,
+        "t": 1796590584392,
+        "game_t": 1796590584392,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697871",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "6",
+            "name": "Beorn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590584501,
+          "name": "Chimera Shot",
+          "spell": 53209,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.45083292640583,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590585101,
+          "name": "Aimed Shot",
+          "spell": 49050,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.45083292640583,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590585701,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.45083292640583,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590586302,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697871",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.45083292640583,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Branwyn",
+      "actor_guid": "11",
+      "controller_started_ms": 1796590274722,
+      "kill_event": {
+        "seq": 1938,
+        "t": 1796590586910,
+        "game_t": 1796590586910,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697873",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590587503,
+          "name": "Serpent Sting",
+          "spell": 49001,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.5654833859121,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588101,
+          "name": "Chimera Shot",
+          "spell": 53209,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.5654833859121,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590588702,
+          "name": "Aimed Shot",
+          "spell": 49050,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.5654833859121,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590589301,
+          "name": "Arcane Shot",
+          "spell": 49045,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.5654833859121,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590589901,
+          "name": "Steady Shot",
+          "spell": 49052,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 38.5654833859121,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 250,
+        "t": 1796590324586,
+        "game_t": 1796590324586,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545823",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          },
+          "killer": {
+            "guid": "5",
+            "name": "Fenold",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590324900,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391240071545823",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 21.017165661463636,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 610,
+        "t": 1796590404731,
+        "game_t": 1796590404731,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697842",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590405097,
+          "name": "Flame Shock",
+          "spell": 49233,
+          "target": "17379391242168697842",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.246210085302453,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 373,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 25,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590405697,
+          "name": "Lava Burst",
+          "spell": 60043,
+          "target": "17379391242168697842",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.246210085302453,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590406297,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391242168697842",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.246210085302453,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 951,
+        "t": 1796590489481,
+        "game_t": 1796590489481,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697861",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590490097,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391242168697861",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 16.950316587659213,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 1263,
+        "t": 1796590569720,
+        "game_t": 1796590569720,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391240071545866",
+            "name": "Crypt Guard",
+            "entry": 16573,
+            "level": 81
+          },
+          "killer": {
+            "guid": "11",
+            "name": "Branwyn",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590570297,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391240071545866",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 20.94382265192748,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 1323,
+        "t": 1796590580518,
+        "game_t": 1796590580518,
+        "type": "kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697874",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590581100,
+          "name": "Flame Shock",
+          "spell": 49233,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.5653427916680895,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 373,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 25,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590581897,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391242168697874",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.5653427916680895,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 1356,
+        "t": 1796590586910,
+        "game_t": 1796590586910,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697873",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "3",
+            "name": "Dunina",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590587097,
+          "name": "Lava Burst",
+          "spell": 60043,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 33.72382701872761,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        },
+        {
+          "at_ms": 1796590587700,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391242168697873",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 33.72382701872761,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": true,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Beorn",
+      "actor_guid": "6",
+      "controller_started_ms": 1796590274723,
+      "kill_event": {
+        "seq": 1716,
+        "t": 1796590666551,
+        "game_t": 1796590666551,
+        "type": "party_kill",
+        "data": {
+          "victim": {
+            "guid": "17379391242168697892",
+            "name": "Corpse Scarab",
+            "entry": 16698,
+            "level": 80
+          },
+          "killer": {
+            "guid": "10",
+            "name": "Cassia",
+            "level": 80,
+            "player": true
+          }
+        }
+      },
+      "refusals": [
+        {
+          "at_ms": 1796590666897,
+          "name": "Lightning Bolt",
+          "spell": 49238,
+          "target": "17379391242168697892",
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 16.275479573627393,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 219,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 30,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "outcome": {
+            "ok": false,
+            "error": {
+              "code": "bad_targets",
+              "message": "bad_targets"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

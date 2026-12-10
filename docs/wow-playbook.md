@@ -94,6 +94,36 @@ captured v24 policy fails all fifteen changed-world cases and passes the
 unchanged in-range control. V25 passes all sixteen. These reproduce the decision
 bug; they do not prove a native healing, survival or clear-time improvement.
 
+## Use native deaths to stop selecting corpses
+
+The successful V23 clear retains 99 `bad_targets` refusals. For 90 of them,
+the same actor had already received a native `kill` or `party_kill` event for
+the exact target, between 2 and 6,520 game milliseconds before the request.
+Those refusals overlap 36 distinct actor/event witnesses. They remain failed
+requests. The compact selected events, requests and original source hashes are
+in `azsdk/session/testdata/native_raid_dead_targets.json`.
+
+The SDK event handler recorded those deaths without updating the object cache.
+A creature could therefore remain eligible for cached target selection while
+the stream already contained its death. The handler now sets that exact known
+victim's cached health to zero before publishing the native event. Cached and
+rich observations agree on death; later native health updates can immediately
+restore a respawned or resurrected unit. Missing objects stay missing and
+unknown maximum health and flags stay unknown.
+
+This fixes a shared observation path without adding spell, class, encounter,
+distance, retry-delay or permanent-blacklist rules. Kill credit keeps its
+existing meaning. A `bad_targets` refusal alone never establishes death.
+See [cached unit observations](unit-observation.md).
+
+All 36 reconstructed native-event cases now pass; the previous packet handler
+fails all 36. Together with malformed-packet, sparse-cache, exact-GUID and
+fresh-life controls, 60 focused cases pass. The packet credit and earlier
+positive cached health in these tests are synthetic; the native victim/event
+identities and failed request fields are retained. This correlation and replay
+establish the cache correction, not a diagnosis of every refusal or a measured
+clear-speed improvement. An attack already in flight can still be refused.
+
 ## Position for useful uptime
 
 The same retained histories contain 822 `move_limit`, 583 `out_of_range` and
@@ -123,11 +153,16 @@ See [Naxxramas progression](naxxramas-progression.md) and
 
 ## Apply and measure the next improvement
 
-These tactics are controller Lua. Use the existing `wow -f` evaluation path to
+The hunter and healer tactics are controller Lua. Use the existing `wow -f` evaluation path to
 replace the task's owned controller at its verified quiet checkpoint,
 preserving the saved lockout, roster and progress. Use supported updates as part
 of the task. The world server can stay running. Busy or unrelated actors do not
 become patch targets.
+
+The native kill-cache correction is SDK Go. Build and replace only the task's
+owned SDK client after preserving and verifying its controller checkpoint;
+reconnecting loses client Lua state. An existing executable does not acquire
+this change from a Lua reload. The world server can remain running.
 
 Keep the source hash and compare the next native run's useful damage, survival,
 failed requests, recovery time and preparation costs. Classify unknown data

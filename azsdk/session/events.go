@@ -242,6 +242,36 @@ func parseResurrectRequest(data []byte) (from uint64, sickness bool, ok bool) {
 	return binary.LittleEndian.Uint64(data), data[12+int(nameLen)] != 0, true
 }
 
+func (b *Bot) handlePartyKillLog(data []byte) {
+	credited, victim, ok := parsePartyKillLog(data)
+	if !ok {
+		return
+	}
+	w := b.world
+	me := w.CharGUID()
+	// This packet confirms death even when the health values update lags,
+	// regardless of who got credit. Publish that fact before the event so
+	// cached observations and rich targeting agree. Later native health
+	// updates may restore life; do not add a persistent known-dead exclusion.
+	w.MarkObjectDead(victim)
+	pet, party := b.GetPetGUID(), w.GroupState().Members // only the credited player's party gets this (Unit::Kill)
+	killer := b.clog.killingBlow(victim, credited, func(g uint64) bool {
+		return g == me || g == pet || slices.ContainsFunc(party, func(m client.GroupMember) bool { return m.GUID == g })
+	})
+	if pet != 0 && killer == pet {
+		killer = me
+	}
+	if killer == me {
+		b.kills++ // every kill of yours, spells included (OnKill only sees melee killing blows)
+		v := b.ref(victim)
+		b.addEvent("kill", "Killed %s (entry %d)", cmp.Or(v.Name, "a creature"), v.Entry)
+		b.emit("kill", types.Kill{Victim: v})
+	} else if victim != me {
+		k := b.ref(killer)
+		b.emit("party_kill", types.Kill{Victim: b.ref(victim), Killer: &k})
+	}
+}
+
 // watchEvents decodes server packets into events (called from setupControl).
 func (b *Bot) watchEvents() {
 	w := b.world
@@ -366,23 +396,7 @@ func (b *Bot) watchEvents() {
 				creatures.Unlock()
 			}
 		case smsgPartyKillLog: // the player credited (the tapper: Unit::Kill), victim; sent to them and their party
-			credited, victim := u64(), u64()
-			pet, party := b.GetPetGUID(), w.GroupState().Members // only the credited player's party gets this (Unit::Kill)
-			killer := b.clog.killingBlow(victim, credited, func(g uint64) bool {
-				return g == me || g == pet || slices.ContainsFunc(party, func(m client.GroupMember) bool { return m.GUID == g })
-			})
-			if pet != 0 && killer == pet {
-				killer = me
-			}
-			if killer == me {
-				b.kills++ // every kill of yours, spells included (OnKill only sees melee killing blows)
-				v := b.ref(victim)
-				b.addEvent("kill", "Killed %s (entry %d)", cmp.Or(v.Name, "a creature"), v.Entry)
-				b.emit("kill", types.Kill{Victim: v})
-			} else if victim != me {
-				k := b.ref(killer)
-				b.emit("party_kill", types.Kill{Victim: b.ref(victim), Killer: &k})
-			}
+			b.handlePartyKillLog(data)
 		case smsgAttackStart: // attacker, victim
 			if u64() == me {
 				b.emit("attack_start", types.AttackStart{Target: types.GUID(u64())})
