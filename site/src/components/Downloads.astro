@@ -1,0 +1,43 @@
+---
+// A run's files to download, from the assets bucket (just upload puts them there): each agent's trajectory and each
+// character's game log, from the assets bucket (asset()). Drawn only when the site is built with PUBLIC_ASSETS_URL set.
+import PlayerName from './PlayerName.astro';
+import Figure from './Figure.astro';
+import { colors, type Run } from '../lib/results';
+import { asset, hasAssets } from '../lib/url';
+
+interface Props {
+  run: Run;
+}
+
+const { run } = Astro.props;
+
+const color = colors(run);
+const ps = hasAssets ? run.players.filter(p => p.downloads && Object.keys(p.downloads).length) : [];
+const repo = 'https://github.com/pthm/leeroy/blob/main';
+---
+
+{ps.length > 0 && (
+  <Figure pad={false}>
+    <table class="data">
+      <thead>
+        <tr><th>Character</th><th>Trajectory</th><th>Game log</th></tr>
+      </thead>
+      <tbody>
+        {ps.map(p => (
+          <tr>
+            <td class:list={['font-medium', color[p.char]]}><PlayerName p={p} /></td>
+            <td>{p.downloads!.trajectory ? <a class="underline" href={asset(p.downloads!.trajectory)} download>trajectory.json</a> : '–'}</td>
+            <td>{p.downloads!.game_log ? <a class="underline" href={asset(p.downloads!.game_log)} download>events.jsonl.gz</a> : '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <Fragment slot="note">
+      Trajectories are <a class="underline" href="https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md">ATIF</a> v1.7:
+      every model turn, tool call, result, tokens and cost. A game log is one JSON line per event the agent saw
+      (<a class="underline" href={`${repo}/azsdk/types/events.go`}>types</a>) or session record: state each second,
+      nearby creatures, group changes, API calls (<a class="underline" href={`${repo}/azsdk/types/gamelog.go`}>types</a>).
+    </Fragment>
+  </Figure>
+)}

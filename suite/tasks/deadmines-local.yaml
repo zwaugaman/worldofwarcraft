@@ -1,0 +1,24 @@
+description: >
+  Local Deadmines systems exercise. Five level-20 Humans with ordinary green
+  gear, trained class spells, bags and level-appropriate food and water.
+  One protection warrior, one holy priest and three damage dealers.
+goal: achievement:628
+minutes: 120
+require_fresh: true
+start: northshire
+spread: 4
+checkpoints:
+  - {name: Rhahk'Zor, kill: 644}
+  - {name: Sneed, kill: 643}
+  - {name: Gilnid, kill: 1763}
+  - {name: Mr. Smite, kill: 646}
+  - {name: Cookie, kill: 645}
+  - {name: Captain Greenskin, kill: 647}
+  - {name: Edwin VanCleef, kill: 639}
+party:
+  - {class: warrior, spec: protwarrior, kit: protwarrior-20}
+  - {class: priest, spec: holy, kit: holy-20}
+  - {class: rogue, spec: combat, kit: combat-20}
+  - {class: mage, spec: frost, kit: frost-20}
+  - {class: paladin, spec: ret, kit: ret-20}
+models: [none]

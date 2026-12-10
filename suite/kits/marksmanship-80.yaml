@@ -1,0 +1,32 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [227, 266]
+gear:
+  head: 44410 # Helmet of Just Retribution (item level 187, quest)
+  neck: 45812 # Emerald Choker (item level 200, crafted)
+  shoulders: 43130 # Virulent Spaulders (item level 187, crafted)
+  chest: 43129 # Razorstrike Breastplate (item level 187, crafted)
+  waist: 43167 # Ranger's Belt of the Fallen Empire (item level 175, quest)
+  legs: 43202 # Jormungar Hide Legguards (item level 174, quest)
+  feet: 44438 # Dragonstompers (item level 175, crafted)
+  wrists: 43131 # Eaglebane Bracers (item level 187, crafted)
+  hands: 42763 # Bindings of Sabotage (item level 155, quest)
+  finger1: 43191 # Jagged Ice Band (item level 174, quest)
+  finger2: 43277 # Jedoga's Greatring (item level 167, drop)
+  trinket1: 38765 # Rune of Infinite Power (item level 174, quest)
+  trinket2: 44013 # Cannoneer's Fuselighter (item level 174, quest)
+  back: 45811 # Frostguard Drape (item level 200, crafted)
+  main_hand: 36980 # Hewn Sparring Quarterstaff (item level 187, drop)
+  ranged: 36994 # Projectile Activator (item level 187, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+pet: {entry: 7432, name: "Frostsaber Stalker"} # a hunter's tamed beast, at the kit's level
+items:
+  - {entry: 41584, count: 1000} # Frostbite Bullets (vendor)
+  - {entry: 29451, count: 40} # Clefthoof Ribs (vendor: pet food)
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)

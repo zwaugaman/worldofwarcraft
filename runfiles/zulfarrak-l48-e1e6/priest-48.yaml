@@ -1,0 +1,26 @@
+# Fresh level-48 Zul'Farrak party; green gear, item level <=56; Zul'Farrak loot excluded. Talents spent through native gameplay.
+level: 48
+money: 57600 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [227, 5009]
+gear:
+  head: 8254 # Imperial Red Circlet (item level 53, drop)
+  neck: 17773 # Prodigious Shadowshard Pendant (item level 42, quest)
+  shoulders: 8250 # Imperial Red Mantle (item level 52, drop)
+  chest: 13858 # Runecloth Robe (item level 52, crafted)
+  waist: 13856 # Runecloth Belt (item level 51, crafted)
+  legs: 14444 # Venomshroud Leggings (item level 52, drop)
+  feet: 14447 # Highborne Footpads (item level 53, drop)
+  wrists: 8247 # Imperial Red Bracers (item level 51, drop)
+  hands: 11888 # Quintis' Research Gloves (item level 50, quest)
+  finger1: 17768 # Woodseed Hoop (item level 47, quest)
+  finger2: 5743 # Prismstone Ring (item level 40, drop)
+  back: 8248 # Imperial Red Cloak (item level 50, drop)
+  main_hand: 9527 # Spellshifter Rod (item level 46, quest)
+  ranged: 9654 # Cairnstone Sliver (item level 50, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

@@ -1,0 +1,20 @@
+description: Five level-80 characters clear stock Halls of Lightning normal with native Playerbots companions.
+goal: checkpoints
+minutes: 120
+wrap_up_minutes: 5
+checkpoints:
+  - {name: General Bjarngrim, kill: 28586}
+  - {name: Volkhan, kill: 28587}
+  - {name: Ionar, kill: 28546}
+  - {name: Loken, kill: 28923}
+start: "-8949.95 -132.49 83.53 0 1519"
+spread: 3
+channel: Halls of Lightning
+require_fresh: true
+party:
+  - {class: warrior, spec: protwarrior, kit: protwarrior-80}
+  - {class: priest, spec: holy, kit: holy-80}
+  - {class: rogue, spec: combat, kit: combat-80}
+  - {class: mage, spec: frost, kit: frost-80}
+  - {class: shaman, spec: elemental, race: draenei, kit: elemental-80}
+models: [none, sol]

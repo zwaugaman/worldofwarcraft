@@ -1,0 +1,27 @@
+name: Windows local tools
+on:
+  push:
+    branches: [main]
+    paths: ['**.go', '**.ps1', 'azsdk/**', '**/go.mod', '**/go.sum', 'go.work', 'go.work.sum', 'scripts/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['**.go', '**.ps1', 'azsdk/**', '**/go.mod', '**/go.sum', 'go.work', 'go.work.sum', 'scripts/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-tools:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.work
+          cache-dependency-path: |
+            go.sum
+            azsdk/go.sum
+      # The hosted Windows image supplies Python; local.ps1 accepts py or python.
+      # No server, Docker, Bash, client assets, or paid agent runtimes are required.
+      - name: Build and test native clients, world tools, and viewer
+        shell: pwsh
+        run: ./local.ps1 check

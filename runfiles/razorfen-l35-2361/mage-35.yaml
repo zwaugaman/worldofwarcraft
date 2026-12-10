@@ -1,0 +1,27 @@
+# Fresh level-35 Razorfen Downs party; green gear, item level <=45; dungeon loot excluded. Talents spent through native gameplay.
+level: 35
+money: 30625 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [1180, 5009]
+gear:
+  head: 33232 # Journeyman's Cowl (item level 37, quest)
+  neck: 5003 # Crystal Starfire Medallion (item level 31, drop)
+  shoulders: 14423 # Silksand Shoulder Pads (item level 40, drop)
+  chest: 7058 # Crimson Silk Vest (item level 35, crafted)
+  waist: 3985 # Monogrammed Sash (item level 40, drop)
+  legs: 7062 # Crimson Silk Pantaloons (item level 39, crafted)
+  feet: 15697 # Kodo Rustler Boots (item level 38, quest)
+  wrists: 4043 # Aurora Bracers (item level 38, drop)
+  hands: 4040 # Nightsky Gloves (item level 34, drop)
+  finger1: 5743 # Prismstone Ring (item level 40, drop)
+  finger2: 1996 # Voodoo Band (item level 37, drop)
+  back: 4732 # Glyphed Cloak (item level 37, drop)
+  main_hand: 33269 # Bejeweled Dagger (item level 37, quest)
+  off_hand: 15929 # Nightsky Orb (item level 37, drop)
+  ranged: 5248 # Flash Wand (item level 37, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

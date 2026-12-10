@@ -1,0 +1,7 @@
+{
+  "version": 6,
+  "about": "Progress for `score:<n>` goals is XP earned since the judge started (1 point per XP). Gear (avg_item_level), money and everything else are reported but not scored: they're means to earning XP faster. The run's score is (overall XP rate + best 15-minute XP rate) / 2, in XP per hour.",
+  "weights": {
+    "xp_earned": 1
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "wing": "west",
+  "required_bosses": [
+    11489,
+    11487,
+    11488,
+    11496,
+    11486
+  ],
+  "phases": [
+    {
+      "name": "Disable the courtyard pylon",
+      "point": {
+        "x": 12.9413,
+        "y": 277.931,
+        "z": -8.9329
+      },
+      "pylon_bit": 1
+    },
+    {
+      "name": "Tendris Warpwood",
+      "point": {
+        "x": 14.3925,
+        "y": 475.848,
+        "z": -23.3028
+      },
+      "kill": 11489
+    },
+    {
+      "name": "Loot Tendris Warpwood",
+      "point": {
+        "x": 14.3925,
+        "y": 475.848,
+        "z": -23.3028
+      },
+      "started_by": "loot_11489",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11489,
+        "key": "loot_11489"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Magister Kalendris",
+      "point": {
+        "x": 33.14,
+        "y": 575.552,
+        "z": -4.31052
+      },
+      "kill": 11487
+    },
+    {
+      "name": "Loot Magister Kalendris",
+      "point": {
+        "x": 33.14,
+        "y": 575.552,
+        "z": -4.31052
+      },
+      "started_by": "loot_11487",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11487,
+        "key": "loot_11487"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Illyanna Ravenoak",
+      "point": {
+        "x": -84.3469,
+        "y": 543.958,
+        "z": 28.6151
+      },
+      "kill": 11488
+    },
+    {
+      "name": "Loot Illyanna Ravenoak",
+      "point": {
+        "x": -84.3469,
+        "y": 543.958,
+        "z": 28.6151
+      },
+      "started_by": "loot_11488",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11488,
+        "key": "loot_11488"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Disable the western gallery pylon",
+      "point": {
+        "x": -92.3456,
+        "y": 442.67,
+        "z": 28.547
+      },
+      "pylon_bit": 2
+    },
+    {
+      "name": "Disable the eastern gallery pylon",
+      "point": {
+        "x": 121.222,
+        "y": 429.092,
+        "z": 28.4548
+      },
+      "pylon_bit": 4
+    },
+    {
+      "name": "Disable the eastern prison pylon",
+      "point": {
+        "x": 78.1387,
+        "y": 737.402,
+        "z": -24.6216
+      },
+      "pylon_bit": 8
+    },
+    {
+      "name": "Return through the southern prison hall before the western pylon",
+      "point": {
+        "x": 25.8,
+        "y": 632.3,
+        "z": -24.6
+      },
+      "reach": true
+    },
+    {
+      "name": "Disable the western prison pylon",
+      "point": {
+        "x": -155.433,
+        "y": 734.166,
+        "z": -24.6216
+      },
+      "pylon_bit": 16
+    },
+    {
+      "name": "Regroup through the southern prison hall before Immol'thar",
+      "point": {
+        "x": 25.8,
+        "y": 632.3,
+        "z": -24.6
+      },
+      "reach": true
+    },
+    {
+      "name": "Immol'thar",
+      "point": {
+        "x": -38.0807,
+        "y": 812.44,
+        "z": -29.4525
+      },
+      "kill": 11496
+    },
+    {
+      "name": "Loot Immol'thar",
+      "point": {
+        "x": -38.0807,
+        "y": 812.44,
+        "z": -29.4525
+      },
+      "started_by": "loot_11496",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11496,
+        "key": "loot_11496"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Prince Tortheldrin",
+      "point": {
+        "x": 132.626,
+        "y": 625.913,
+        "z": -48.3836
+      },
+      "kill": 11486
+    },
+    {
+      "name": "Loot Prince Tortheldrin",
+      "point": {
+        "x": 132.626,
+        "y": 625.913,
+        "z": -48.3836
+      },
+      "started_by": "loot_11486",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11486,
+        "key": "loot_11486"
+      },
+      "optional_loot": true
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+@import 'tailwindcss';
+
+/* Colors come from palette/palette.json: the layout writes every role as a
+ * --tn-* custom property (the dark variant: the site has no light mode), and these tokens
+ * point at them. Shapes follow the Stitch design: 4px corners, 1px hairlines. */
+@theme inline {
+  --color-base: var(--tn-surface-base);
+  --color-raised: var(--tn-surface-raised);
+  --color-elevated: var(--tn-surface-elevated);
+  --color-hairline: var(--tn-surface-border);
+  --color-outline: var(--tn-surface-outline);
+  --color-selection: var(--tn-surface-selection);
+  --color-fg: var(--tn-text-primary);
+  --color-muted: var(--tn-text-muted);
+  --color-faint: var(--tn-text-faint);
+  --color-accent: var(--tn-accent-primary);
+  --color-on-accent: var(--tn-accent-on-primary);
+  --color-success: var(--tn-accent-success);
+  --color-warning: var(--tn-accent-warning);
+  --color-error: var(--tn-accent-error);
+  --color-info: var(--tn-accent-info);
+
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-base);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-selection);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+
+  /* Rendered markdown: port READMEs and the contributing guide. */
+  .prose {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+  .prose strong {
+    color: var(--color-fg);
+  }
+  .prose h2 {
+    margin-top: 2.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: var(--color-fg);
+  }
+  .prose h3 {
+    margin-top: 1.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-fg);
+  }
+  .prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.35rem;
+  }
+  .prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--color-elevated);
+    color: var(--color-fg);
+  }
+  .prose pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--color-hairline);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  .prose blockquote {
+    overflow-wrap: anywhere; /* the agents' chat drops its spaces */
+  }
+  .prose-nested h2 {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+  }
+}
+
+
+
+/* Screenshots in posts (a paragraph holding only an image; the blog page's script adds the caption and lightbox):
+   wider than the text, up to 64rem, centred on it. */
+.prose .shot {
+  width: min(64rem, 100vw - 2rem);
+  margin-inline: calc(50% - min(32rem, 50vw - 1rem));
+  margin-block: 2rem;
+}
+.shot-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: 4px;
+  background: none;
+  cursor: zoom-in;
+  transition: border-color 0.15s;
+}
+.shot-open:hover,
+.shot-open:focus-visible {
+  border-color: var(--color-accent);
+}
+.shot-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.shot-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-hairline);
+  border-radius: 4px;
+}
+.shot-caption {
+  max-width: 42rem;
+  margin: 0.5rem auto 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-faint);
+  text-align: center;
+}
+
+/* A post's image as a banner behind its header: the page's full width, straight under the nav, fading into the page
+   at both sides and the bottom so the title reads over it. */
+.post-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(34rem, 75vw);
+  overflow: hidden;
+}
+.post-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0; /* cropped on a wide screen: keep the top, above the title (render banners that way) */
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+}
+.post-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-base) 10%, color-mix(in oklab, var(--color-base) 75%, transparent) 42%,
+    color-mix(in oklab, var(--color-base) 10%, transparent) 75%);
+}
+.post-banner .post-head-text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 45rem; /* the article's 42rem column, lined up with it, plus the padding */
+  margin-inline: auto;
+  padding: 10rem 1.5rem 0; /* the image shows above the title, on a phone too */
+}
+
+/* Code blocks in posts: as wide as the screenshots. */
+.prose > pre {
+  width: min(64rem, 100vw - 2rem);
+  margin-inline: calc(50% - min(32rem, 50vw - 1rem));
+  margin-block: 2rem;
+}
+
+/* Charts in posts: as wide as the screenshots. */
+.prose .wide {
+  width: min(64rem, 100vw - 2rem);
+  margin-inline: calc(50% - min(32rem, 50vw - 1rem));
+  margin-block: 2rem;
+  overflow-x: auto; /* a chart's fixed columns on a phone scroll inside it, not the page */
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.prose .wide h3 {
+  margin-top: 0;
+}
+.prose .wide > * + * {
+  margin-top: 1rem;
+}
+
+/* Chat quoted in posts (Chat.astro), in the game's chat colours. */
+.chat {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-raised);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere; /* the agents' chat drops its spaces */
+}
+.prose .chat + .chat {
+  margin-top: 0;
+  border-top: 0;
+}
+.chat:not(.chat + .chat) { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+.chat:not(:has(+ .chat)) { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+.chat-at { color: var(--color-faint); }
+.chat-party .chat-msg { color: #aaaaff; }
+.chat-whisper .chat-msg { color: #ff80ff; }
+.chat-channel .chat-msg { color: #ffc0c0; }
+.chat-say .chat-msg { color: #ffffff; }
+
+/* An agent's own transcript quoted in a post (AgentSay.astro), in the post's own voice rather than the game's. */
+.prose .agent {
+  margin-block: 1.5rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--color-accent);
+}
+.prose .agent blockquote {
+  margin: 0;
+  color: var(--color-fg);
+}
+.prose .agent figcaption {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-faint);
+}
+
+/* Screenshot lightbox (Popover API). */
+html:has(.lightbox:popover-open),
+html:has(.lightbox:popover-open) body {
+  overflow: hidden;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 2rem;
+  border: 0;
+  background: color-mix(in oklab, var(--color-base) 92%, transparent);
+  backdrop-filter: blur(4px);
+}
+.lightbox:popover-open {
+  display: grid;
+  place-items: center;
+}
+.lightbox > img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 4px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  cursor: pointer;
+}
+.lightbox-close:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Code blocks: on the raised surface rather than the theme's own background. */
+.astro-code {
+  background-color: var(--color-raised) !important;
+}
+
+/* Tables in rendered markdown and the results pages. */
+.prose table,
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.prose th,
+.prose td,
+table.data th,
+table.data td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th,
+table.data th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+table.data td.num,
+table.data th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.prose img {
+  border-radius: 4px;
+  border: 1px solid var(--color-hairline);
+}
+.prose em {
+  color: var(--color-faint);
+}
+
+/* WoW class colours. */
+.cc-warrior { color: #c69b6d } .cc-paladin { color: #f48cba } .cc-hunter { color: #aad372 } .cc-rogue { color: #fff468 }
+.cc-priest { color: #f4f4f5 } .cc-death-knight { color: #c41e3a } .cc-shaman { color: #0070dd } .cc-mage { color: #3fc7eb }
+.cc-warlock { color: #8788ee } .cc-druid { color: #ff7c0a }
+
+/* A run's story: phases as h3 with the run time first, quotes from the agents' own chat. */
+.run-story h3 {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-hairline);
+}
+.run-story blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-accent);
+  font-style: italic;
+  color: var(--color-fg);
+}
+.run-story blockquote p + p {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--color-faint);
+}
+
+/* Player colours when classes repeat (a travel run of six warriors). */
+.pc-0 { color: #f5a623 } .pc-1 { color: #79c0ff } .pc-2 { color: #34d399 } .pc-3 { color: #f472b6 }
+.pc-4 { color: #c4b5fd } .pc-5 { color: #fb923c } .pc-6 { color: #a3e635 } .pc-7 { color: #f87171 }
+
+/* Chart interactivity (scripts/interact.ts). */
+.chart-tip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  max-width: 320px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 4px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  font: 11px/1.5 var(--font-mono);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+.chart-tip-head { color: var(--color-faint); }
+.chart-tip.is-pinned { pointer-events: auto; }
+.chart-tip a { color: var(--color-accent); }
+.chart-tip a:hover { text-decoration: underline; }
+[data-tip-html] { cursor: pointer; }
+[data-chart] [data-key] { transition: opacity 0.15s; }
+[data-chart].is-hl [data-key]:not(.is-on) { opacity: 0.12; }
+[data-chart] [data-key].is-off { opacity: 0 !important; pointer-events: none; }
+[data-toggle] { cursor: pointer; border-radius: 3px; padding: 0 0.25rem; }
+[data-toggle]:hover { background: var(--color-elevated); }
+[data-toggle][aria-pressed='false'] { opacity: 0.4; text-decoration: line-through; }
+.enlarge-btn {
+  font: 11px var(--font-mono);
+  color: var(--color-muted);
+  border: 1px solid var(--color-hairline);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  cursor: zoom-in;
+}
+.enlarge-btn:hover { color: var(--color-accent); border-color: var(--color-accent); }
+dialog.enlarge {
+  width: min(96vw, 1800px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-base);
+  color: var(--color-fg);
+}
+dialog.enlarge::backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: blur(3px); }
+dialog.enlarge figure { border: 0; padding: 0; background: none; }
+dialog.enlarge svg[data-zoom] { max-height: 80vh; touch-action: none; }
+.enlarge-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 4px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  cursor: pointer;
+}
+.enlarge-close:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.map-click { cursor: zoom-in; transition: border-color 0.15s; }
+.map-click:hover, .map-click:focus-visible { border-color: var(--color-accent); }
+dialog.enlarge .enlarge-hide { display: none; }
+
+table[data-sortable] th[data-sort] { cursor: pointer; user-select: none; }
+table[data-sortable] th[data-sort]:hover { color: var(--color-fg); }
+table[data-sortable] th[data-dir='desc']::after { content: ' ↓'; color: var(--color-accent); }
+table[data-sortable] th[data-dir='asc']::after { content: ' ↑'; color: var(--color-accent); }
+table.cross td.cell { min-width: 5.5rem; }
+table.cross td.cell { min-width: 4.5rem; }
+table.cross th, table.cross td { padding-left: 0.5rem; padding-right: 0.5rem; }
+
+table.cross tbody tr:hover td { background-color: color-mix(in oklab, var(--color-elevated) 70%, transparent); }
+table.cross tbody tr:hover td.cell { filter: brightness(1.15); }
+table.cross th { vertical-align: bottom; }
+
+.version-picker summary::-webkit-details-marker { display: none; }
+.version-picker[open] .chev { transform: rotate(180deg); }

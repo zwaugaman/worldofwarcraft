@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Leeroy Observer
+## Notes: Invisible local observer and native 3D screenshots while enabled.
+## Version: 1
+Settings.lua
+LeeroyObserver.lua

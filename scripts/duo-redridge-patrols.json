@@ -1,0 +1,5648 @@
+{
+  "entry": 14269,
+  "name": "Seeker Aqualon",
+  "map": 0,
+  "clearance": 60,
+  "sample_spacing": 5,
+  "paths": [
+    {
+      "path_id": 452200,
+      "points": [
+        [
+          -9387.44,
+          -2891.8
+        ],
+        [
+          -9387.4,
+          -2861.08
+        ],
+        [
+          -9390.92,
+          -2836.2
+        ],
+        [
+          -9394.38,
+          -2826.47
+        ],
+        [
+          -9422.18,
+          -2796.84
+        ],
+        [
+          -9421.52,
+          -2784.65
+        ],
+        [
+          -9407.96,
+          -2772.41
+        ],
+        [
+          -9427.84,
+          -2746.59
+        ],
+        [
+          -9465.08,
+          -2714.39
+        ],
+        [
+          -9467.01,
+          -2689.31
+        ],
+        [
+          -9435.35,
+          -2620.49
+        ],
+        [
+          -9450.35,
+          -2593.49
+        ],
+        [
+          -9483.07,
+          -2640.72
+        ],
+        [
+          -9497.22,
+          -2694.63
+        ],
+        [
+          -9426.92,
+          -2766.92
+        ],
+        [
+          -9453.95,
+          -2739.74
+        ],
+        [
+          -9470.62,
+          -2723.05
+        ],
+        [
+          -9399.17,
+          -2786.24
+        ],
+        [
+          -9391.17,
+          -2845.95
+        ]
+      ]
+    },
+    {
+      "path_id": 1341600,
+      "points": [
+        [
+          -9522.54,
+          -2969.38
+        ],
+        [
+          -9434.56,
+          -2905.12
+        ]
+      ]
+    },
+    {
+      "path_id": 1341610,
+      "points": [
+        [
+          -9612.13,
+          -3028.68
+        ],
+        [
+          -9603.81,
+          -3064.07
+        ],
+        [
+          -9583.5,
+          -3102.74
+        ],
+        [
+          -9586.62,
+          -3120.3
+        ],
+        [
+          -9603.82,
+          -3146.31
+        ],
+        [
+          -9600.13,
+          -3162.41
+        ],
+        [
+          -9558.15,
+          -3189.97
+        ],
+        [
+          -9537.45,
+          -3178.04
+        ],
+        [
+          -9504.61,
+          -3122.86
+        ],
+        [
+          -9483.22,
+          -3120.98
+        ],
+        [
+          -9472.06,
+          -3125.08
+        ]
+      ]
+    }
+  ],
+  "source": "Installed map0 Redridge creature/template/reaction data plus all three Seeker Aqualon waypoint paths. Strong or rare static spawn envelopes supplement the continuous patrol corridor.",
+  "spawn_envelopes": [
+    {
+      "guid": 4084,
+      "entry": 3134,
+      "name": "Kzixx",
+      "x": -10072.5,
+      "y": -1375.86,
+      "z": 30.2364,
+      "radius": 35.0
+    },
+    {
+      "guid": 4325,
+      "entry": 217,
+      "name": "Venom Web Spider",
+      "x": -10153.2,
+      "y": -1272.66,
+      "z": 38.8885,
+      "radius": 40.0
+    },
+    {
+      "guid": 4348,
+      "entry": 213,
+      "name": "Starving Dire Wolf",
+      "x": -10007.3,
+      "y": -1494.3,
+      "z": 28.845,
+      "radius": 40.0
+    },
+    {
+      "guid": 5183,
+      "entry": 569,
+      "name": "Green Recluse",
+      "x": -10125.8,
+      "y": -1204.35,
+      "z": 27.793,
+      "radius": 45.0
+    },
+    {
+      "guid": 5441,
+      "entry": 9777,
+      "name": "Flamekin Sprite",
+      "x": -8501.92,
+      "y": -2549.26,
+      "z": 131.087,
+      "radius": 40.0
+    },
+    {
+      "guid": 5444,
+      "entry": 9776,
+      "name": "Flamekin Spitter",
+      "x": -8500.45,
+      "y": -2539.52,
+      "z": 131.087,
+      "radius": 40.0
+    },
+    {
+      "guid": 5943,
+      "entry": 213,
+      "name": "Starving Dire Wolf",
+      "x": -10060.3,
+      "y": -1248.0,
+      "z": 29.6681,
+      "radius": 45.0
+    },
+    {
+      "guid": 5944,
+      "entry": 213,
+      "name": "Starving Dire Wolf",
+      "x": -10053.6,
+      "y": -1337.52,
+      "z": 30.8084,
+      "radius": 45.0
+    },
+    {
+      "guid": 5954,
+      "entry": 217,
+      "name": "Venom Web Spider",
+      "x": -10075.5,
+      "y": -1219.58,
+      "z": 30.6103,
+      "radius": 40.0
+    },
+    {
+      "guid": 6147,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9295.82,
+      "y": -3307.97,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 6148,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9291.38,
+      "y": -3313.79,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 6149,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9279.97,
+      "y": -3286.89,
+      "z": 132.381,
+      "radius": 35.0
+    },
+    {
+      "guid": 6159,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9013.23,
+      "y": -3209.73,
+      "z": 108.277,
+      "radius": 35.0
+    },
+    {
+      "guid": 6160,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9009.29,
+      "y": -3212.87,
+      "z": 108.175,
+      "radius": 35.0
+    },
+    {
+      "guid": 6161,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9014.05,
+      "y": -3215.53,
+      "z": 108.094,
+      "radius": 35.0
+    },
+    {
+      "guid": 6178,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9325.49,
+      "y": -2834.43,
+      "z": 68.834,
+      "radius": 35.0
+    },
+    {
+      "guid": 6179,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9355.54,
+      "y": -2778.58,
+      "z": 55.1189,
+      "radius": 40.0
+    },
+    {
+      "guid": 6180,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9339.6,
+      "y": -2806.3,
+      "z": 55.9974,
+      "radius": 35.0
+    },
+    {
+      "guid": 6181,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9405.76,
+      "y": -2831.32,
+      "z": 36.9438,
+      "radius": 40.0
+    },
+    {
+      "guid": 6182,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9333.28,
+      "y": -2835.81,
+      "z": 66.327,
+      "radius": 35.0
+    },
+    {
+      "guid": 6183,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9328.36,
+      "y": -2829.11,
+      "z": 69.4442,
+      "radius": 35.0
+    },
+    {
+      "guid": 6184,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9323.29,
+      "y": -2827.97,
+      "z": 68.8947,
+      "radius": 35.0
+    },
+    {
+      "guid": 6185,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9348.54,
+      "y": -2835.57,
+      "z": 60.8664,
+      "radius": 35.0
+    },
+    {
+      "guid": 6186,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9377.07,
+      "y": -2792.06,
+      "z": 54.227,
+      "radius": 40.0
+    },
+    {
+      "guid": 6187,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9365.6,
+      "y": -2811.07,
+      "z": 44.392,
+      "radius": 40.0
+    },
+    {
+      "guid": 6188,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9355.49,
+      "y": -2801.36,
+      "z": 54.9687,
+      "radius": 40.0
+    },
+    {
+      "guid": 6189,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9381.0,
+      "y": -2751.87,
+      "z": 54.7918,
+      "radius": 40.0
+    },
+    {
+      "guid": 6190,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9312.15,
+      "y": -2810.88,
+      "z": 73.8875,
+      "radius": 35.0
+    },
+    {
+      "guid": 6191,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9580.23,
+      "y": -3257.62,
+      "z": 49.4698,
+      "radius": 35.0
+    },
+    {
+      "guid": 6192,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9496.42,
+      "y": -3213.14,
+      "z": 62.7444,
+      "radius": 35.0
+    },
+    {
+      "guid": 6193,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9549.83,
+      "y": -3257.3,
+      "z": 49.0535,
+      "radius": 35.0
+    },
+    {
+      "guid": 6194,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9544.79,
+      "y": -3260.65,
+      "z": 49.2277,
+      "radius": 35.0
+    },
+    {
+      "guid": 6195,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9551.27,
+      "y": -3264.84,
+      "z": 49.3943,
+      "radius": 35.0
+    },
+    {
+      "guid": 6196,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9508.85,
+      "y": -3301.33,
+      "z": 48.4504,
+      "radius": 35.0
+    },
+    {
+      "guid": 6197,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9548.54,
+      "y": -3242.06,
+      "z": 51.0904,
+      "radius": 35.0
+    },
+    {
+      "guid": 6198,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9465.86,
+      "y": -3324.8,
+      "z": 3.10257,
+      "radius": 35.0
+    },
+    {
+      "guid": 6199,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9449.8,
+      "y": -3334.13,
+      "z": 5.9687,
+      "radius": 35.0
+    },
+    {
+      "guid": 6200,
+      "entry": 544,
+      "name": "Murloc Nightcrawler",
+      "x": -9422.61,
+      "y": -3324.81,
+      "z": 2.33558,
+      "radius": 35.0
+    },
+    {
+      "guid": 6201,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9434.12,
+      "y": -3332.06,
+      "z": 5.1319,
+      "radius": 35.0
+    },
+    {
+      "guid": 6202,
+      "entry": 544,
+      "name": "Murloc Nightcrawler",
+      "x": -9438.08,
+      "y": -3333.73,
+      "z": 5.81795,
+      "radius": 35.0
+    },
+    {
+      "guid": 6203,
+      "entry": 544,
+      "name": "Murloc Nightcrawler",
+      "x": -9439.37,
+      "y": -3331.28,
+      "z": 4.79289,
+      "radius": 35.0
+    },
+    {
+      "guid": 6204,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9461.09,
+      "y": -3335.59,
+      "z": 6.49758,
+      "radius": 35.0
+    },
+    {
+      "guid": 6205,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9460.58,
+      "y": -3349.75,
+      "z": 6.60973,
+      "radius": 35.0
+    },
+    {
+      "guid": 6206,
+      "entry": 544,
+      "name": "Murloc Nightcrawler",
+      "x": -9445.09,
+      "y": -3345.27,
+      "z": 6.57073,
+      "radius": 35.0
+    },
+    {
+      "guid": 6207,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9361.24,
+      "y": -3313.63,
+      "z": 92.521,
+      "radius": 35.0
+    },
+    {
+      "guid": 6208,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9392.44,
+      "y": -3335.53,
+      "z": 88.6527,
+      "radius": 35.0
+    },
+    {
+      "guid": 6209,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9373.74,
+      "y": -3317.14,
+      "z": 92.2253,
+      "radius": 35.0
+    },
+    {
+      "guid": 6210,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9414.44,
+      "y": -3391.81,
+      "z": 89.1361,
+      "radius": 35.0
+    },
+    {
+      "guid": 6211,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9413.65,
+      "y": -3381.52,
+      "z": 89.4909,
+      "radius": 35.0
+    },
+    {
+      "guid": 6212,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9407.83,
+      "y": -3385.77,
+      "z": 88.5991,
+      "radius": 35.0
+    },
+    {
+      "guid": 6213,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9347.46,
+      "y": -3360.01,
+      "z": 89.3015,
+      "radius": 35.0
+    },
+    {
+      "guid": 6214,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9378.11,
+      "y": -3359.17,
+      "z": 89.3708,
+      "radius": 35.0
+    },
+    {
+      "guid": 6215,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9433.2,
+      "y": -3368.24,
+      "z": 88.4603,
+      "radius": 35.0
+    },
+    {
+      "guid": 6252,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9384.97,
+      "y": -3346.69,
+      "z": 88.6101,
+      "radius": 40.0
+    },
+    {
+      "guid": 6253,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9361.1,
+      "y": -3303.4,
+      "z": 91.0516,
+      "radius": 40.0
+    },
+    {
+      "guid": 6254,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9337.67,
+      "y": -3411.72,
+      "z": 90.5156,
+      "radius": 40.0
+    },
+    {
+      "guid": 6255,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9362.63,
+      "y": -3401.28,
+      "z": 92.1525,
+      "radius": 40.0
+    },
+    {
+      "guid": 6256,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9370.03,
+      "y": -3344.07,
+      "z": 90.7937,
+      "radius": 40.0
+    },
+    {
+      "guid": 6257,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9391.02,
+      "y": -3409.35,
+      "z": 88.7086,
+      "radius": 40.0
+    },
+    {
+      "guid": 6258,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9406.09,
+      "y": -3408.26,
+      "z": 87.128,
+      "radius": 40.0
+    },
+    {
+      "guid": 6268,
+      "entry": 397,
+      "name": "Morganth",
+      "x": -9291.54,
+      "y": -3309.94,
+      "z": 150.233,
+      "radius": 35.0
+    },
+    {
+      "guid": 6269,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9293.8,
+      "y": -3285.93,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 6273,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9312.34,
+      "y": -2808.69,
+      "z": 74.1375,
+      "radius": 35.0
+    },
+    {
+      "guid": 6274,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9315.64,
+      "y": -2810.97,
+      "z": 73.5125,
+      "radius": 35.0
+    },
+    {
+      "guid": 6275,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9368.86,
+      "y": -3330.47,
+      "z": 92.19,
+      "radius": 35.0
+    },
+    {
+      "guid": 6278,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9289.28,
+      "y": -3282.13,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 6279,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9290.58,
+      "y": -3285.25,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 6288,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8761.4,
+      "y": -2138.31,
+      "z": 155.305,
+      "radius": 35.0
+    },
+    {
+      "guid": 6290,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9423.74,
+      "y": -3432.85,
+      "z": 88.868,
+      "radius": 35.0
+    },
+    {
+      "guid": 6295,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9098.54,
+      "y": -3183.15,
+      "z": 110.495,
+      "radius": 35.0
+    },
+    {
+      "guid": 6296,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9094.58,
+      "y": -3177.41,
+      "z": 110.27,
+      "radius": 35.0
+    },
+    {
+      "guid": 6692,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9260.82,
+      "y": -3282.74,
+      "z": 113.012,
+      "radius": 35.0
+    },
+    {
+      "guid": 6693,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9270.97,
+      "y": -3426.32,
+      "z": 114.625,
+      "radius": 35.0
+    },
+    {
+      "guid": 6709,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9576.34,
+      "y": -3281.13,
+      "z": 49.7415,
+      "radius": 35.0
+    },
+    {
+      "guid": 6710,
+      "entry": 14273,
+      "name": "Boulderheart",
+      "x": -9542.72,
+      "y": -3499.75,
+      "z": 128.858,
+      "radius": 60.0
+    },
+    {
+      "guid": 6722,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9357.39,
+      "y": -3079.56,
+      "z": 164.784,
+      "radius": 35.0
+    },
+    {
+      "guid": 6724,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9362.42,
+      "y": -3081.44,
+      "z": 164.784,
+      "radius": 35.0
+    },
+    {
+      "guid": 6726,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9709.6,
+      "y": -3067.4,
+      "z": 58.5783,
+      "radius": 35.0
+    },
+    {
+      "guid": 6727,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9658.43,
+      "y": -3122.69,
+      "z": 50.6427,
+      "radius": 40.0
+    },
+    {
+      "guid": 6728,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9686.17,
+      "y": -3088.98,
+      "z": 54.0409,
+      "radius": 35.0
+    },
+    {
+      "guid": 6729,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9650.84,
+      "y": -3201.15,
+      "z": 48.4217,
+      "radius": 45.0
+    },
+    {
+      "guid": 6730,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9625.69,
+      "y": -3206.58,
+      "z": 49.3529,
+      "radius": 35.0
+    },
+    {
+      "guid": 6731,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9651.1,
+      "y": -3235.98,
+      "z": 48.5948,
+      "radius": 45.0
+    },
+    {
+      "guid": 6733,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9655.76,
+      "y": -3152.79,
+      "z": 48.9073,
+      "radius": 40.0
+    },
+    {
+      "guid": 6734,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9575.66,
+      "y": -3222.61,
+      "z": 49.6391,
+      "radius": 35.0
+    },
+    {
+      "guid": 6735,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9635.62,
+      "y": -3261.43,
+      "z": 48.9526,
+      "radius": 35.0
+    },
+    {
+      "guid": 6736,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9713.84,
+      "y": -3106.15,
+      "z": 58.6999,
+      "radius": 35.0
+    },
+    {
+      "guid": 6737,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9547.44,
+      "y": -3246.41,
+      "z": 49.814,
+      "radius": 45.0
+    },
+    {
+      "guid": 6738,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9545.27,
+      "y": -3245.48,
+      "z": 49.8128,
+      "radius": 40.0
+    },
+    {
+      "guid": 6739,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9734.4,
+      "y": -3142.29,
+      "z": 59.0314,
+      "radius": 35.0
+    },
+    {
+      "guid": 6740,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9757.48,
+      "y": -3140.41,
+      "z": 59.0104,
+      "radius": 35.0
+    },
+    {
+      "guid": 6741,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9708.8,
+      "y": -3174.06,
+      "z": 58.7933,
+      "radius": 35.0
+    },
+    {
+      "guid": 6742,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9719.51,
+      "y": -3167.96,
+      "z": 58.982,
+      "radius": 35.0
+    },
+    {
+      "guid": 6743,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9715.42,
+      "y": -3185.43,
+      "z": 58.7338,
+      "radius": 35.0
+    },
+    {
+      "guid": 6744,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -9723.13,
+      "y": -3178.2,
+      "z": 58.7338,
+      "radius": 35.0
+    },
+    {
+      "guid": 6746,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9741.87,
+      "y": -3232.41,
+      "z": 59.1882,
+      "radius": 40.0
+    },
+    {
+      "guid": 6749,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9815.55,
+      "y": -3250.74,
+      "z": 58.9556,
+      "radius": 35.0
+    },
+    {
+      "guid": 6750,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9821.79,
+      "y": -3254.66,
+      "z": 59.2902,
+      "radius": 35.0
+    },
+    {
+      "guid": 6752,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9815.77,
+      "y": -3259.52,
+      "z": 58.9768,
+      "radius": 35.0
+    },
+    {
+      "guid": 6753,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9782.14,
+      "y": -3242.63,
+      "z": 59.0191,
+      "radius": 35.0
+    },
+    {
+      "guid": 6754,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9010.03,
+      "y": -3218.55,
+      "z": 108.742,
+      "radius": 35.0
+    },
+    {
+      "guid": 6756,
+      "entry": 579,
+      "name": "Shadowhide Assassin",
+      "x": -9361.86,
+      "y": -3285.76,
+      "z": 88.4632,
+      "radius": 35.0
+    },
+    {
+      "guid": 6758,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9683.55,
+      "y": -3029.79,
+      "z": 52.6831,
+      "radius": 45.0
+    },
+    {
+      "guid": 7454,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9195.06,
+      "y": -2894.82,
+      "z": 113.073,
+      "radius": 35.0
+    },
+    {
+      "guid": 7455,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9203.43,
+      "y": -2898.08,
+      "z": 112.992,
+      "radius": 35.0
+    },
+    {
+      "guid": 7456,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9198.21,
+      "y": -2887.29,
+      "z": 113.073,
+      "radius": 35.0
+    },
+    {
+      "guid": 7457,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -9207.29,
+      "y": -2893.75,
+      "z": 112.992,
+      "radius": 35.0
+    },
+    {
+      "guid": 7459,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9356.05,
+      "y": -3164.54,
+      "z": 83.9201,
+      "radius": 35.0
+    },
+    {
+      "guid": 7460,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9368.75,
+      "y": -3161.73,
+      "z": 83.7005,
+      "radius": 35.0
+    },
+    {
+      "guid": 7461,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9381.67,
+      "y": -3163.85,
+      "z": 83.5755,
+      "radius": 35.0
+    },
+    {
+      "guid": 7485,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9376.52,
+      "y": -3167.18,
+      "z": 83.6684,
+      "radius": 35.0
+    },
+    {
+      "guid": 7486,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9370.36,
+      "y": -3166.04,
+      "z": 83.5755,
+      "radius": 35.0
+    },
+    {
+      "guid": 7502,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9089.53,
+      "y": -3181.91,
+      "z": 109.397,
+      "radius": 35.0
+    },
+    {
+      "guid": 7503,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9338.75,
+      "y": -3312.22,
+      "z": 90.4582,
+      "radius": 35.0
+    },
+    {
+      "guid": 7513,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9162.64,
+      "y": -3314.33,
+      "z": 105.371,
+      "radius": 35.0
+    },
+    {
+      "guid": 7518,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9116.21,
+      "y": -3232.83,
+      "z": 100.599,
+      "radius": 35.0
+    },
+    {
+      "guid": 7520,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9168.75,
+      "y": -3285.69,
+      "z": 100.751,
+      "radius": 35.0
+    },
+    {
+      "guid": 7524,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9246.05,
+      "y": -3303.4,
+      "z": 106.243,
+      "radius": 35.0
+    },
+    {
+      "guid": 7525,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9107.18,
+      "y": -3218.99,
+      "z": 105.012,
+      "radius": 35.0
+    },
+    {
+      "guid": 7526,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9230.71,
+      "y": -3305.59,
+      "z": 101.551,
+      "radius": 35.0
+    },
+    {
+      "guid": 7540,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9226.43,
+      "y": -3303.31,
+      "z": 101.301,
+      "radius": 35.0
+    },
+    {
+      "guid": 7541,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9229.09,
+      "y": -3300.47,
+      "z": 101.301,
+      "radius": 35.0
+    },
+    {
+      "guid": 7542,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9253.17,
+      "y": -3218.56,
+      "z": 100.743,
+      "radius": 35.0
+    },
+    {
+      "guid": 7543,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9253.66,
+      "y": -3212.86,
+      "z": 101.015,
+      "radius": 35.0
+    },
+    {
+      "guid": 7544,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9258.04,
+      "y": -3213.46,
+      "z": 101.493,
+      "radius": 35.0
+    },
+    {
+      "guid": 7545,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9263.24,
+      "y": -3216.68,
+      "z": 102.041,
+      "radius": 35.0
+    },
+    {
+      "guid": 7584,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9266.8,
+      "y": -3354.83,
+      "z": 105.851,
+      "radius": 35.0
+    },
+    {
+      "guid": 7585,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9250.13,
+      "y": -3342.32,
+      "z": 100.933,
+      "radius": 40.0
+    },
+    {
+      "guid": 7586,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9278.9,
+      "y": -3329.47,
+      "z": 115.809,
+      "radius": 35.0
+    },
+    {
+      "guid": 7589,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9276.11,
+      "y": -3338.37,
+      "z": 112.084,
+      "radius": 35.0
+    },
+    {
+      "guid": 7594,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9285.2,
+      "y": -3328.77,
+      "z": 115.817,
+      "radius": 35.0
+    },
+    {
+      "guid": 7654,
+      "entry": 579,
+      "name": "Shadowhide Assassin",
+      "x": -9285.41,
+      "y": -3311.42,
+      "z": 115.852,
+      "radius": 35.0
+    },
+    {
+      "guid": 7655,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9358.35,
+      "y": -3084.53,
+      "z": 153.787,
+      "radius": 35.0
+    },
+    {
+      "guid": 7768,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9272.54,
+      "y": -3297.95,
+      "z": 120.518,
+      "radius": 35.0
+    },
+    {
+      "guid": 7769,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9800.33,
+      "y": -3220.85,
+      "z": 59.1028,
+      "radius": 35.0
+    },
+    {
+      "guid": 7770,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9792.49,
+      "y": -3201.28,
+      "z": 58.7338,
+      "radius": 40.0
+    },
+    {
+      "guid": 7771,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9275.99,
+      "y": -3287.19,
+      "z": 123.296,
+      "radius": 35.0
+    },
+    {
+      "guid": 8166,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9776.07,
+      "y": -3212.41,
+      "z": 58.7338,
+      "radius": 40.0
+    },
+    {
+      "guid": 8167,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9291.78,
+      "y": -3301.33,
+      "z": 129.117,
+      "radius": 35.0
+    },
+    {
+      "guid": 8168,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9776.01,
+      "y": -3229.15,
+      "z": 58.8148,
+      "radius": 40.0
+    },
+    {
+      "guid": 8308,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8789.97,
+      "y": -2132.73,
+      "z": 156.699,
+      "radius": 38.0
+    },
+    {
+      "guid": 8309,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9756.7,
+      "y": -3196.37,
+      "z": 58.7338,
+      "radius": 35.0
+    },
+    {
+      "guid": 8310,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8803.14,
+      "y": -2166.81,
+      "z": 150.934,
+      "radius": 35.0
+    },
+    {
+      "guid": 8312,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8812.68,
+      "y": -2162.45,
+      "z": 151.061,
+      "radius": 35.0
+    },
+    {
+      "guid": 8314,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9282.08,
+      "y": -3297.04,
+      "z": 115.852,
+      "radius": 35.0
+    },
+    {
+      "guid": 8315,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9280.29,
+      "y": -3311.32,
+      "z": 126.169,
+      "radius": 35.0
+    },
+    {
+      "guid": 8316,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9282.91,
+      "y": -3310.91,
+      "z": 126.169,
+      "radius": 35.0
+    },
+    {
+      "guid": 8317,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9268.45,
+      "y": -3301.96,
+      "z": 135.784,
+      "radius": 35.0
+    },
+    {
+      "guid": 8655,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9312.76,
+      "y": -2555.84,
+      "z": 19.2555,
+      "radius": 45.0
+    },
+    {
+      "guid": 8656,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9355.62,
+      "y": -2416.32,
+      "z": 40.8724,
+      "radius": 45.0
+    },
+    {
+      "guid": 8671,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9278.04,
+      "y": -3313.14,
+      "z": 141.358,
+      "radius": 35.0
+    },
+    {
+      "guid": 8672,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9267.43,
+      "y": -3297.84,
+      "z": 141.443,
+      "radius": 35.0
+    },
+    {
+      "guid": 8673,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9273.7,
+      "y": -3309.71,
+      "z": 141.443,
+      "radius": 35.0
+    },
+    {
+      "guid": 8676,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9261.71,
+      "y": -3289.28,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 8700,
+      "entry": 819,
+      "name": "Servant of Ilgalar",
+      "x": -9265.99,
+      "y": -3284.34,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 8701,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9264.64,
+      "y": -3287.75,
+      "z": 150.225,
+      "radius": 35.0
+    },
+    {
+      "guid": 8751,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9121.81,
+      "y": -3226.07,
+      "z": 101.199,
+      "radius": 35.0
+    },
+    {
+      "guid": 8752,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9122.63,
+      "y": -3234.79,
+      "z": 101.131,
+      "radius": 35.0
+    },
+    {
+      "guid": 8753,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9127.42,
+      "y": -3228.96,
+      "z": 101.224,
+      "radius": 35.0
+    },
+    {
+      "guid": 8754,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9087.19,
+      "y": -3233.6,
+      "z": 100.718,
+      "radius": 40.0
+    },
+    {
+      "guid": 8755,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9076.99,
+      "y": -3225.82,
+      "z": 101.795,
+      "radius": 40.0
+    },
+    {
+      "guid": 8765,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9231.29,
+      "y": -2925.42,
+      "z": 113.094,
+      "radius": 35.0
+    },
+    {
+      "guid": 8766,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9235.94,
+      "y": -2928.61,
+      "z": 113.094,
+      "radius": 35.0
+    },
+    {
+      "guid": 8767,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9234.39,
+      "y": -2932.01,
+      "z": 113.094,
+      "radius": 35.0
+    },
+    {
+      "guid": 8780,
+      "entry": 14357,
+      "name": "Lake Thresher",
+      "x": -9387.5,
+      "y": -2558.74,
+      "z": 40.1086,
+      "radius": 70.0
+    },
+    {
+      "guid": 9666,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8823.0,
+      "y": -1919.77,
+      "z": 124.44,
+      "radius": 35.0
+    },
+    {
+      "guid": 10053,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9265.05,
+      "y": -3209.41,
+      "z": 102.378,
+      "radius": 35.0
+    },
+    {
+      "guid": 10054,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9364.7,
+      "y": -3250.32,
+      "z": 90.5373,
+      "radius": 40.0
+    },
+    {
+      "guid": 10059,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9354.9,
+      "y": -3244.91,
+      "z": 92.4499,
+      "radius": 40.0
+    },
+    {
+      "guid": 10062,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9378.08,
+      "y": -3253.93,
+      "z": 89.7537,
+      "radius": 35.0
+    },
+    {
+      "guid": 10063,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9341.65,
+      "y": -3276.9,
+      "z": 94.1245,
+      "radius": 35.0
+    },
+    {
+      "guid": 10066,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9298.52,
+      "y": -3199.46,
+      "z": 105.035,
+      "radius": 35.0
+    },
+    {
+      "guid": 10067,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9296.33,
+      "y": -3203.91,
+      "z": 105.471,
+      "radius": 35.0
+    },
+    {
+      "guid": 10068,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9293.82,
+      "y": -3199.09,
+      "z": 105.443,
+      "radius": 35.0
+    },
+    {
+      "guid": 10069,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9420.73,
+      "y": -3155.85,
+      "z": 78.4672,
+      "radius": 35.0
+    },
+    {
+      "guid": 10070,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9314.32,
+      "y": -3218.88,
+      "z": 101.299,
+      "radius": 35.0
+    },
+    {
+      "guid": 10071,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9360.39,
+      "y": -3119.73,
+      "z": 86.1343,
+      "radius": 35.0
+    },
+    {
+      "guid": 10072,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9330.33,
+      "y": -3197.1,
+      "z": 105.392,
+      "radius": 35.0
+    },
+    {
+      "guid": 10073,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9320.23,
+      "y": -3139.82,
+      "z": 99.9838,
+      "radius": 35.0
+    },
+    {
+      "guid": 10075,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9427.83,
+      "y": -3123.26,
+      "z": 78.4761,
+      "radius": 35.0
+    },
+    {
+      "guid": 10078,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9368.99,
+      "y": -3149.92,
+      "z": 88.7154,
+      "radius": 35.0
+    },
+    {
+      "guid": 10079,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9428.49,
+      "y": -3145.47,
+      "z": 78.4672,
+      "radius": 35.0
+    },
+    {
+      "guid": 10091,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9273.21,
+      "y": -2442.02,
+      "z": 54.676,
+      "radius": 45.0
+    },
+    {
+      "guid": 10097,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9221.97,
+      "y": -2448.36,
+      "z": 57.1582,
+      "radius": 35.0
+    },
+    {
+      "guid": 10098,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9246.59,
+      "y": -2457.74,
+      "z": 55.5778,
+      "radius": 45.0
+    },
+    {
+      "guid": 10099,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9243.79,
+      "y": -2461.53,
+      "z": 55.5547,
+      "radius": 45.0
+    },
+    {
+      "guid": 10100,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9255.61,
+      "y": -2489.65,
+      "z": 48.1957,
+      "radius": 45.0
+    },
+    {
+      "guid": 10102,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9277.77,
+      "y": -2513.42,
+      "z": 35.0234,
+      "radius": 45.0
+    },
+    {
+      "guid": 10105,
+      "entry": 345,
+      "name": "Bellygrub",
+      "x": -9288.95,
+      "y": -1911.28,
+      "z": 74.9346,
+      "radius": 40.0
+    },
+    {
+      "guid": 10107,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9338.86,
+      "y": -2744.99,
+      "z": 65.0039,
+      "radius": 35.0
+    },
+    {
+      "guid": 10124,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8879.73,
+      "y": -2011.24,
+      "z": 124.55,
+      "radius": 35.0
+    },
+    {
+      "guid": 10125,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8881.47,
+      "y": -1915.72,
+      "z": 133.726,
+      "radius": 35.0
+    },
+    {
+      "guid": 10127,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8848.17,
+      "y": -1917.24,
+      "z": 126.024,
+      "radius": 35.0
+    },
+    {
+      "guid": 10132,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9230.7,
+      "y": -3233.01,
+      "z": 101.509,
+      "radius": 40.0
+    },
+    {
+      "guid": 10133,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9245.68,
+      "y": -3201.98,
+      "z": 102.128,
+      "radius": 45.0
+    },
+    {
+      "guid": 10134,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9226.05,
+      "y": -3258.2,
+      "z": 105.659,
+      "radius": 35.0
+    },
+    {
+      "guid": 10138,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9284.25,
+      "y": -2990.19,
+      "z": 119.806,
+      "radius": 35.0
+    },
+    {
+      "guid": 10154,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9286.96,
+      "y": -3182.63,
+      "z": 111.418,
+      "radius": 35.0
+    },
+    {
+      "guid": 10155,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9101.7,
+      "y": -2736.89,
+      "z": 93.9311,
+      "radius": 40.0
+    },
+    {
+      "guid": 10156,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9236.79,
+      "y": -3062.57,
+      "z": 101.252,
+      "radius": 40.0
+    },
+    {
+      "guid": 10158,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8731.73,
+      "y": -2166.8,
+      "z": 159.466,
+      "radius": 35.0
+    },
+    {
+      "guid": 10159,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8810.62,
+      "y": -2167.45,
+      "z": 150.841,
+      "radius": 35.0
+    },
+    {
+      "guid": 10165,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9236.28,
+      "y": -3238.88,
+      "z": 101.831,
+      "radius": 35.0
+    },
+    {
+      "guid": 10166,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9233.28,
+      "y": -3243.59,
+      "z": 101.602,
+      "radius": 35.0
+    },
+    {
+      "guid": 10167,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -8754.89,
+      "y": -2534.21,
+      "z": 138.162,
+      "radius": 35.0
+    },
+    {
+      "guid": 10168,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8758.51,
+      "y": -2528.69,
+      "z": 138.038,
+      "radius": 35.0
+    },
+    {
+      "guid": 10169,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9390.02,
+      "y": -2410.67,
+      "z": 45.8668,
+      "radius": 65.0
+    },
+    {
+      "guid": 10171,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8719.21,
+      "y": -2162.26,
+      "z": 157.949,
+      "radius": 35.0
+    },
+    {
+      "guid": 10172,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9028.8,
+      "y": -3214.91,
+      "z": 108.066,
+      "radius": 35.0
+    },
+    {
+      "guid": 10173,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8746.27,
+      "y": -2187.97,
+      "z": 164.024,
+      "radius": 35.0
+    },
+    {
+      "guid": 10192,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9078.26,
+      "y": -3257.91,
+      "z": 114.709,
+      "radius": 35.0
+    },
+    {
+      "guid": 10193,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8779.75,
+      "y": -2213.76,
+      "z": 142.154,
+      "radius": 40.0
+    },
+    {
+      "guid": 10195,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9520.45,
+      "y": -1921.31,
+      "z": 76.0659,
+      "radius": 65.0
+    },
+    {
+      "guid": 10197,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9207.73,
+      "y": -2852.03,
+      "z": 108.614,
+      "radius": 35.0
+    },
+    {
+      "guid": 10211,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9216.93,
+      "y": -2861.03,
+      "z": 109.607,
+      "radius": 35.0
+    },
+    {
+      "guid": 10212,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9182.41,
+      "y": -2868.55,
+      "z": 112.914,
+      "radius": 35.0
+    },
+    {
+      "guid": 10213,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9186.1,
+      "y": -2864.6,
+      "z": 112.981,
+      "radius": 35.0
+    },
+    {
+      "guid": 10214,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9185.07,
+      "y": -2878.34,
+      "z": 112.948,
+      "radius": 40.0
+    },
+    {
+      "guid": 10215,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9174.41,
+      "y": -2926.43,
+      "z": 107.849,
+      "radius": 35.0
+    },
+    {
+      "guid": 10216,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9175.15,
+      "y": -2930.81,
+      "z": 107.984,
+      "radius": 35.0
+    },
+    {
+      "guid": 10414,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9139.37,
+      "y": -2719.14,
+      "z": 93.0765,
+      "radius": 45.0
+    },
+    {
+      "guid": 10415,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9127.57,
+      "y": -2738.82,
+      "z": 94.486,
+      "radius": 45.0
+    },
+    {
+      "guid": 10418,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9200.28,
+      "y": -2740.55,
+      "z": 88.9286,
+      "radius": 45.0
+    },
+    {
+      "guid": 10419,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9206.27,
+      "y": -2739.03,
+      "z": 89.164,
+      "radius": 45.0
+    },
+    {
+      "guid": 10420,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9199.77,
+      "y": -2767.51,
+      "z": 90.0616,
+      "radius": 45.0
+    },
+    {
+      "guid": 10446,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9202.88,
+      "y": -2784.69,
+      "z": 91.3231,
+      "radius": 45.0
+    },
+    {
+      "guid": 10451,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9130.94,
+      "y": -2713.36,
+      "z": 92.0353,
+      "radius": 45.0
+    },
+    {
+      "guid": 10453,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9171.93,
+      "y": -2696.6,
+      "z": 90.2813,
+      "radius": 45.0
+    },
+    {
+      "guid": 10455,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9162.79,
+      "y": -2669.13,
+      "z": 93.6677,
+      "radius": 45.0
+    },
+    {
+      "guid": 10456,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9250.13,
+      "y": -2810.99,
+      "z": 93.3725,
+      "radius": 45.0
+    },
+    {
+      "guid": 10457,
+      "entry": 545,
+      "name": "Murloc Tidecaller",
+      "x": -9314.87,
+      "y": -2806.96,
+      "z": 73.6326,
+      "radius": 35.0
+    },
+    {
+      "guid": 10459,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9023.74,
+      "y": -2492.91,
+      "z": 129.57,
+      "radius": 65.0
+    },
+    {
+      "guid": 11672,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9286.42,
+      "y": -2422.26,
+      "z": 54.0042,
+      "radius": 45.0
+    },
+    {
+      "guid": 11673,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9322.46,
+      "y": -2419.87,
+      "z": 51.9804,
+      "radius": 45.0
+    },
+    {
+      "guid": 11675,
+      "entry": 578,
+      "name": "Murloc Scout",
+      "x": -9285.89,
+      "y": -2451.05,
+      "z": 51.6323,
+      "radius": 45.0
+    },
+    {
+      "guid": 11677,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8972.89,
+      "y": -2004.04,
+      "z": 135.57,
+      "radius": 35.0
+    },
+    {
+      "guid": 11678,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8917.21,
+      "y": -2040.44,
+      "z": 129.415,
+      "radius": 35.0
+    },
+    {
+      "guid": 11681,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8826.46,
+      "y": -2032.74,
+      "z": 129.648,
+      "radius": 35.0
+    },
+    {
+      "guid": 11837,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8872.49,
+      "y": -2056.09,
+      "z": 126.55,
+      "radius": 35.0
+    },
+    {
+      "guid": 11838,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8766.61,
+      "y": -2009.28,
+      "z": 130.254,
+      "radius": 35.0
+    },
+    {
+      "guid": 11877,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8796.47,
+      "y": -1977.42,
+      "z": 125.81,
+      "radius": 35.0
+    },
+    {
+      "guid": 11891,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8814.67,
+      "y": -2053.96,
+      "z": 128.905,
+      "radius": 35.0
+    },
+    {
+      "guid": 11897,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8795.31,
+      "y": -1973.39,
+      "z": 126.862,
+      "radius": 35.0
+    },
+    {
+      "guid": 12893,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8926.91,
+      "y": -1979.36,
+      "z": 140.028,
+      "radius": 35.0
+    },
+    {
+      "guid": 13318,
+      "entry": 711,
+      "name": "Ardo Dirtpaw",
+      "x": -8827.31,
+      "y": -1941.14,
+      "z": 133.214,
+      "radius": 35.0
+    },
+    {
+      "guid": 13319,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8833.12,
+      "y": -1945.19,
+      "z": 133.058,
+      "radius": 35.0
+    },
+    {
+      "guid": 13321,
+      "entry": 580,
+      "name": "Redridge Drudger",
+      "x": -8834.44,
+      "y": -1940.76,
+      "z": 132.951,
+      "radius": 35.0
+    },
+    {
+      "guid": 16287,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9495.44,
+      "y": -2899.71,
+      "z": 112.507,
+      "radius": 35.0
+    },
+    {
+      "guid": 16408,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8884.32,
+      "y": -2168.84,
+      "z": 132.569,
+      "radius": 35.0
+    },
+    {
+      "guid": 16410,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8887.69,
+      "y": -2178.1,
+      "z": 132.819,
+      "radius": 35.0
+    },
+    {
+      "guid": 16411,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8909.64,
+      "y": -2162.14,
+      "z": 138.799,
+      "radius": 35.0
+    },
+    {
+      "guid": 16414,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8882.73,
+      "y": -2145.15,
+      "z": 133.686,
+      "radius": 35.0
+    },
+    {
+      "guid": 16415,
+      "entry": 518,
+      "name": "Yowler",
+      "x": -8884.59,
+      "y": -2171.12,
+      "z": 132.569,
+      "radius": 35.0
+    },
+    {
+      "guid": 16416,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8889.88,
+      "y": -2166.3,
+      "z": 132.569,
+      "radius": 35.0
+    },
+    {
+      "guid": 16418,
+      "entry": 445,
+      "name": "Redridge Alpha",
+      "x": -8913.98,
+      "y": -2129.07,
+      "z": 135.305,
+      "radius": 35.0
+    },
+    {
+      "guid": 16460,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9131.89,
+      "y": -2609.04,
+      "z": 112.168,
+      "radius": 45.0
+    },
+    {
+      "guid": 16461,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8752.61,
+      "y": -2503.71,
+      "z": 132.91,
+      "radius": 40.0
+    },
+    {
+      "guid": 16465,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -8856.23,
+      "y": -2537.57,
+      "z": 138.371,
+      "radius": 35.0
+    },
+    {
+      "guid": 16467,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -8834.85,
+      "y": -2494.08,
+      "z": 132.981,
+      "radius": 40.0
+    },
+    {
+      "guid": 16468,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -8813.88,
+      "y": -2616.47,
+      "z": 153.845,
+      "radius": 40.0
+    },
+    {
+      "guid": 16469,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8732.19,
+      "y": -2472.43,
+      "z": 133.215,
+      "radius": 35.0
+    },
+    {
+      "guid": 16470,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -8841.39,
+      "y": -2515.96,
+      "z": 133.203,
+      "radius": 35.0
+    },
+    {
+      "guid": 16471,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -8838.43,
+      "y": -2514.87,
+      "z": 133.276,
+      "radius": 35.0
+    },
+    {
+      "guid": 16473,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8789.97,
+      "y": -2421.55,
+      "z": 159.438,
+      "radius": 35.0
+    },
+    {
+      "guid": 16474,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8782.85,
+      "y": -2417.19,
+      "z": 156.187,
+      "radius": 35.0
+    },
+    {
+      "guid": 17087,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8859.22,
+      "y": -2523.0,
+      "z": 133.914,
+      "radius": 40.0
+    },
+    {
+      "guid": 17316,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8726.0,
+      "y": -2374.53,
+      "z": 158.036,
+      "radius": 35.0
+    },
+    {
+      "guid": 17317,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8757.97,
+      "y": -2367.63,
+      "z": 157.606,
+      "radius": 40.0
+    },
+    {
+      "guid": 17318,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8724.23,
+      "y": -2347.55,
+      "z": 156.0,
+      "radius": 35.0
+    },
+    {
+      "guid": 17319,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8718.67,
+      "y": -2342.11,
+      "z": 156.0,
+      "radius": 35.0
+    },
+    {
+      "guid": 17320,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8731.44,
+      "y": -2350.1,
+      "z": 156.307,
+      "radius": 35.0
+    },
+    {
+      "guid": 17321,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8715.86,
+      "y": -2155.98,
+      "z": 158.518,
+      "radius": 35.0
+    },
+    {
+      "guid": 17322,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8759.72,
+      "y": -2380.98,
+      "z": 156.724,
+      "radius": 40.0
+    },
+    {
+      "guid": 17323,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8693.64,
+      "y": -2147.79,
+      "z": 158.445,
+      "radius": 35.0
+    },
+    {
+      "guid": 17324,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8707.1,
+      "y": -2329.1,
+      "z": 156.791,
+      "radius": 40.0
+    },
+    {
+      "guid": 17325,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8697.62,
+      "y": -2166.55,
+      "z": 157.133,
+      "radius": 35.0
+    },
+    {
+      "guid": 17326,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8685.82,
+      "y": -2345.84,
+      "z": 157.181,
+      "radius": 35.0
+    },
+    {
+      "guid": 17327,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8691.12,
+      "y": -2342.73,
+      "z": 156.396,
+      "radius": 35.0
+    },
+    {
+      "guid": 17328,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8688.94,
+      "y": -2351.09,
+      "z": 157.86,
+      "radius": 35.0
+    },
+    {
+      "guid": 17331,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8688.63,
+      "y": -2318.55,
+      "z": 156.416,
+      "radius": 40.0
+    },
+    {
+      "guid": 17332,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8672.24,
+      "y": -2318.15,
+      "z": 156.041,
+      "radius": 40.0
+    },
+    {
+      "guid": 17333,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8677.03,
+      "y": -2269.45,
+      "z": 155.398,
+      "radius": 40.0
+    },
+    {
+      "guid": 17334,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8718.72,
+      "y": -2229.81,
+      "z": 154.778,
+      "radius": 38.0
+    },
+    {
+      "guid": 17335,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8667.85,
+      "y": -2265.95,
+      "z": 157.107,
+      "radius": 35.0
+    },
+    {
+      "guid": 17337,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8679.48,
+      "y": -2242.8,
+      "z": 156.138,
+      "radius": 35.0
+    },
+    {
+      "guid": 17562,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8656.91,
+      "y": -2253.53,
+      "z": 154.088,
+      "radius": 35.0
+    },
+    {
+      "guid": 17564,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8702.55,
+      "y": -2232.12,
+      "z": 154.532,
+      "radius": 35.0
+    },
+    {
+      "guid": 17565,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8711.74,
+      "y": -2247.49,
+      "z": 154.723,
+      "radius": 35.0
+    },
+    {
+      "guid": 17567,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8702.1,
+      "y": -2214.39,
+      "z": 153.503,
+      "radius": 40.0
+    },
+    {
+      "guid": 17572,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8698.52,
+      "y": -2211.72,
+      "z": 153.082,
+      "radius": 35.0
+    },
+    {
+      "guid": 17573,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8749.44,
+      "y": -2207.81,
+      "z": 153.564,
+      "radius": 38.0
+    },
+    {
+      "guid": 17574,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8744.25,
+      "y": -2191.17,
+      "z": 152.766,
+      "radius": 38.0
+    },
+    {
+      "guid": 17575,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8737.43,
+      "y": -2213.5,
+      "z": 149.96,
+      "radius": 38.0
+    },
+    {
+      "guid": 17576,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8759.77,
+      "y": -2198.37,
+      "z": 156.494,
+      "radius": 35.0
+    },
+    {
+      "guid": 17578,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8814.12,
+      "y": -2219.44,
+      "z": 143.043,
+      "radius": 35.0
+    },
+    {
+      "guid": 17871,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8760.77,
+      "y": -2253.44,
+      "z": 152.291,
+      "radius": 38.0
+    },
+    {
+      "guid": 17872,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8798.0,
+      "y": -2190.77,
+      "z": 141.994,
+      "radius": 38.0
+    },
+    {
+      "guid": 17873,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8824.79,
+      "y": -2191.59,
+      "z": 138.558,
+      "radius": 38.0
+    },
+    {
+      "guid": 17875,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8818.63,
+      "y": -2182.18,
+      "z": 139.063,
+      "radius": 38.0
+    },
+    {
+      "guid": 17876,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8788.47,
+      "y": -2187.71,
+      "z": 142.028,
+      "radius": 38.0
+    },
+    {
+      "guid": 17878,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8776.02,
+      "y": -2193.54,
+      "z": 141.115,
+      "radius": 38.0
+    },
+    {
+      "guid": 17879,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8798.71,
+      "y": -2234.86,
+      "z": 146.048,
+      "radius": 35.0
+    },
+    {
+      "guid": 17903,
+      "entry": 435,
+      "name": "Blackrock Champion",
+      "x": -8764.91,
+      "y": -2258.66,
+      "z": 151.189,
+      "radius": 35.0
+    },
+    {
+      "guid": 17913,
+      "entry": 4463,
+      "name": "Blackrock Summoner",
+      "x": -8753.45,
+      "y": -2236.94,
+      "z": 153.358,
+      "radius": 35.0
+    },
+    {
+      "guid": 17958,
+      "entry": 615,
+      "name": "Blackrock Tracker",
+      "x": -8728.73,
+      "y": -2246.21,
+      "z": 154.735,
+      "radius": 38.0
+    },
+    {
+      "guid": 17972,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9522.55,
+      "y": -2880.2,
+      "z": 94.4276,
+      "radius": 40.0
+    },
+    {
+      "guid": 18374,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9509.08,
+      "y": -2922.85,
+      "z": 109.308,
+      "radius": 35.0
+    },
+    {
+      "guid": 18375,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9467.05,
+      "y": -2968.26,
+      "z": 126.567,
+      "radius": 35.0
+    },
+    {
+      "guid": 18377,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9473.49,
+      "y": -2972.03,
+      "z": 126.762,
+      "radius": 35.0
+    },
+    {
+      "guid": 18378,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9534.49,
+      "y": -2920.27,
+      "z": 106.696,
+      "radius": 35.0
+    },
+    {
+      "guid": 18379,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9283.71,
+      "y": -3027.75,
+      "z": 120.777,
+      "radius": 40.0
+    },
+    {
+      "guid": 18381,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9164.99,
+      "y": -3180.02,
+      "z": 103.769,
+      "radius": 40.0
+    },
+    {
+      "guid": 18382,
+      "entry": 334,
+      "name": "Gath'Ilzogg",
+      "x": -9382.84,
+      "y": -3082.02,
+      "z": 158.155,
+      "radius": 60.0
+    },
+    {
+      "guid": 18383,
+      "entry": 335,
+      "name": "Singe",
+      "x": -9386.9,
+      "y": -3084.96,
+      "z": 158.155,
+      "radius": 60.0
+    },
+    {
+      "guid": 18384,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9378.56,
+      "y": -3076.05,
+      "z": 158.155,
+      "radius": 35.0
+    },
+    {
+      "guid": 18385,
+      "entry": 4464,
+      "name": "Blackrock Gladiator",
+      "x": -9389.81,
+      "y": -3077.22,
+      "z": 158.155,
+      "radius": 35.0
+    },
+    {
+      "guid": 18386,
+      "entry": 434,
+      "name": "Rabid Shadowhide Gnoll",
+      "x": -9159.48,
+      "y": -3139.61,
+      "z": 101.101,
+      "radius": 35.0
+    },
+    {
+      "guid": 18387,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9138.18,
+      "y": -3196.13,
+      "z": 107.447,
+      "radius": 35.0
+    },
+    {
+      "guid": 18388,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9500.56,
+      "y": -2918.37,
+      "z": 109.088,
+      "radius": 35.0
+    },
+    {
+      "guid": 18389,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9439.13,
+      "y": -3080.34,
+      "z": 136.688,
+      "radius": 35.0
+    },
+    {
+      "guid": 18394,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9392.91,
+      "y": -3015.43,
+      "z": 136.81,
+      "radius": 40.0
+    },
+    {
+      "guid": 18396,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9392.3,
+      "y": -3017.34,
+      "z": 136.81,
+      "radius": 40.0
+    },
+    {
+      "guid": 18397,
+      "entry": 486,
+      "name": "Tharil'zun",
+      "x": -9442.19,
+      "y": -3074.29,
+      "z": 136.676,
+      "radius": 60.0
+    },
+    {
+      "guid": 18433,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9380.08,
+      "y": -3059.85,
+      "z": 139.298,
+      "radius": 35.0
+    },
+    {
+      "guid": 18434,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9389.49,
+      "y": -3024.51,
+      "z": 136.81,
+      "radius": 40.0
+    },
+    {
+      "guid": 18435,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9400.14,
+      "y": -3010.42,
+      "z": 136.704,
+      "radius": 35.0
+    },
+    {
+      "guid": 18436,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9404.86,
+      "y": -3009.31,
+      "z": 136.704,
+      "radius": 35.0
+    },
+    {
+      "guid": 18437,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9399.29,
+      "y": -3006.63,
+      "z": 136.81,
+      "radius": 35.0
+    },
+    {
+      "guid": 18438,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9350.46,
+      "y": -3034.49,
+      "z": 136.307,
+      "radius": 35.0
+    },
+    {
+      "guid": 18439,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9353.37,
+      "y": -3029.71,
+      "z": 136.588,
+      "radius": 35.0
+    },
+    {
+      "guid": 18440,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9358.32,
+      "y": -3027.09,
+      "z": 136.758,
+      "radius": 35.0
+    },
+    {
+      "guid": 18441,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9361.88,
+      "y": -3082.55,
+      "z": 149.581,
+      "radius": 35.0
+    },
+    {
+      "guid": 18442,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9410.3,
+      "y": -3086.12,
+      "z": 139.856,
+      "radius": 35.0
+    },
+    {
+      "guid": 18443,
+      "entry": 4464,
+      "name": "Blackrock Gladiator",
+      "x": -9401.48,
+      "y": -3090.75,
+      "z": 139.856,
+      "radius": 35.0
+    },
+    {
+      "guid": 18444,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9406.03,
+      "y": -3089.28,
+      "z": 139.856,
+      "radius": 35.0
+    },
+    {
+      "guid": 18445,
+      "entry": 4464,
+      "name": "Blackrock Gladiator",
+      "x": -9371.32,
+      "y": -3050.18,
+      "z": 156.861,
+      "radius": 35.0
+    },
+    {
+      "guid": 18446,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9365.92,
+      "y": -3051.78,
+      "z": 156.861,
+      "radius": 35.0
+    },
+    {
+      "guid": 18447,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9382.88,
+      "y": -3039.52,
+      "z": 139.437,
+      "radius": 35.0
+    },
+    {
+      "guid": 18448,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9390.65,
+      "y": -3039.86,
+      "z": 139.437,
+      "radius": 35.0
+    },
+    {
+      "guid": 18449,
+      "entry": 431,
+      "name": "Shadowhide Slayer",
+      "x": -9111.58,
+      "y": -3311.35,
+      "z": 102.705,
+      "radius": 45.0
+    },
+    {
+      "guid": 18450,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9134.28,
+      "y": -3306.48,
+      "z": 103.221,
+      "radius": 45.0
+    },
+    {
+      "guid": 18451,
+      "entry": 4464,
+      "name": "Blackrock Gladiator",
+      "x": -9379.59,
+      "y": -3075.51,
+      "z": 140.775,
+      "radius": 35.0
+    },
+    {
+      "guid": 18452,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9379.13,
+      "y": -3068.04,
+      "z": 140.758,
+      "radius": 35.0
+    },
+    {
+      "guid": 18453,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9385.37,
+      "y": -3075.57,
+      "z": 140.758,
+      "radius": 35.0
+    },
+    {
+      "guid": 18454,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9382.43,
+      "y": -3077.34,
+      "z": 140.762,
+      "radius": 35.0
+    },
+    {
+      "guid": 18455,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9360.73,
+      "y": -3081.39,
+      "z": 155.48,
+      "radius": 40.0
+    },
+    {
+      "guid": 18456,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9386.2,
+      "y": -3051.99,
+      "z": 156.861,
+      "radius": 35.0
+    },
+    {
+      "guid": 18457,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9390.71,
+      "y": -3053.79,
+      "z": 156.861,
+      "radius": 35.0
+    },
+    {
+      "guid": 18458,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9367.44,
+      "y": -3076.13,
+      "z": 149.58,
+      "radius": 35.0
+    },
+    {
+      "guid": 18459,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9390.62,
+      "y": -3056.87,
+      "z": 139.298,
+      "radius": 35.0
+    },
+    {
+      "guid": 20703,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9396.15,
+      "y": -3074.33,
+      "z": 140.858,
+      "radius": 35.0
+    },
+    {
+      "guid": 20704,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9397.55,
+      "y": -3069.87,
+      "z": 140.758,
+      "radius": 35.0
+    },
+    {
+      "guid": 20705,
+      "entry": 4462,
+      "name": "Blackrock Hunter",
+      "x": -9377.52,
+      "y": -3073.93,
+      "z": 149.58,
+      "radius": 35.0
+    },
+    {
+      "guid": 20706,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9377.03,
+      "y": -3068.71,
+      "z": 149.58,
+      "radius": 35.0
+    },
+    {
+      "guid": 20707,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9357.78,
+      "y": -3000.23,
+      "z": 137.079,
+      "radius": 35.0
+    },
+    {
+      "guid": 20708,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9367.85,
+      "y": -2991.52,
+      "z": 138.541,
+      "radius": 35.0
+    },
+    {
+      "guid": 20709,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9178.1,
+      "y": -3230.13,
+      "z": 105.545,
+      "radius": 40.0
+    },
+    {
+      "guid": 20713,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9415.97,
+      "y": -3075.98,
+      "z": 136.802,
+      "radius": 35.0
+    },
+    {
+      "guid": 20714,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9420.07,
+      "y": -3080.51,
+      "z": 136.802,
+      "radius": 35.0
+    },
+    {
+      "guid": 22273,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9083.33,
+      "y": -3313.57,
+      "z": 103.142,
+      "radius": 35.0
+    },
+    {
+      "guid": 22275,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9168.75,
+      "y": -3239.58,
+      "z": 102.747,
+      "radius": 40.0
+    },
+    {
+      "guid": 22276,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9160.66,
+      "y": -3285.01,
+      "z": 101.877,
+      "radius": 35.0
+    },
+    {
+      "guid": 22277,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9160.84,
+      "y": -3289.71,
+      "z": 102.128,
+      "radius": 35.0
+    },
+    {
+      "guid": 22278,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9167.37,
+      "y": -3290.33,
+      "z": 101.679,
+      "radius": 35.0
+    },
+    {
+      "guid": 25447,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9288.48,
+      "y": -2998.13,
+      "z": 119.47,
+      "radius": 35.0
+    },
+    {
+      "guid": 25449,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9308.72,
+      "y": -2942.36,
+      "z": 128.656,
+      "radius": 35.0
+    },
+    {
+      "guid": 26004,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9290.96,
+      "y": -2955.23,
+      "z": 128.936,
+      "radius": 35.0
+    },
+    {
+      "guid": 26039,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9297.52,
+      "y": -2952.91,
+      "z": 128.936,
+      "radius": 35.0
+    },
+    {
+      "guid": 26167,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9337.76,
+      "y": -3025.9,
+      "z": 135.564,
+      "radius": 40.0
+    },
+    {
+      "guid": 26168,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9110.89,
+      "y": -3282.96,
+      "z": 103.893,
+      "radius": 35.0
+    },
+    {
+      "guid": 26171,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9310.21,
+      "y": -2975.37,
+      "z": 122.8,
+      "radius": 35.0
+    },
+    {
+      "guid": 28328,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9142.97,
+      "y": -3267.64,
+      "z": 102.015,
+      "radius": 40.0
+    },
+    {
+      "guid": 28330,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9285.12,
+      "y": -2935.32,
+      "z": 128.947,
+      "radius": 35.0
+    },
+    {
+      "guid": 28331,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9280.19,
+      "y": -2940.93,
+      "z": 128.945,
+      "radius": 35.0
+    },
+    {
+      "guid": 28332,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9287.24,
+      "y": -2949.96,
+      "z": 128.939,
+      "radius": 35.0
+    },
+    {
+      "guid": 28336,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9213.93,
+      "y": -3192.18,
+      "z": 107.49,
+      "radius": 35.0
+    },
+    {
+      "guid": 28337,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9293.2,
+      "y": -2943.88,
+      "z": 163.947,
+      "radius": 35.0
+    },
+    {
+      "guid": 28338,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9298.27,
+      "y": -2940.57,
+      "z": 142.652,
+      "radius": 35.0
+    },
+    {
+      "guid": 28359,
+      "entry": 429,
+      "name": "Shadowhide Darkweaver",
+      "x": -9215.73,
+      "y": -3306.54,
+      "z": 100.277,
+      "radius": 40.0
+    },
+    {
+      "guid": 28360,
+      "entry": 433,
+      "name": "Shadowhide Gnoll",
+      "x": -9210.04,
+      "y": -3132.54,
+      "z": 104.794,
+      "radius": 45.0
+    },
+    {
+      "guid": 28361,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9123.4,
+      "y": -3306.11,
+      "z": 103.065,
+      "radius": 45.0
+    },
+    {
+      "guid": 28362,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9278.73,
+      "y": -2939.37,
+      "z": 134.909,
+      "radius": 40.0
+    },
+    {
+      "guid": 28366,
+      "entry": 4064,
+      "name": "Blackrock Scout",
+      "x": -9290.62,
+      "y": -2948.03,
+      "z": 164.031,
+      "radius": 35.0
+    },
+    {
+      "guid": 28375,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9214.94,
+      "y": -3337.47,
+      "z": 104.335,
+      "radius": 40.0
+    },
+    {
+      "guid": 28459,
+      "entry": 584,
+      "name": "Kazon",
+      "x": -8694.7,
+      "y": -2328.5,
+      "z": 156.476,
+      "radius": 65.0
+    },
+    {
+      "guid": 28480,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9148.3,
+      "y": -3209.08,
+      "z": 105.494,
+      "radius": 65.0
+    },
+    {
+      "guid": 29885,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9159.75,
+      "y": -3346.15,
+      "z": 105.242,
+      "radius": 35.0
+    },
+    {
+      "guid": 29886,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9105.33,
+      "y": -3326.74,
+      "z": 100.807,
+      "radius": 45.0
+    },
+    {
+      "guid": 29887,
+      "entry": 432,
+      "name": "Shadowhide Brute",
+      "x": -9100.55,
+      "y": -3333.91,
+      "z": 100.524,
+      "radius": 35.0
+    },
+    {
+      "guid": 29888,
+      "entry": 568,
+      "name": "Shadowhide Warrior",
+      "x": -9089.38,
+      "y": -3325.75,
+      "z": 102.066,
+      "radius": 45.0
+    },
+    {
+      "guid": 29889,
+      "entry": 703,
+      "name": "Lieutenant Fangore",
+      "x": -9111.58,
+      "y": -3311.35,
+      "z": 102.705,
+      "radius": 35.0
+    },
+    {
+      "guid": 29890,
+      "entry": 14357,
+      "name": "Lake Thresher",
+      "x": -9508.0,
+      "y": -2490.79,
+      "z": 37.1252,
+      "radius": 70.0
+    },
+    {
+      "guid": 31806,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9230.09,
+      "y": -2702.39,
+      "z": 89.086,
+      "radius": 65.0
+    },
+    {
+      "guid": 31808,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9163.74,
+      "y": -2416.26,
+      "z": 104.905,
+      "radius": 40.0
+    },
+    {
+      "guid": 31809,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9164.03,
+      "y": -2442.94,
+      "z": 110.932,
+      "radius": 35.0
+    },
+    {
+      "guid": 31810,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9166.05,
+      "y": -2418.29,
+      "z": 105.708,
+      "radius": 35.0
+    },
+    {
+      "guid": 31811,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9174.09,
+      "y": -2452.13,
+      "z": 118.256,
+      "radius": 35.0
+    },
+    {
+      "guid": 31812,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9229.9,
+      "y": -2375.24,
+      "z": 91.9176,
+      "radius": 35.0
+    },
+    {
+      "guid": 31813,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9235.0,
+      "y": -2376.05,
+      "z": 92.1701,
+      "radius": 35.0
+    },
+    {
+      "guid": 31814,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9237.37,
+      "y": -2378.63,
+      "z": 92.3221,
+      "radius": 35.0
+    },
+    {
+      "guid": 31823,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9493.12,
+      "y": -2938.55,
+      "z": 115.452,
+      "radius": 35.0
+    },
+    {
+      "guid": 31824,
+      "entry": 437,
+      "name": "Blackrock Renegade",
+      "x": -9526.83,
+      "y": -2873.19,
+      "z": 91.8719,
+      "radius": 40.0
+    },
+    {
+      "guid": 31827,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9446.0,
+      "y": -2992.99,
+      "z": 136.895,
+      "radius": 35.0
+    },
+    {
+      "guid": 31828,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9438.59,
+      "y": -3004.44,
+      "z": 137.579,
+      "radius": 35.0
+    },
+    {
+      "guid": 31829,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9430.26,
+      "y": -2953.52,
+      "z": 115.942,
+      "radius": 40.0
+    },
+    {
+      "guid": 31830,
+      "entry": 440,
+      "name": "Blackrock Grunt",
+      "x": -9170.93,
+      "y": -2400.95,
+      "z": 104.074,
+      "radius": 35.0
+    },
+    {
+      "guid": 31831,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9172.25,
+      "y": -2402.47,
+      "z": 104.433,
+      "radius": 35.0
+    },
+    {
+      "guid": 31832,
+      "entry": 485,
+      "name": "Blackrock Outrunner",
+      "x": -9138.15,
+      "y": -2556.15,
+      "z": 116.649,
+      "radius": 40.0
+    },
+    {
+      "guid": 31835,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9449.31,
+      "y": -3020.26,
+      "z": 136.87,
+      "radius": 35.0
+    },
+    {
+      "guid": 31836,
+      "entry": 4065,
+      "name": "Blackrock Sentry",
+      "x": -9420.86,
+      "y": -3052.87,
+      "z": 136.777,
+      "radius": 35.0
+    },
+    {
+      "guid": 31837,
+      "entry": 436,
+      "name": "Blackrock Shadowcaster",
+      "x": -9429.38,
+      "y": -3050.43,
+      "z": 136.776,
+      "radius": 35.0
+    },
+    {
+      "guid": 31838,
+      "entry": 505,
+      "name": "Greater Tarantula",
+      "x": -9184.43,
+      "y": -2708.43,
+      "z": 89.315,
+      "radius": 45.0
+    },
+    {
+      "guid": 33135,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10083.9,
+      "y": -2801.88,
+      "z": 29.1938,
+      "radius": 35.0
+    },
+    {
+      "guid": 33801,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10085.3,
+      "y": -2830.86,
+      "z": 28.3668,
+      "radius": 35.0
+    },
+    {
+      "guid": 33803,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10102.2,
+      "y": -2799.19,
+      "z": 22.5713,
+      "radius": 35.0
+    },
+    {
+      "guid": 33804,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10093.0,
+      "y": -2818.93,
+      "z": 22.4333,
+      "radius": 35.0
+    },
+    {
+      "guid": 33805,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10108.5,
+      "y": -2807.66,
+      "z": 22.5874,
+      "radius": 35.0
+    },
+    {
+      "guid": 33806,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10098.0,
+      "y": -2800.98,
+      "z": 22.6063,
+      "radius": 35.0
+    },
+    {
+      "guid": 33807,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10119.1,
+      "y": -2806.79,
+      "z": 22.4468,
+      "radius": 35.0
+    },
+    {
+      "guid": 33813,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10196.1,
+      "y": -3082.58,
+      "z": 23.1966,
+      "radius": 45.0
+    },
+    {
+      "guid": 33922,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10184.5,
+      "y": -3042.27,
+      "z": 17.4803,
+      "radius": 45.0
+    },
+    {
+      "guid": 34159,
+      "entry": 11198,
+      "name": "Broken Exile",
+      "x": -10127.5,
+      "y": -2839.57,
+      "z": 22.3175,
+      "radius": 35.0
+    },
+    {
+      "guid": 34162,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10177.5,
+      "y": -2895.34,
+      "z": 18.3741,
+      "radius": 40.0
+    },
+    {
+      "guid": 34163,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10137.6,
+      "y": -2936.04,
+      "z": 17.9086,
+      "radius": 45.0
+    },
+    {
+      "guid": 37592,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10100.1,
+      "y": -3232.95,
+      "z": 20.6241,
+      "radius": 40.0
+    },
+    {
+      "guid": 37613,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10164.3,
+      "y": -2988.84,
+      "z": 23.1682,
+      "radius": 45.0
+    },
+    {
+      "guid": 37710,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10188.2,
+      "y": -3298.23,
+      "z": 17.5806,
+      "radius": 45.0
+    },
+    {
+      "guid": 37711,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10160.1,
+      "y": -3353.17,
+      "z": 17.9509,
+      "radius": 45.0
+    },
+    {
+      "guid": 37835,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10137.3,
+      "y": -3318.67,
+      "z": 22.5177,
+      "radius": 40.0
+    },
+    {
+      "guid": 38733,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10143.5,
+      "y": -3373.39,
+      "z": 18.1241,
+      "radius": 40.0
+    },
+    {
+      "guid": 38744,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10148.7,
+      "y": -3219.68,
+      "z": 23.0219,
+      "radius": 40.0
+    },
+    {
+      "guid": 38745,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10115.2,
+      "y": -3383.27,
+      "z": 21.1814,
+      "radius": 40.0
+    },
+    {
+      "guid": 38750,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10182.9,
+      "y": -3396.66,
+      "z": 17.4991,
+      "radius": 45.0
+    },
+    {
+      "guid": 38771,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10092.8,
+      "y": -3061.25,
+      "z": 23.5908,
+      "radius": 45.0
+    },
+    {
+      "guid": 38773,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10064.9,
+      "y": -3214.81,
+      "z": 23.1158,
+      "radius": 40.0
+    },
+    {
+      "guid": 38774,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10042.9,
+      "y": -3279.24,
+      "z": 27.5999,
+      "radius": 40.0
+    },
+    {
+      "guid": 38776,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10170.5,
+      "y": -2808.6,
+      "z": 20.7491,
+      "radius": 35.0
+    },
+    {
+      "guid": 38778,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10147.4,
+      "y": -3189.19,
+      "z": 18.7383,
+      "radius": 40.0
+    },
+    {
+      "guid": 38784,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10051.9,
+      "y": -3597.99,
+      "z": 19.6241,
+      "radius": 40.0
+    },
+    {
+      "guid": 38786,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -10056.1,
+      "y": -3562.79,
+      "z": 18.6126,
+      "radius": 40.0
+    },
+    {
+      "guid": 38788,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -10108.1,
+      "y": -3508.9,
+      "z": 19.1241,
+      "radius": 40.0
+    },
+    {
+      "guid": 38789,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -10078.4,
+      "y": -3546.36,
+      "z": 17.8741,
+      "radius": 40.0
+    },
+    {
+      "guid": 38795,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10090.8,
+      "y": -3520.74,
+      "z": 21.7168,
+      "radius": 40.0
+    },
+    {
+      "guid": 38803,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10108.6,
+      "y": -3346.82,
+      "z": 17.4991,
+      "radius": 40.0
+    },
+    {
+      "guid": 38804,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10191.5,
+      "y": -3150.52,
+      "z": 22.0958,
+      "radius": 45.0
+    },
+    {
+      "guid": 38805,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10091.9,
+      "y": -3128.97,
+      "z": 23.3028,
+      "radius": 40.0
+    },
+    {
+      "guid": 38806,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10160.2,
+      "y": -3108.58,
+      "z": 19.7073,
+      "radius": 40.0
+    },
+    {
+      "guid": 38807,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10076.2,
+      "y": -3159.66,
+      "z": 21.8028,
+      "radius": 40.0
+    },
+    {
+      "guid": 38809,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10098.4,
+      "y": -3138.55,
+      "z": 23.4276,
+      "radius": 40.0
+    },
+    {
+      "guid": 38810,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10058.4,
+      "y": -3074.85,
+      "z": 22.4332,
+      "radius": 40.0
+    },
+    {
+      "guid": 38811,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10094.1,
+      "y": -3081.26,
+      "z": 22.1928,
+      "radius": 40.0
+    },
+    {
+      "guid": 38812,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10133.6,
+      "y": -3410.68,
+      "z": 23.4991,
+      "radius": 40.0
+    },
+    {
+      "guid": 38817,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10063.2,
+      "y": -2984.62,
+      "z": 21.9762,
+      "radius": 45.0
+    },
+    {
+      "guid": 38818,
+      "entry": 862,
+      "name": "Stonard Explorer",
+      "x": -10000.3,
+      "y": -3495.59,
+      "z": 24.0901,
+      "radius": 40.0
+    },
+    {
+      "guid": 38820,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10111.4,
+      "y": -3082.44,
+      "z": 21.8887,
+      "radius": 40.0
+    },
+    {
+      "guid": 38844,
+      "entry": 17115,
+      "name": "Cursed Lost One",
+      "x": -10065.9,
+      "y": -3519.39,
+      "z": 22.3573,
+      "radius": 40.0
+    },
+    {
+      "guid": 38858,
+      "entry": 862,
+      "name": "Stonard Explorer",
+      "x": -10085.3,
+      "y": -3392.55,
+      "z": 20.6477,
+      "radius": 40.0
+    },
+    {
+      "guid": 38859,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -10005.4,
+      "y": -3487.94,
+      "z": 22.027,
+      "radius": 40.0
+    },
+    {
+      "guid": 38860,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10086.3,
+      "y": -3339.07,
+      "z": 20.4792,
+      "radius": 40.0
+    },
+    {
+      "guid": 38874,
+      "entry": 1081,
+      "name": "Mire Lord",
+      "x": -10100.7,
+      "y": -2348.96,
+      "z": 25.4067,
+      "radius": 35.0
+    },
+    {
+      "guid": 38875,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10197.6,
+      "y": -2739.86,
+      "z": 23.407,
+      "radius": 45.0
+    },
+    {
+      "guid": 38878,
+      "entry": 1082,
+      "name": "Sawtooth Crocolisk",
+      "x": -10157.0,
+      "y": -3589.51,
+      "z": 23.2607,
+      "radius": 40.0
+    },
+    {
+      "guid": 38890,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10083.9,
+      "y": -3018.6,
+      "z": 23.504,
+      "radius": 45.0
+    },
+    {
+      "guid": 38895,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10097.0,
+      "y": -3276.23,
+      "z": 20.8935,
+      "radius": 40.0
+    },
+    {
+      "guid": 38896,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10061.7,
+      "y": -3409.28,
+      "z": 19.9417,
+      "radius": 40.0
+    },
+    {
+      "guid": 38897,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10089.5,
+      "y": -3455.38,
+      "z": 21.001,
+      "radius": 40.0
+    },
+    {
+      "guid": 38898,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10170.5,
+      "y": -3552.3,
+      "z": 18.4429,
+      "radius": 40.0
+    },
+    {
+      "guid": 38899,
+      "entry": 755,
+      "name": "Lost One Mudlurker",
+      "x": -10039.2,
+      "y": -3360.34,
+      "z": 24.2521,
+      "radius": 40.0
+    },
+    {
+      "guid": 38900,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10079.1,
+      "y": -3480.19,
+      "z": 24.5784,
+      "radius": 35.0
+    },
+    {
+      "guid": 38901,
+      "entry": 757,
+      "name": "Lost One Fisherman",
+      "x": -10038.8,
+      "y": -3524.65,
+      "z": 21.8171,
+      "radius": 40.0
+    },
+    {
+      "guid": 38902,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -10084.5,
+      "y": -3487.44,
+      "z": 24.0381,
+      "radius": 35.0
+    },
+    {
+      "guid": 38903,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -9987.35,
+      "y": -3544.69,
+      "z": 21.8028,
+      "radius": 40.0
+    },
+    {
+      "guid": 38904,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -10066.2,
+      "y": -3502.27,
+      "z": 23.0046,
+      "radius": 35.0
+    },
+    {
+      "guid": 38905,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -9999.16,
+      "y": -3548.51,
+      "z": 22.9278,
+      "radius": 35.0
+    },
+    {
+      "guid": 38906,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -10006.6,
+      "y": -3525.95,
+      "z": 22.0405,
+      "radius": 40.0
+    },
+    {
+      "guid": 38907,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -9997.78,
+      "y": -3536.58,
+      "z": 22.5528,
+      "radius": 35.0
+    },
+    {
+      "guid": 38908,
+      "entry": 17115,
+      "name": "Cursed Lost One",
+      "x": -10015.3,
+      "y": -3594.82,
+      "z": 23.0443,
+      "radius": 40.0
+    },
+    {
+      "guid": 38909,
+      "entry": 17115,
+      "name": "Cursed Lost One",
+      "x": -9942.39,
+      "y": -3586.22,
+      "z": 22.7243,
+      "radius": 40.0
+    },
+    {
+      "guid": 38911,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -9981.04,
+      "y": -3576.69,
+      "z": 21.8534,
+      "radius": 40.0
+    },
+    {
+      "guid": 38915,
+      "entry": 858,
+      "name": "Sorrow Spinner",
+      "x": -10194.0,
+      "y": -3113.83,
+      "z": 21.9843,
+      "radius": 45.0
+    },
+    {
+      "guid": 38916,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10070.4,
+      "y": -2949.2,
+      "z": 24.7183,
+      "radius": 38.0
+    },
+    {
+      "guid": 38918,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10145.3,
+      "y": -2829.34,
+      "z": 23.4661,
+      "radius": 35.0
+    },
+    {
+      "guid": 38946,
+      "entry": 1084,
+      "name": "Young Sawtooth Crocolisk",
+      "x": -10125.6,
+      "y": -3004.78,
+      "z": 19.9479,
+      "radius": 40.0
+    },
+    {
+      "guid": 40182,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10111.7,
+      "y": -3478.48,
+      "z": 17.4991,
+      "radius": 40.0
+    },
+    {
+      "guid": 40202,
+      "entry": 759,
+      "name": "Lost One Hunter",
+      "x": -10030.1,
+      "y": -3555.21,
+      "z": 21.9441,
+      "radius": 40.0
+    },
+    {
+      "guid": 41802,
+      "entry": 1082,
+      "name": "Sawtooth Crocolisk",
+      "x": -10177.3,
+      "y": -3472.24,
+      "z": 20.7511,
+      "radius": 45.0
+    },
+    {
+      "guid": 42816,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10179.8,
+      "y": -2585.65,
+      "z": 28.4571,
+      "radius": 45.0
+    },
+    {
+      "guid": 42817,
+      "entry": 765,
+      "name": "Swampwalker Elder",
+      "x": -10117.9,
+      "y": -2519.37,
+      "z": 28.3392,
+      "radius": 40.0
+    },
+    {
+      "guid": 42820,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10151.6,
+      "y": -2552.57,
+      "z": 24.9238,
+      "radius": 45.0
+    },
+    {
+      "guid": 42822,
+      "entry": 765,
+      "name": "Swampwalker Elder",
+      "x": -10114.9,
+      "y": -2453.85,
+      "z": 27.7069,
+      "radius": 45.0
+    },
+    {
+      "guid": 42823,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10090.9,
+      "y": -2480.16,
+      "z": 28.2487,
+      "radius": 45.0
+    },
+    {
+      "guid": 42825,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10086.5,
+      "y": -2419.34,
+      "z": 27.0039,
+      "radius": 45.0
+    },
+    {
+      "guid": 42828,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10146.0,
+      "y": -2416.25,
+      "z": 27.6431,
+      "radius": 40.0
+    },
+    {
+      "guid": 42832,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10152.0,
+      "y": -2486.47,
+      "z": 24.9236,
+      "radius": 45.0
+    },
+    {
+      "guid": 42833,
+      "entry": 764,
+      "name": "Swampwalker",
+      "x": -10187.2,
+      "y": -2521.16,
+      "z": 29.5772,
+      "radius": 40.0
+    },
+    {
+      "guid": 42834,
+      "entry": 766,
+      "name": "Tangled Horror",
+      "x": -10180.3,
+      "y": -2454.81,
+      "z": 28.0161,
+      "radius": 40.0
+    },
+    {
+      "guid": 42857,
+      "entry": 1082,
+      "name": "Sawtooth Crocolisk",
+      "x": -10149.3,
+      "y": -3519.83,
+      "z": 19.2163,
+      "radius": 45.0
+    },
+    {
+      "guid": 43588,
+      "entry": 5477,
+      "name": "Noboru the Cudgel",
+      "x": -10174.8,
+      "y": -3505.8,
+      "z": 23.7408,
+      "radius": 35.0
+    },
+    {
+      "guid": 43589,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -10172.8,
+      "y": -3506.8,
+      "z": 23.7408,
+      "radius": 35.0
+    },
+    {
+      "guid": 43590,
+      "entry": 760,
+      "name": "Lost One Muckdweller",
+      "x": -10176.8,
+      "y": -3507.8,
+      "z": 23.7408,
+      "radius": 35.0
+    },
+    {
+      "guid": 43592,
+      "entry": 767,
+      "name": "Swamp Jaguar",
+      "x": -10144.8,
+      "y": -2889.44,
+      "z": 21.8544,
+      "radius": 45.0
+    },
+    {
+      "guid": 45220,
+      "entry": 14269,
+      "name": "Seeker Aqualon",
+      "x": -9389.29,
+      "y": -2875.27,
+      "z": 39.7612,
+      "radius": 65.0
+    },
+    {
+      "guid": 134012,
+      "entry": 61,
+      "name": "Thuros Lightfingers",
+      "x": -9778.61,
+      "y": -1586.34,
+      "z": 41.4733,
+      "radius": 60.0
+    },
+    {
+      "guid": 134013,
+      "entry": 61,
+      "name": "Thuros Lightfingers",
+      "x": -9774.55,
+      "y": -1563.96,
+      "z": 41.9608,
+      "radius": 60.0
+    },
+    {
+      "guid": 134118,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9046.7,
+      "y": -2702.5,
+      "z": 130.044,
+      "radius": 65.0
+    },
+    {
+      "guid": 134119,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9076.44,
+      "y": -2668.59,
+      "z": 123.103,
+      "radius": 65.0
+    },
+    {
+      "guid": 134120,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9134.8,
+      "y": -2687.07,
+      "z": 89.7129,
+      "radius": 65.0
+    },
+    {
+      "guid": 134121,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9098.42,
+      "y": -2709.94,
+      "z": 92.0256,
+      "radius": 65.0
+    },
+    {
+      "guid": 134122,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9121.44,
+      "y": -2769.28,
+      "z": 90.7531,
+      "radius": 65.0
+    },
+    {
+      "guid": 134123,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9179.63,
+      "y": -2760.46,
+      "z": 89.3372,
+      "radius": 65.0
+    },
+    {
+      "guid": 134124,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9274.17,
+      "y": -2836.52,
+      "z": 89.0166,
+      "radius": 65.0
+    },
+    {
+      "guid": 134125,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9256.71,
+      "y": -2797.18,
+      "z": 90.309,
+      "radius": 65.0
+    },
+    {
+      "guid": 134126,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9286.2,
+      "y": -2729.36,
+      "z": 84.288,
+      "radius": 65.0
+    },
+    {
+      "guid": 134127,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9199.17,
+      "y": -2710.24,
+      "z": 89.0583,
+      "radius": 65.0
+    },
+    {
+      "guid": 134128,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9170.31,
+      "y": -2617.42,
+      "z": 109.274,
+      "radius": 65.0
+    },
+    {
+      "guid": 134129,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9108.99,
+      "y": -2662.76,
+      "z": 97.79,
+      "radius": 65.0
+    },
+    {
+      "guid": 134130,
+      "entry": 616,
+      "name": "Chatter",
+      "x": -9242.05,
+      "y": -2728.91,
+      "z": 88.8055,
+      "radius": 65.0
+    },
+    {
+      "guid": 134131,
+      "entry": 584,
+      "name": "Kazon",
+      "x": -8748.51,
+      "y": -2371.24,
+      "z": 158.068,
+      "radius": 65.0
+    },
+    {
+      "guid": 134132,
+      "entry": 584,
+      "name": "Kazon",
+      "x": -8710.88,
+      "y": -2360.98,
+      "z": 156.945,
+      "radius": 65.0
+    },
+    {
+      "guid": 134133,
+      "entry": 584,
+      "name": "Kazon",
+      "x": -8672.24,
+      "y": -2330.85,
+      "z": 156.087,
+      "radius": 65.0
+    },
+    {
+      "guid": 134134,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9536.69,
+      "y": -1904.69,
+      "z": 73.7316,
+      "radius": 65.0
+    },
+    {
+      "guid": 134135,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9523.61,
+      "y": -1875.84,
+      "z": 76.558,
+      "radius": 65.0
+    },
+    {
+      "guid": 134136,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9480.52,
+      "y": -1865.39,
+      "z": 84.9165,
+      "radius": 65.0
+    },
+    {
+      "guid": 134137,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9459.8,
+      "y": -1882.21,
+      "z": 84.4429,
+      "radius": 65.0
+    },
+    {
+      "guid": 134138,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9459.46,
+      "y": -1892.84,
+      "z": 82.7125,
+      "radius": 65.0
+    },
+    {
+      "guid": 134139,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9486.82,
+      "y": -1927.99,
+      "z": 79.5343,
+      "radius": 65.0
+    },
+    {
+      "guid": 134140,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9469.04,
+      "y": -1995.28,
+      "z": 97.2717,
+      "radius": 65.0
+    },
+    {
+      "guid": 134141,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9739.95,
+      "y": -2238.59,
+      "z": 61.3293,
+      "radius": 65.0
+    },
+    {
+      "guid": 134142,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9769.58,
+      "y": -2274.49,
+      "z": 59.9908,
+      "radius": 65.0
+    },
+    {
+      "guid": 134143,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9779.92,
+      "y": -2318.48,
+      "z": 69.0062,
+      "radius": 65.0
+    },
+    {
+      "guid": 134144,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9776.57,
+      "y": -2272.11,
+      "z": 59.3377,
+      "radius": 65.0
+    },
+    {
+      "guid": 134145,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9789.92,
+      "y": -2241.84,
+      "z": 68.9984,
+      "radius": 65.0
+    },
+    {
+      "guid": 134146,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9790.79,
+      "y": -2210.7,
+      "z": 58.6097,
+      "radius": 65.0
+    },
+    {
+      "guid": 134147,
+      "entry": 14271,
+      "name": "Ribchaser",
+      "x": -9796.56,
+      "y": -2172.15,
+      "z": 59.262,
+      "radius": 65.0
+    },
+    {
+      "guid": 134148,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9433.99,
+      "y": -3392.71,
+      "z": 88.7936,
+      "radius": 65.0
+    },
+    {
+      "guid": 134149,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9407.79,
+      "y": -3391.12,
+      "z": 88.346,
+      "radius": 65.0
+    },
+    {
+      "guid": 134150,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9388.82,
+      "y": -3360.66,
+      "z": 88.6142,
+      "radius": 65.0
+    },
+    {
+      "guid": 134151,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9381.22,
+      "y": -3335.5,
+      "z": 90.2454,
+      "radius": 65.0
+    },
+    {
+      "guid": 134152,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9355.56,
+      "y": -3365.65,
+      "z": 89.2973,
+      "radius": 65.0
+    },
+    {
+      "guid": 134153,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9313.62,
+      "y": -3399.69,
+      "z": 92.3058,
+      "radius": 65.0
+    },
+    {
+      "guid": 134154,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9164.99,
+      "y": -3281.72,
+      "z": 101.446,
+      "radius": 65.0
+    },
+    {
+      "guid": 134155,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9089.52,
+      "y": -3279.12,
+      "z": 101.622,
+      "radius": 65.0
+    },
+    {
+      "guid": 134156,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9121.59,
+      "y": -3230.43,
+      "z": 101.022,
+      "radius": 65.0
+    },
+    {
+      "guid": 134157,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9088.94,
+      "y": -3174.86,
+      "z": 110.513,
+      "radius": 65.0
+    },
+    {
+      "guid": 134158,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9005.24,
+      "y": -3216.25,
+      "z": 109.04,
+      "radius": 65.0
+    },
+    {
+      "guid": 134159,
+      "entry": 947,
+      "name": "Rohh the Silent",
+      "x": -9259.75,
+      "y": -3222.22,
+      "z": 101.582,
+      "radius": 65.0
+    },
+    {
+      "guid": 134160,
+      "entry": 14269,
+      "name": "Seeker Aqualon",
+      "x": -9612.18,
+      "y": -3028.56,
+      "z": 45.1909,
+      "radius": 65.0
+    },
+    {
+      "guid": 134161,
+      "entry": 14269,
+      "name": "Seeker Aqualon",
+      "x": -9434.48,
+      "y": -2904.91,
+      "z": 54.3617,
+      "radius": 65.0
+    },
+    {
+      "guid": 134162,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9060.64,
+      "y": -2606.6,
+      "z": 126.409,
+      "radius": 65.0
+    },
+    {
+      "guid": 134163,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9083.68,
+      "y": -2613.05,
+      "z": 126.321,
+      "radius": 65.0
+    },
+    {
+      "guid": 134164,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9054.55,
+      "y": -2648.11,
+      "z": 129.626,
+      "radius": 65.0
+    },
+    {
+      "guid": 134165,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9057.79,
+      "y": -2531.08,
+      "z": 127.008,
+      "radius": 65.0
+    },
+    {
+      "guid": 134166,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9057.89,
+      "y": -2497.79,
+      "z": 126.417,
+      "radius": 65.0
+    },
+    {
+      "guid": 134167,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9048.0,
+      "y": -2443.42,
+      "z": 128.797,
+      "radius": 65.0
+    },
+    {
+      "guid": 134168,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9004.7,
+      "y": -2524.84,
+      "z": 134.931,
+      "radius": 65.0
+    },
+    {
+      "guid": 134169,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9505.86,
+      "y": -2354.15,
+      "z": 68.4332,
+      "radius": 65.0
+    },
+    {
+      "guid": 134170,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9520.13,
+      "y": -2364.48,
+      "z": 60.9323,
+      "radius": 65.0
+    },
+    {
+      "guid": 134171,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9532.94,
+      "y": -2319.91,
+      "z": 67.4185,
+      "radius": 65.0
+    },
+    {
+      "guid": 134172,
+      "entry": 14272,
+      "name": "Snarlflare",
+      "x": -9570.29,
+      "y": -2313.42,
+      "z": 66.3702,
+      "radius": 65.0
+    },
+    {
+      "guid": 134173,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9361.84,
+      "y": -2400.62,
+      "z": 37.0818,
+      "radius": 65.0
+    },
+    {
+      "guid": 134174,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9338.65,
+      "y": -2404.72,
+      "z": 49.689,
+      "radius": 65.0
+    },
+    {
+      "guid": 134175,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9345.29,
+      "y": -2431.53,
+      "z": 43.4186,
+      "radius": 65.0
+    },
+    {
+      "guid": 134176,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9314.45,
+      "y": -2478.91,
+      "z": 37.8713,
+      "radius": 65.0
+    },
+    {
+      "guid": 134177,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9306.92,
+      "y": -2487.15,
+      "z": 33.4464,
+      "radius": 65.0
+    },
+    {
+      "guid": 134178,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9319.99,
+      "y": -2508.45,
+      "z": 23.0178,
+      "radius": 65.0
+    },
+    {
+      "guid": 134179,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9304.15,
+      "y": -2554.59,
+      "z": 20.5588,
+      "radius": 65.0
+    },
+    {
+      "guid": 134180,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9308.36,
+      "y": -2562.42,
+      "z": 19.7176,
+      "radius": 65.0
+    },
+    {
+      "guid": 134181,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9333.75,
+      "y": -2594.88,
+      "z": 22.3274,
+      "radius": 65.0
+    },
+    {
+      "guid": 134182,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9358.75,
+      "y": -2607.59,
+      "z": 26.9726,
+      "radius": 65.0
+    },
+    {
+      "guid": 134183,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9389.94,
+      "y": -2626.59,
+      "z": 39.7607,
+      "radius": 65.0
+    },
+    {
+      "guid": 134184,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9375.5,
+      "y": -2660.86,
+      "z": 53.4803,
+      "radius": 65.0
+    },
+    {
+      "guid": 134185,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9390.11,
+      "y": -2686.86,
+      "z": 53.3259,
+      "radius": 65.0
+    },
+    {
+      "guid": 134186,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9521.02,
+      "y": -2653.85,
+      "z": 48.0125,
+      "radius": 65.0
+    },
+    {
+      "guid": 134187,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9548.24,
+      "y": -2663.26,
+      "z": 52.757,
+      "radius": 65.0
+    },
+    {
+      "guid": 134188,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9572.8,
+      "y": -2651.8,
+      "z": 54.4195,
+      "radius": 65.0
+    },
+    {
+      "guid": 134189,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9571.51,
+      "y": -2620.63,
+      "z": 53.9961,
+      "radius": 65.0
+    },
+    {
+      "guid": 134190,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9598.61,
+      "y": -2613.4,
+      "z": 54.1502,
+      "radius": 65.0
+    },
+    {
+      "guid": 134191,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9600.0,
+      "y": -2639.19,
+      "z": 54.5921,
+      "radius": 65.0
+    },
+    {
+      "guid": 134192,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9619.51,
+      "y": -2639.92,
+      "z": 58.2455,
+      "radius": 65.0
+    },
+    {
+      "guid": 134193,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9571.3,
+      "y": -2579.31,
+      "z": 54.088,
+      "radius": 65.0
+    },
+    {
+      "guid": 134194,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9560.4,
+      "y": -2566.14,
+      "z": 54.1333,
+      "radius": 65.0
+    },
+    {
+      "guid": 134195,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9524.1,
+      "y": -2559.52,
+      "z": 54.2303,
+      "radius": 65.0
+    },
+    {
+      "guid": 134196,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9493.61,
+      "y": -2533.7,
+      "z": 49.9691,
+      "radius": 65.0
+    },
+    {
+      "guid": 134197,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9554.29,
+      "y": -2458.19,
+      "z": 43.0244,
+      "radius": 65.0
+    },
+    {
+      "guid": 134198,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9514.09,
+      "y": -2458.03,
+      "z": 44.6223,
+      "radius": 65.0
+    },
+    {
+      "guid": 134199,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9475.01,
+      "y": -2465.85,
+      "z": 43.9199,
+      "radius": 65.0
+    },
+    {
+      "guid": 134200,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9468.45,
+      "y": -2427.62,
+      "z": 53.9442,
+      "radius": 65.0
+    },
+    {
+      "guid": 134201,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9426.87,
+      "y": -2387.9,
+      "z": 53.9999,
+      "radius": 65.0
+    },
+    {
+      "guid": 134202,
+      "entry": 14270,
+      "name": "Squiddic",
+      "x": -9392.52,
+      "y": -2347.7,
+      "z": 53.9231,
+      "radius": 65.0
+    },
+    {
+      "guid": 134270,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10140.1,
+      "y": -3215.43,
+      "z": 22.7792,
+      "radius": 65.0
+    },
+    {
+      "guid": 134271,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10104.7,
+      "y": -3166.88,
+      "z": 21.8129,
+      "radius": 65.0
+    },
+    {
+      "guid": 134272,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10172.0,
+      "y": -3133.86,
+      "z": 22.426,
+      "radius": 65.0
+    },
+    {
+      "guid": 134273,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10186.2,
+      "y": -3078.0,
+      "z": 22.2293,
+      "radius": 65.0
+    },
+    {
+      "guid": 134274,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10100.4,
+      "y": -3038.8,
+      "z": 23.6062,
+      "radius": 65.0
+    },
+    {
+      "guid": 134275,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10156.2,
+      "y": -2993.02,
+      "z": 21.9628,
+      "radius": 65.0
+    },
+    {
+      "guid": 134276,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10180.9,
+      "y": -2932.11,
+      "z": 22.6958,
+      "radius": 65.0
+    },
+    {
+      "guid": 134277,
+      "entry": 14448,
+      "name": "Molt Thorn",
+      "x": -10120.9,
+      "y": -2862.33,
+      "z": 22.7601,
+      "radius": 65.0
+    }
+  ],
+  "reviewed_whelp_spawns": [
+    {
+      "guid": 7546,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9703.79,
+      "y": -2515.29,
+      "z": 61.6603,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 78.83
+    },
+    {
+      "guid": 7548,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9678.67,
+      "y": -2739.32,
+      "z": 57.5843,
+      "radius": 13,
+      "spawn_wander": 5.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 50.67
+    },
+    {
+      "guid": 7549,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9641.97,
+      "y": -2756.33,
+      "z": 58.7697,
+      "radius": 13,
+      "spawn_wander": 5.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 53.56
+    },
+    {
+      "guid": 7550,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9657.63,
+      "y": -2843.86,
+      "z": 52.6266,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 94.05
+    },
+    {
+      "guid": 7551,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9709.88,
+      "y": -2822.38,
+      "z": 51.817,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 138.61
+    },
+    {
+      "guid": 7553,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9694.52,
+      "y": -2827.44,
+      "z": 51.7868,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 133.82
+    },
+    {
+      "guid": 7587,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9663.54,
+      "y": -2885.31,
+      "z": 50.7545,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 87.18
+    },
+    {
+      "guid": 7588,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9713.34,
+      "y": -2902.82,
+      "z": 53.4733,
+      "radius": 13,
+      "spawn_wander": 5.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 85.42
+    },
+    {
+      "guid": 7765,
+      "entry": 441,
+      "name": "Black Dragon Whelp",
+      "x": -9662.78,
+      "y": -2922.04,
+      "z": 50.2507,
+      "radius": 13,
+      "spawn_wander": 10.0,
+      "min_level": 17,
+      "max_level": 18,
+      "minimum_static_envelope_margin": 52.93
+    }
+  ],
+  "whelp_review": "Normal17-18 western-shore spawns, each at least30 yards outside all existing strong/rare static envelopes before its <=10 yard wander. New pulls retain floor, sight, reachability, pack density and level guards; only exact observed route blockers may use the blocker path."
+}

@@ -1,0 +1,105 @@
+{
+  "phases": [
+    {
+      "name": "Antu'sul",
+      "kill": 8127,
+      "point": {
+        "x": 1815.85,
+        "y": 670.392,
+        "z": 15.023
+      }
+    },
+    {
+      "name": "Theka the Martyr",
+      "kill": 7272,
+      "point": {
+        "x": 1778.01,
+        "y": 859.671,
+        "z": 8.87682
+      }
+    },
+    {
+      "name": "Gahz'rilla",
+      "kill": 7273,
+      "point": {
+        "x": 1696.9,
+        "y": 1216.6,
+        "z": 8.9
+      }
+    },
+    {
+      "name": "Witch Doctor Zum'rah",
+      "kill": 7271,
+      "point": {
+        "x": 1912.17,
+        "y": 1016.11,
+        "z": 11.5988
+      }
+    },
+    {
+      "name": "Sandfury Executioner",
+      "kill": 7274,
+      "point": {
+        "x": 1886.8,
+        "y": 1289.89,
+        "z": 45.9625
+      }
+    },
+    {
+      "name": "Free the pyramid prisoners",
+      "flag": "cages_open",
+      "point": {
+        "x": 1886.88,
+        "y": 1298.94,
+        "z": 48.2268
+      },
+      "interaction": {
+        "kind": "object",
+        "entry": 141073,
+        "key": "open_cage"
+      }
+    },
+    {
+      "name": "Pyramid battle",
+      "flag": "pyramid_complete",
+      "point": {
+        "x": 1887.9,
+        "y": 1263.5,
+        "z": 41.54
+      }
+    },
+    {
+      "name": "Ask Weegli to open the final gate",
+      "flag": "gate_open",
+      "point": {
+        "x": 1878.02,
+        "y": 1227.65,
+        "z": 9.485
+      },
+      "interaction": {
+        "kind": "gossip",
+        "entry": 7607,
+        "index": 0,
+        "key": "weegli_gate"
+      }
+    },
+    {
+      "name": "Chief Ukorz Sandscalp",
+      "kill": 7267,
+      "point": {
+        "x": 1727.48,
+        "y": 1017.35,
+        "z": 54.9102
+      }
+    },
+    {
+      "name": "Ruuzlu",
+      "kill": 7797,
+      "point": {
+        "x": 1730.28,
+        "y": 1015.17,
+        "z": 54.9074
+      }
+    }
+  ]
+}

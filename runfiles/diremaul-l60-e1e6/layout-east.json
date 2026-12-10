@@ -1,0 +1,220 @@
+{
+  "wing": "east",
+  "required_bosses": [
+    14354,
+    14327,
+    13280,
+    11490,
+    11492
+  ],
+  "phases": [
+    {
+      "name": "Pusillin conversation 1",
+      "point": {
+        "x": 86.1935,
+        "y": -197.888,
+        "z": -4.05657
+      },
+      "started_by": "pusillin_1",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "pusillin_1"
+      }
+    },
+    {
+      "name": "Pusillin conversation 2",
+      "point": {
+        "x": -154.512,
+        "y": -276.2,
+        "z": -4.14787
+      },
+      "started_by": "pusillin_2",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "pusillin_2"
+      }
+    },
+    {
+      "name": "Pusillin conversation 3",
+      "point": {
+        "x": 113.54,
+        "y": -372.365,
+        "z": -4.08966
+      },
+      "started_by": "pusillin_3",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "pusillin_3"
+      }
+    },
+    {
+      "name": "Pusillin conversation 4",
+      "point": {
+        "x": 49.3262,
+        "y": -636.426,
+        "z": -25.1286
+      },
+      "started_by": "pusillin_4",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "pusillin_4"
+      }
+    },
+    {
+      "name": "Pusillin conversation 5",
+      "point": {
+        "x": 16.2925,
+        "y": -701.417,
+        "z": -12.6426
+      },
+      "started_by": "pusillin_5",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "pusillin_5"
+      },
+      "kill": 14354
+    },
+    {
+      "name": "Pusillin",
+      "point": {
+        "x": 16.2925,
+        "y": -701.417,
+        "z": -12.6426
+      },
+      "kill": 14354
+    },
+    {
+      "name": "Lethtendris",
+      "point": {
+        "x": -5.45062,
+        "y": -441.126,
+        "z": 16.4179
+      },
+      "kill": 14327
+    },
+    {
+      "name": "Loot Lethtendris",
+      "point": {
+        "x": -5.45062,
+        "y": -441.126,
+        "z": 16.4179
+      },
+      "started_by": "loot_14327",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14327,
+        "key": "loot_14327"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Hydrospawn",
+      "point": {
+        "x": 4.57887,
+        "y": -438.407,
+        "z": -59.954
+      },
+      "kill": 13280
+    },
+    {
+      "name": "Loot Hydrospawn",
+      "point": {
+        "x": 4.57887,
+        "y": -438.407,
+        "z": -59.954
+      },
+      "started_by": "loot_13280",
+      "interaction": {
+        "kind": "loot",
+        "entry": 13280,
+        "key": "loot_13280"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Zevrim Thornhoof",
+      "point": {
+        "x": -34.983,
+        "y": -448.0,
+        "z": -37.8785
+      },
+      "kill": 11490
+    },
+    {
+      "name": "Loot Zevrim Thornhoof",
+      "point": {
+        "x": -34.983,
+        "y": -448.0,
+        "z": -37.8785
+      },
+      "started_by": "loot_11490",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11490,
+        "key": "loot_11490"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Ask redeemed Ironbark to open the conservatory",
+      "point": {
+        "x": -56.59,
+        "y": -269.12,
+        "z": -57.87
+      },
+      "started_by": "ironbark_conservatory",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14241,
+        "index": 0,
+        "key": "ironbark_conservatory"
+      },
+      "state": 0,
+      "state_min": 2
+    },
+    {
+      "name": "Wait for the native conservatory opening",
+      "point": {
+        "x": 121.374,
+        "y": -278.801,
+        "z": -55.8569
+      },
+      "state": 0,
+      "state_min": 2
+    },
+    {
+      "name": "Alzzin the Wildshaper",
+      "point": {
+        "x": 274.844,
+        "y": -427.251,
+        "z": -119.962
+      },
+      "kill": 11492
+    },
+    {
+      "name": "Loot Alzzin the Wildshaper",
+      "point": {
+        "x": 274.844,
+        "y": -427.251,
+        "z": -119.962
+      },
+      "started_by": "loot_11492",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11492,
+        "key": "loot_11492"
+      },
+      "optional_loot": true
+    }
+  ]
+}

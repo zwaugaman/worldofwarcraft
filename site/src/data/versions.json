@@ -1,0 +1,27 @@
+[
+  {
+    "version": "0.1",
+    "from": "2026-10-28T00:00",
+    "notes": "The first team runs. Scored on a weighted progress score, with \"Wanted: Hogger\" as a suggested target."
+  },
+  {
+    "version": "0.2",
+    "from": "2026-10-29T00:00",
+    "notes": "Scoring changed to XP per hour. Claude Code, Codex and opencode harnesses. SDK reliability fixes for movement, casting and recovery."
+  },
+  {
+    "version": "0.3",
+    "from": "2026-11-01T16:00",
+    "notes": "Boats and zeppelins in the SDK, a 50° navmesh like the game client's, and portal triggers re-sent while inside. Reasoning effort recorded per agent."
+  },
+  {
+    "version": "0.4",
+    "from": "2026-11-02T15:30",
+    "notes": "The repository restructured: the SDK is azsdk, what agents read moved with it (azsdk/docs, suite/agent). Runs record one game log per character in the SDK's own types, with ATIF trajectories; the server is stock."
+  },
+  {
+    "version": "1.0",
+    "from": "2026-11-02T20:15",
+    "notes": "The first published task set: travel, hardcore levelling, Hogger from level 1, the Deadmines at level 20 and Upper Blackrock Spire at level 60, each played by Claude Code, Codex and opencode through OpenRouter. Dungeon bosses are checkpoints."
+  }
+]

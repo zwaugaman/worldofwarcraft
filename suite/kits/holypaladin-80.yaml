@@ -1,0 +1,31 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [198]
+gear:
+  head: 42728 # Ornate Saronite Skullshield (item level 187, crafted)
+  neck: 45813 # Sky Sapphire Amulet (item level 200, crafted)
+  shoulders: 42727 # Ornate Saronite Pauldrons (item level 187, crafted)
+  chest: 42725 # Ornate Saronite Hauberk (item level 187, crafted)
+  waist: 42729 # Ornate Saronite Waistguard (item level 187, crafted)
+  legs: 42726 # Ornate Saronite Legplates (item level 187, crafted)
+  feet: 43176 # Slippers of the Mojo Dojo (item level 175, quest)
+  wrists: 42723 # Ornate Saronite Bracers (item level 187, crafted)
+  hands: 42724 # Ornate Saronite Gauntlets (item level 187, crafted)
+  finger1: 45808 # Runed Mana Band (item level 200, crafted)
+  finger2: 44334 # Ring of Temerity (item level 175, quest)
+  trinket1: 36972 # Tome of Arcane Phenomena (item level 187, drop)
+  trinket2: 38763 # Futuresight Rune (item level 174, quest)
+  back: 45810 # Cloak of Crimson Snow (item level 200, crafted)
+  main_hand: 44747 # Hammer of Wrenching Change (item level 174, quest)
+  off_hand: 44032 # Bulwark of Redemption (item level 174, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)
+  - {entry: 21177, count: 100} # class reagent
+  - {entry: 17033, count: 10} # class reagent

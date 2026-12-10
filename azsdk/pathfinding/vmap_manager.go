@@ -1,0 +1,1299 @@
+package pathfinding
+
+import (
+	"bufio"
+	"container/list"
+	"context"
+	"encoding/binary"
+	"errors"
+	"fmt"
+	"io"
+	"math"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+// VMAP support for accurate height queries matching AzerothCore.
+// We implement enough to support GetHeight (downward ray for ground Z).
+// Uses BIH trees and model instances from .vmtree / .vmtile + .vmo models.
+
+// Constants from AC
+const (
+	VMAP_MAGIC     = "VMAP_3.0"
+	VMAP_MAGIC_48  = "VMAP_4.8"
+	INVALID_HEIGHT = -100000.0
+	VMAP_mid       = 32.0 * 533.3333 // for internal <-> game conversion used inside vmaps
+
+	defaultVMapTileLoadRadius = 1
+	defaultVMapModelCacheMB   = 512
+	vmapCacheLogInterval      = 30 * time.Second
+
+	maxVMapBIHEntries        = 16 * 1024 * 1024
+	maxVMapChunkBytes        = 256 * 1024 * 1024
+	maxVMapGroupModels       = 100000
+	maxVMapVerticesPerGroup  = 8 * 1024 * 1024
+	maxVMapTrianglesPerGroup = 8 * 1024 * 1024
+)
+
+// Vector3 is a point or direction in vmap space.
+type Vector3 struct {
+	X, Y, Z float32
+}
+
+// Sub returns v - o.
+func (v Vector3) Sub(o Vector3) Vector3 {
+	return Vector3{v.X - o.X, v.Y - o.Y, v.Z - o.Z}
+}
+
+// Add returns v + o.
+func (v Vector3) Add(o Vector3) Vector3 {
+	return Vector3{v.X + o.X, v.Y + o.Y, v.Z + o.Z}
+}
+
+// Mul returns v scaled by s.
+func (v Vector3) Mul(s float32) Vector3 {
+	return Vector3{v.X * s, v.Y * s, v.Z * s}
+}
+
+// Dot returns the dot product of v and o.
+func (v Vector3) Dot(o Vector3) float32 {
+	return v.X*o.X + v.Y*o.Y + v.Z*o.Z
+}
+
+// Cross returns the cross product of v and o.
+func (v Vector3) Cross(o Vector3) Vector3 {
+	return Vector3{
+		v.Y*o.Z - v.Z*o.Y,
+		v.Z*o.X - v.X*o.Z,
+		v.X*o.Y - v.Y*o.X,
+	}
+}
+
+// Ray is a half-line from Origin along Direction.
+type Ray struct {
+	Origin, Direction Vector3
+}
+
+// NewRay returns the ray from origin along dir.
+func NewRay(origin, dir Vector3) Ray {
+	return Ray{Origin: origin, Direction: dir}
+}
+
+// AABox is an axis-aligned box.
+type AABox struct {
+	Low, High Vector3
+}
+
+// IntersectRay reports whether ray meets the box within *maxDist, and if so sets *maxDist to where it leaves.
+func (b AABox) IntersectRay(ray Ray, maxDist *float32) bool {
+	// slab method simplified for our use
+	tmin := float32(0)
+	tmax := *maxDist
+	for i := 0; i < 3; i++ {
+		var t1, t2 float32
+		switch i {
+		case 0:
+			t1 = (b.Low.X - ray.Origin.X) / ray.Direction.X
+			t2 = (b.High.X - ray.Origin.X) / ray.Direction.X
+		case 1:
+			t1 = (b.Low.Y - ray.Origin.Y) / ray.Direction.Y
+			t2 = (b.High.Y - ray.Origin.Y) / ray.Direction.Y
+		case 2:
+			t1 = (b.Low.Z - ray.Origin.Z) / ray.Direction.Z
+			t2 = (b.High.Z - ray.Origin.Z) / ray.Direction.Z
+		}
+		if t1 > t2 {
+			t1, t2 = t2, t1
+		}
+		if t1 > tmin {
+			tmin = t1
+		}
+		if t2 < tmax {
+			tmax = t2
+		}
+		if tmin > tmax {
+			return false
+		}
+	}
+	*maxDist = tmax
+	return true
+}
+
+// BIH node encoding (from AC)
+const (
+	BIH_LEAF_MASK = 3 << 30
+	BIH_BVH2_MASK = 1 << 29
+)
+
+// BIH simple port for ray intersect (for height we use downward)
+type BIH struct {
+	bounds AABox
+	tree   []uint32
+	objs   []uint32
+}
+
+func (b *BIH) readFrom(r io.Reader) error {
+	var lo, hi [3]float32
+	if err := binary.Read(r, binary.LittleEndian, &lo); err != nil {
+		return err
+	}
+	if err := binary.Read(r, binary.LittleEndian, &hi); err != nil {
+		return err
+	}
+	b.bounds = AABox{Low: Vector3{lo[0], lo[1], lo[2]}, High: Vector3{hi[0], hi[1], hi[2]}}
+
+	var treeSize uint32
+	if err := binary.Read(r, binary.LittleEndian, &treeSize); err != nil {
+		return err
+	}
+	if treeSize > maxVMapBIHEntries {
+		return fmt.Errorf("vmap BIH tree too large: %d entries", treeSize)
+	}
+	b.tree = make([]uint32, treeSize)
+	if err := binary.Read(r, binary.LittleEndian, &b.tree); err != nil {
+		return err
+	}
+	var count uint32
+	if err := binary.Read(r, binary.LittleEndian, &count); err != nil {
+		return err
+	}
+	if count > maxVMapBIHEntries {
+		return fmt.Errorf("vmap BIH object list too large: %d entries", count)
+	}
+	b.objs = make([]uint32, count)
+	if err := binary.Read(r, binary.LittleEndian, &b.objs); err != nil {
+		return err
+	}
+	return nil
+}
+
+func max32(a, b float32) float32 {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func min32(a, b float32) float32 {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func getCoord(v Vector3, axis uint32) float32 {
+	switch axis {
+	case 0:
+		return v.X
+	case 1:
+		return v.Y
+	default:
+		return v.Z
+	}
+}
+
+// ModelSpawn is a model placed in the world, as a vmap tile lists it.
+type ModelSpawn struct {
+	Flags  uint32
+	ADTId  uint16
+	ID     uint32
+	iPos   Vector3
+	iRot   Vector3
+	iScale float32
+	iBound [2]Vector3 // low,high if MOD_HAS_BOUND
+	name   string
+}
+
+func (s *ModelSpawn) readFrom(r io.Reader) error {
+	if err := binary.Read(r, binary.LittleEndian, &s.Flags); err != nil {
+		return err
+	}
+	if err := binary.Read(r, binary.LittleEndian, &s.ADTId); err != nil {
+		return err
+	}
+	if err := binary.Read(r, binary.LittleEndian, &s.ID); err != nil {
+		return err
+	}
+	var pos [3]float32
+	if err := binary.Read(r, binary.LittleEndian, &pos); err != nil {
+		return err
+	}
+	s.iPos = Vector3{pos[0], pos[1], pos[2]}
+	var rot [3]float32
+	if err := binary.Read(r, binary.LittleEndian, &rot); err != nil {
+		return err
+	}
+	s.iRot = Vector3{rot[0], rot[1], rot[2]}
+	if err := binary.Read(r, binary.LittleEndian, &s.iScale); err != nil {
+		return err
+	}
+	hasBound := (s.Flags & 0x4) != 0 // MOD_HAS_BOUND
+	if hasBound {
+		var lo, hi [3]float32
+		if err := binary.Read(r, binary.LittleEndian, &lo); err != nil {
+			return err
+		}
+		if err := binary.Read(r, binary.LittleEndian, &hi); err != nil {
+			return err
+		}
+		// vmap bounds are in internal rep too; convert + swap min/max because x' = mid - x (sign flip)
+		s.iBound[0] = Vector3{VMAP_mid - hi[0], VMAP_mid - hi[1], lo[2]}
+		s.iBound[1] = Vector3{VMAP_mid - lo[0], VMAP_mid - lo[1], hi[2]}
+	}
+	var nameLen uint32
+	if err := binary.Read(r, binary.LittleEndian, &nameLen); err != nil {
+		return err
+	}
+	if nameLen > 4096 {
+		return fmt.Errorf("vmap model name too long")
+	}
+	nameBytes := make([]byte, nameLen)
+	if _, err := io.ReadFull(r, nameBytes); err != nil {
+		return err
+	}
+	s.name = strings.TrimRight(string(nameBytes), "\x00")
+	return nil
+}
+
+// ModelInstance (simplified for height)
+type ModelInstance struct {
+	spawn     ModelSpawn
+	iPos      Vector3
+	iInvRot   [3][3]float32 // inverse rotation matrix
+	iInvScale float32
+}
+
+func (mi *ModelInstance) initTransform() {
+	mi.iPos = mi.spawn.iPos
+	scale := mi.spawn.iScale
+	if scale == 0 {
+		scale = 1
+	}
+	mi.iInvScale = 1 / scale
+	mi.iInvRot = inverseRotationMatrix(mi.spawn.iRot)
+}
+
+// inverseRotationMatrix builds the inverse of the ZYX euler rotation matrix used by AC (G3D fromEulerAnglesZYX).
+// AC: fromEulerAnglesZYX( pi*rot.y/180, pi*rot.x/180, pi*rot.z/180 ).inverse()
+// For orthonormal rotation, inverse == transpose.
+func inverseRotationMatrix(rot Vector3) [3][3]float32 {
+	// Build forward rotation R = Z(y) * Y(x) * X(z) matching G3D, then transpose for inverse.
+	ry := rot.Y * (math.Pi / 180.0)
+	rx := rot.X * (math.Pi / 180.0)
+	rz := rot.Z * (math.Pi / 180.0)
+
+	cz, sz := float32(math.Cos(float64(ry))), float32(math.Sin(float64(ry)))
+	cy, sy := float32(math.Cos(float64(rx))), float32(math.Sin(float64(rx)))
+	cx, sx := float32(math.Cos(float64(rz))), float32(math.Sin(float64(rz)))
+
+	// kZ (arg0=ry)
+	kz := [3][3]float32{
+		{cz, -sz, 0},
+		{sz, cz, 0},
+		{0, 0, 1},
+	}
+	// kY (arg1=rx)
+	ky := [3][3]float32{
+		{cy, 0, sy},
+		{0, 1, 0},
+		{-sy, 0, cy},
+	}
+	// kX (arg2=rz)
+	kx := [3][3]float32{
+		{1, 0, 0},
+		{0, cx, -sx},
+		{0, sx, cx},
+	}
+
+	// the forward rotation: Z times (Y times X)
+	tmp := mat3Mul(ky, kx)
+	r := mat3Mul(kz, tmp)
+
+	// inverse for pure rotation is transpose
+	return [3][3]float32{
+		{r[0][0], r[1][0], r[2][0]},
+		{r[0][1], r[1][1], r[2][1]},
+		{r[0][2], r[1][2], r[2][2]},
+	}
+}
+
+func mat3Mul(a, b [3][3]float32) [3][3]float32 {
+	var c [3][3]float32
+	for i := 0; i < 3; i++ {
+		for j := 0; j < 3; j++ {
+			c[i][j] = a[i][0]*b[0][j] + a[i][1]*b[1][j] + a[i][2]*b[2][j]
+		}
+	}
+	return c
+}
+
+func mat3MulVec(m [3][3]float32, v Vector3) Vector3 {
+	return Vector3{
+		m[0][0]*v.X + m[0][1]*v.Y + m[0][2]*v.Z,
+		m[1][0]*v.X + m[1][1]*v.Y + m[1][2]*v.Z,
+		m[2][0]*v.X + m[2][1]*v.Y + m[2][2]*v.Z,
+	}
+}
+
+// WorldModel simplified
+type WorldModel struct {
+	RootWMOID   uint32
+	groupModels []GroupModel
+	groupTree   BIH
+}
+
+func (w *WorldModel) readFile(filename string) error {
+	return w.readFileContext(context.Background(), filename)
+}
+
+func (w *WorldModel) readFileContext(ctx context.Context, filename string) error {
+	f, reader, err := openVMapContext(ctx, filename)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	br := bufio.NewReader(reader)
+
+	var chunk [8]byte
+	if _, err := io.ReadFull(br, chunk[:]); err != nil {
+		return err
+	}
+	magic := string(chunk[:])
+	if magic != VMAP_MAGIC && magic != VMAP_MAGIC_48 {
+		return fmt.Errorf("invalid vmap model magic %q", magic)
+	}
+
+	if err := readFourCC(br, "WMOD"); err != nil {
+		return err
+	}
+	wmodSize, err := readUint32(br)
+	if err != nil {
+		return err
+	}
+	if wmodSize < 4 || wmodSize > 64 {
+		return fmt.Errorf("invalid WMOD chunk size %d", wmodSize)
+	}
+	rootID, err := readUint32(br)
+	if err != nil {
+		return err
+	}
+	w.RootWMOID = rootID
+
+	if err := readFourCC(br, "GMOD"); err != nil {
+		return err
+	}
+	count, err := readUint32(br)
+	if err != nil {
+		return err
+	}
+	if count > maxVMapGroupModels {
+		return fmt.Errorf("too many vmap group models: %d", count)
+	}
+	w.groupModels = make([]GroupModel, count)
+	for i := uint32(0); i < count; i++ {
+		if err := w.groupModels[i].readFrom(br); err != nil {
+			return err
+		}
+	}
+	if err := readFourCC(br, "GBIH"); err != nil {
+		return err
+	}
+	if err := w.groupTree.readFrom(br); err != nil {
+		return err
+	}
+	return nil
+}
+
+func readFourCC(r io.Reader, expected string) error {
+	var chunk [4]byte
+	if _, err := io.ReadFull(r, chunk[:]); err != nil {
+		return err
+	}
+	got := string(chunk[:])
+	if got != expected {
+		return fmt.Errorf("unexpected vmap chunk %q, want %q", got, expected)
+	}
+	return nil
+}
+
+func readUint32(r io.Reader) (uint32, error) {
+	var v uint32
+	if err := binary.Read(r, binary.LittleEndian, &v); err != nil {
+		return 0, err
+	}
+	return v, nil
+}
+
+func readFloat32(r io.Reader) (float32, error) {
+	var v float32
+	if err := binary.Read(r, binary.LittleEndian, &v); err != nil {
+		return 0, err
+	}
+	return v, nil
+}
+
+func (w *WorldModel) getHeightContext(ctx context.Context, ray Ray, maxDist float32) float32 {
+	// return min t , caller computes height
+	minT := maxDist
+	for i := range w.groupModels {
+		if ctx.Err() != nil {
+			return math.MaxFloat32
+		}
+		t := w.groupModels[i].getHeightContext(ctx, ray, maxDist)
+		if t < minT {
+			minT = t
+		}
+	}
+	return minT
+}
+
+func (w *WorldModel) estimatedBytes() int64 {
+	if w == nil {
+		return 0
+	}
+	total := int64(128 + len(w.groupModels)*128)
+	total += int64(len(w.groupTree.tree))*4 + int64(len(w.groupTree.objs))*4
+	for i := range w.groupModels {
+		total += w.groupModels[i].estimatedBytes()
+	}
+	if total <= 0 {
+		return 1
+	}
+	return total
+}
+
+// GroupModel is one group of a world model: its triangle mesh.
+type GroupModel struct {
+	liquid    *wmoLiquid
+	TriFlags  uint32
+	Mesh      []MeshTriangle
+	Vertices  []Vector3
+	bounds    AABox
+	vbounds   AABox // of the vertices: the file's bounds don't always hold every triangle
+	groupTree BIH   // for triangles
+}
+
+func (g *GroupModel) readFrom(r io.Reader) error {
+	// VMAP_4.8 group layout:
+	// bounds low/high, flags, group id, then VERT/TRIM/MBIH chunks.
+	var lo, hi [3]float32
+	for i := 0; i < 3; i++ {
+		v, err := readFloat32(r)
+		if err != nil {
+			return err
+		}
+		lo[i] = v
+	}
+	for i := 0; i < 3; i++ {
+		v, err := readFloat32(r)
+		if err != nil {
+			return err
+		}
+		hi[i] = v
+	}
+	g.bounds = AABox{Low: Vector3{lo[0], lo[1], lo[2]}, High: Vector3{hi[0], hi[1], hi[2]}}
+
+	flags, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	g.TriFlags = flags
+	if _, err := readUint32(r); err != nil {
+		return err
+	}
+
+	if err := readFourCC(r, "VERT"); err != nil {
+		return err
+	}
+	vertChunkSize, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	nVerts, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	if nVerts == 0 { // models without collision geometry end here (WorldModel.cpp GroupModel::readFromFile)
+		return nil
+	}
+	if err := validateVMapVectorChunk("VERT", vertChunkSize, nVerts, 12, maxVMapVerticesPerGroup); err != nil {
+		return err
+	}
+	g.Vertices = make([]Vector3, nVerts)
+	for i := range g.Vertices {
+		var v [3]float32
+		if err := binary.Read(r, binary.LittleEndian, &v); err != nil {
+			return err
+		}
+		g.Vertices[i] = Vector3{v[0], v[1], v[2]}
+	}
+
+	if err := readFourCC(r, "TRIM"); err != nil {
+		return err
+	}
+	triChunkSize, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	nTris, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	if err := validateVMapVectorChunk("TRIM", triChunkSize, nTris, 12, maxVMapTrianglesPerGroup); err != nil {
+		return err
+	}
+	g.Mesh = make([]MeshTriangle, nTris)
+	for i := range g.Mesh {
+		var tri [3]uint32
+		if err := binary.Read(r, binary.LittleEndian, &tri); err != nil {
+			return err
+		}
+		g.Mesh[i] = MeshTriangle{tri[0], tri[1], tri[2]}
+	}
+
+	if err := readFourCC(r, "MBIH"); err != nil {
+		return err
+	}
+	if err := g.groupTree.readFrom(r); err != nil {
+		return err
+	}
+	for i, v := range g.Vertices {
+		if i == 0 {
+			g.vbounds = AABox{Low: v, High: v}
+		}
+		g.vbounds.Low = Vector3{min32(g.vbounds.Low.X, v.X), min32(g.vbounds.Low.Y, v.Y), min32(g.vbounds.Low.Z, v.Z)}
+		g.vbounds.High = Vector3{max32(g.vbounds.High.X, v.X), max32(g.vbounds.High.Y, v.Y), max32(g.vbounds.High.Z, v.Z)}
+	}
+	// Keep the source WMO liquid grid; polygon water flags alone do not
+	// distinguish a safe floor from a shallow damaging pool.
+	if err := readFourCC(r, "LIQU"); err != nil {
+		return err
+	}
+	liquSize, err := readUint32(r)
+	if err != nil {
+		return err
+	}
+	if liquSize == 0 {
+		return nil
+	}
+	g.liquid, err = readWMOLiquid(r, liquSize)
+	return err
+}
+
+func validateVMapVectorChunk(name string, chunkSize, count, elemBytes, maxCount uint32) error {
+	if count > maxCount {
+		return fmt.Errorf("%s count too large: %d", name, count)
+	}
+	if chunkSize > maxVMapChunkBytes {
+		return fmt.Errorf("%s chunk too large: %d bytes", name, chunkSize)
+	}
+	expected := uint64(4) + uint64(count)*uint64(elemBytes)
+	if expected > uint64(maxVMapChunkBytes) {
+		return fmt.Errorf("%s expected chunk too large: %d bytes", name, expected)
+	}
+	if uint64(chunkSize) != expected {
+		return fmt.Errorf("%s chunk size mismatch: got %d want %d", name, chunkSize, expected)
+	}
+	return nil
+}
+
+func (g *GroupModel) getHeightContext(ctx context.Context, ray Ray, maxDist float32) float32 {
+	// Brute force over the group's triangles, after a bounds check: most of a building's groups are nowhere near
+	// the ray, and skipping them takes path ground-snapping from ~3 ms to microseconds per point.
+	// ponytail: the triangle BIH (groupTree) would go further if one big group dominates
+	if len(g.Vertices) == 0 || !g.vbounds.hitByRay(ray, maxDist) {
+		return math.MaxFloat32
+	}
+	bestT := maxDist
+	for i, tri := range g.Mesh {
+		if i%256 == 0 && ctx.Err() != nil {
+			return math.MaxFloat32
+		}
+		if tri.idx0 >= uint32(len(g.Vertices)) || tri.idx1 >= uint32(len(g.Vertices)) || tri.idx2 >= uint32(len(g.Vertices)) {
+			continue
+		}
+		v0 := g.Vertices[tri.idx0]
+		v1 := g.Vertices[tri.idx1]
+		v2 := g.Vertices[tri.idx2]
+
+		// Möller–Trumbore intersection for ray
+		edge1 := v1.Sub(v0)
+		edge2 := v2.Sub(v0)
+		h := ray.Direction.Cross(edge2)
+		a := edge1.Dot(h)
+		if math.Abs(float64(a)) < 1e-5 {
+			continue // parallel
+		}
+		f := 1.0 / a
+		s := ray.Origin.Sub(v0)
+		u := f * s.Dot(h)
+		if u < 0 || u > 1 {
+			continue
+		}
+		q := s.Cross(edge1)
+		v := f * ray.Direction.Dot(q)
+		if v < 0 || u+v > 1 {
+			continue
+		}
+		t := f * edge2.Dot(q)
+		if t > 0.00001 && t < bestT {
+			bestT = t
+		}
+	}
+	if bestT < maxDist {
+		return bestT
+	}
+	return math.MaxFloat32
+}
+
+func (g *GroupModel) estimatedBytes() int64 {
+	if g == nil {
+		return 0
+	}
+	total := int64(128)
+	total += int64(len(g.Vertices)) * 12
+	total += int64(len(g.Mesh)) * 12
+	total += int64(len(g.groupTree.tree)) * 4
+	total += int64(len(g.groupTree.objs)) * 4
+	if g.liquid != nil {
+		total += int64(len(g.liquid.heights))*4 + int64(len(g.liquid.flags)) + 64
+	}
+	if total <= 0 {
+		return 1
+	}
+	return total
+}
+
+// MeshTriangle is a triangle as indices into its group's vertices.
+type MeshTriangle struct {
+	idx0, idx1, idx2 uint32
+}
+
+// VMapManager manages vmap data per map for height queries.
+type VMapManager struct {
+	basePath        string
+	tileLoadRadius  int
+	modelCacheLimit int64
+	mu              sync.RWMutex
+	trees           map[uint32]*StaticMapTree // per mapID
+}
+
+// NewVMapManager returns a VMapManager reading vmaps from vmapsDir.
+func NewVMapManager(vmapsDir string) *VMapManager {
+	return &VMapManager{
+		basePath:        ensureTrailingSlash(vmapsDir),
+		tileLoadRadius:  vmapTileLoadRadiusFromEnv(),
+		modelCacheLimit: vmapModelCacheLimitFromEnv(),
+		trees:           make(map[uint32]*StaticMapTree),
+	}
+}
+
+func vmapTileLoadRadiusFromEnv() int {
+	radius := defaultVMapTileLoadRadius
+	if raw := os.Getenv("VMAP_TILE_LOAD_RADIUS"); raw != "" {
+		if parsed, err := strconv.Atoi(raw); err == nil {
+			radius = parsed
+		}
+	}
+	if radius < 0 {
+		return 0
+	}
+	if radius > 2 {
+		return 2
+	}
+	return radius
+}
+
+func vmapModelCacheLimitFromEnv() int64 {
+	mb := int64(defaultVMapModelCacheMB)
+	if raw := os.Getenv("VMAP_MODEL_CACHE_MB"); raw != "" {
+		if parsed, err := strconv.ParseInt(raw, 10, 64); err == nil {
+			mb = parsed
+		}
+	}
+	if mb <= 0 {
+		return 0
+	}
+	return mb * 1024 * 1024
+}
+
+func ensureTrailingSlash(p string) string {
+	if p != "" && p[len(p)-1] != '/' && p[len(p)-1] != '\\' {
+		return p + "/"
+	}
+	return p
+}
+
+func (vm *VMapManager) getTreeContext(ctx context.Context, mapID uint32) (*StaticMapTree, error) {
+	if err := lockContext(ctx, vm.mu.TryRLock); err != nil {
+		return nil, err
+	}
+	t, ok := vm.trees[mapID]
+	vm.mu.RUnlock()
+	if ok {
+		return t, nil
+	}
+
+	if err := lockContext(ctx, vm.mu.TryLock); err != nil {
+		return nil, err
+	}
+	defer vm.mu.Unlock()
+	if t, ok = vm.trees[mapID]; ok {
+		return t, nil
+	}
+
+	tree := &StaticMapTree{
+		mapID:           mapID,
+		basePath:        vm.basePath,
+		modelCacheLimit: vm.modelCacheLimit,
+	}
+	mapFile := fmt.Sprintf("%03d.vmtree", mapID) // e.g. 001.vmtree for map 1
+	if !tree.initMapContext(ctx, mapFile) {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		// no vmap for this map or error
+		vm.trees[mapID] = nil
+		return nil, fmt.Errorf("no vmap for map %d", mapID)
+	}
+	vm.trees[mapID] = tree
+	return tree, nil
+}
+
+// GetHeight returns ground height by downward ray using vmap if available, else -inf.
+func (vm *VMapManager) GetHeight(mapID uint32, x, y, z, maxSearch float32) (float32, bool) {
+	return vm.GetHeightContext(context.Background(), mapID, x, y, z, maxSearch)
+}
+
+// GetHeightContext is GetHeight under ctx.
+func (vm *VMapManager) GetHeightContext(ctx context.Context, mapID uint32, x, y, z, maxSearch float32) (float32, bool) {
+	tree, err := vm.getTreeContext(ctx, mapID)
+	if err != nil || tree == nil {
+		return 0, false
+	}
+	// Load tiles around the query point using same grid coords as mmaps.
+	// Radius is intentionally bounded because movement height queries are hot
+	// and each extra ring can retain many vmap spawns/models under load.
+	gx, gy := gameToGridCoords(x, y)
+	for dx := -vm.tileLoadRadius; dx <= vm.tileLoadRadius; dx++ {
+		for dy := -vm.tileLoadRadius; dy <= vm.tileLoadRadius; dy++ {
+			tileGX := gx + dx
+			tileGY := gy + dy
+			if tileGX < 0 || tileGY < 0 || tileGX > 63 || tileGY > 63 {
+				continue
+			}
+			tileX := uint32(tileGX)
+			tileY := uint32(tileGY)
+			if tree.loadMapTileContext(ctx, tileX, tileY) != nil {
+				return 0, false
+			}
+		}
+	}
+
+	pos := Vector3{X: x, Y: y, Z: z}
+	h := tree.getHeightContext(ctx, pos, maxSearch)
+	if h > INVALID_HEIGHT && ctx.Err() == nil {
+		return h, true
+	}
+	return 0, false
+}
+
+// StaticMapTree minimal port focused on height.
+type StaticMapTree struct {
+	mapID           uint32
+	basePath        string
+	isTiled         bool
+	tree            BIH
+	treeValues      map[uint32]*ModelInstance
+	loadedTiles     map[uint32]bool
+	loadMu          sync.Mutex // serializes tile loads and lazy model cache updates
+	modelCache      map[string]*modelCacheEntry
+	modelLRU        *list.List
+	modelCacheBytes int64
+	modelCacheLimit int64
+	lastCacheLog    time.Time
+
+	dataMu sync.RWMutex // protects treeValues and ModelInstance spawn/transform state
+}
+
+type modelCacheEntry struct {
+	filename string
+	model    *WorldModel
+	bytes    int64
+	elem     *list.Element
+}
+
+// InitMap reads the map's .vmtree file fname; false if it could not.
+func (s *StaticMapTree) InitMap(fname string) bool {
+	return s.initMapContext(context.Background(), fname)
+}
+
+func (s *StaticMapTree) initMapContext(ctx context.Context, fname string) bool {
+	full := s.basePath + fname
+	f, reader, err := openVMapContext(ctx, full)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+
+	var chunk [8]byte
+	if _, err := io.ReadFull(reader, chunk[:]); err != nil {
+		return false
+	}
+	var tiled byte
+	if err := binary.Read(reader, binary.LittleEndian, &tiled); err != nil {
+		return false
+	}
+	s.isTiled = tiled != 0
+	s.modelCache = make(map[string]*modelCacheEntry)
+	s.modelLRU = list.New()
+
+	// NODE
+	if _, err := io.ReadFull(reader, chunk[:4]); err != nil {
+		return false
+	}
+	if err := s.tree.readFrom(reader); err != nil {
+		return false
+	}
+	s.treeValues = make(map[uint32]*ModelInstance)
+
+	// GOBJ
+	if _, err := io.ReadFull(reader, chunk[:4]); err != nil {
+		return false
+	}
+
+	// For non-tiled, read global spawn
+	if !s.isTiled {
+		var spawn ModelSpawn
+		if err := spawn.readFrom(reader); err != nil {
+			return false
+		}
+		spawn.iPos.X = VMAP_mid - spawn.iPos.X
+		spawn.iPos.Y = VMAP_mid - spawn.iPos.Y
+		// Keep the instance even if its model cannot be loaded. A missing
+		// global model must remain unknown instead of becoming empty space.
+		inst := &ModelInstance{spawn: spawn}
+		inst.initTransform()
+		s.treeValues[0] = inst
+	}
+
+	s.loadedTiles = make(map[uint32]bool)
+	return ctx.Err() == nil
+}
+
+// LoadMapTile loads the model spawns of the tile (tileX, tileY), once.
+func (s *StaticMapTree) LoadMapTile(tileX, tileY uint32) error {
+	return s.loadMapTileContext(context.Background(), tileX, tileY)
+}
+
+func (s *StaticMapTree) loadMapTileContext(ctx context.Context, tileX, tileY uint32) error {
+	if err := lockContext(ctx, s.loadMu.TryLock); err != nil {
+		return err
+	}
+	defer s.loadMu.Unlock()
+	tid := packTileID(int32(tileX), int32(tileY))
+	if !s.isTiled {
+		s.loadedTiles[tid] = false
+		return nil
+	}
+	if _, loaded := s.loadedTiles[tid]; loaded {
+		return nil
+	}
+	tileFile := s.basePath + getTileFileName(s.mapID, tileX, tileY)
+	f, reader, err := openVMapContext(ctx, tileFile)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			s.loadedTiles[tid] = false
+			return nil
+		}
+		return err
+	}
+	defer f.Close()
+
+	// bufio makes the many small reads in spawn parsing (1k+ per tile) much faster
+	br := bufio.NewReader(reader)
+
+	var chunk [8]byte
+	if _, err := io.ReadFull(br, chunk[:]); err != nil {
+		return err
+	}
+
+	var numSpawns uint32
+	if err := binary.Read(br, binary.LittleEndian, &numSpawns); err != nil {
+		return err
+	}
+	if numSpawns > 100000 {
+		return fmt.Errorf("vmap tile spawn limit exceeded")
+	}
+	loadedRefs := 0
+	for i := uint32(0); i < numSpawns; i++ {
+		var spawn ModelSpawn
+		if err := spawn.readFrom(br); err != nil {
+			return err
+		}
+		// vmap stores positions in internal rep (mid - game). Convert to game coords for our logic.
+		spawn.iPos.X = VMAP_mid - spawn.iPos.X
+		spawn.iPos.Y = VMAP_mid - spawn.iPos.Y
+		var ref uint32
+		if err := binary.Read(br, binary.LittleEndian, &ref); err != nil {
+			return err
+		}
+		// Movement collision also needs M2 instances without explicit bounds.
+		// The map BIH supplies their broad-phase bounds; height queries keep their
+		// existing bounded-instance filter.
+		{
+			inst := &ModelInstance{spawn: spawn}
+			inst.initTransform()
+			if err := lockContext(ctx, s.dataMu.TryLock); err != nil {
+				return err
+			}
+			if _, exists := s.treeValues[ref]; !exists {
+				s.treeValues[ref] = inst
+				loadedRefs++
+			}
+			s.dataMu.Unlock()
+		}
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	s.loadedTiles[tid] = true
+	return nil
+}
+
+func getTileFileName(mapID, tileX, tileY uint32) string {
+	// AC: map_y_x.vmtile
+	return fmt.Sprintf("%03d_%02d_%02d.vmtile", mapID, tileY, tileX)
+}
+
+func (s *StaticMapTree) getHeightContext(ctx context.Context, pos Vector3, maxSearch float32) float32 {
+	candidates := s.heightCandidatesContext(ctx, pos)
+	if len(candidates) == 0 {
+		return INVALID_HEIGHT
+	}
+
+	// Find smallest positive world-space intersection distance (closest hit when shooting down).
+	minT := maxSearch
+	for _, mi := range candidates {
+		model, ok := s.modelForInstanceContext(ctx, mi)
+		if !ok {
+			return INVALID_HEIGHT
+		}
+		t := s.intersectModelHeightContext(ctx, mi, model, pos, maxSearch)
+		if t > 0 && t < minT {
+			minT = t
+		}
+	}
+	if ctx.Err() != nil || minT >= maxSearch {
+		return INVALID_HEIGHT
+	}
+	return pos.Z - minT
+}
+
+func (s *StaticMapTree) heightCandidatesContext(ctx context.Context, pos Vector3) []*ModelInstance {
+	if lockContext(ctx, s.dataMu.TryRLock) != nil {
+		return nil
+	}
+	defer s.dataMu.RUnlock()
+	if len(s.treeValues) == 0 {
+		return nil
+	}
+
+	// Only snapshot nearby height-capable instances. The previous full snapshot
+	// allocated len(treeValues) pointers per height query; with hundreds of bots
+	// and many loaded vmap tiles this looked like a leak and could trigger OOM.
+	candidates := make([]*ModelInstance, 0, 8)
+	for _, mi := range s.treeValues {
+		if ctx.Err() != nil {
+			return nil
+		}
+		if s.modelInstanceNearLocked(mi, pos) {
+			candidates = append(candidates, mi)
+		}
+	}
+	return candidates
+}
+
+func (s *StaticMapTree) modelInstanceNearLocked(mi *ModelInstance, pos Vector3) bool {
+	if mi == nil || mi.spawn.name == "" {
+		return false
+	}
+	if !s.isTiled {
+		return true
+	}
+	if (mi.spawn.Flags & 0x4) == 0 {
+		return false
+	}
+
+	lo := mi.spawn.iBound[0]
+	hi := mi.spawn.iBound[1]
+	return pos.X >= lo.X-1 && pos.X <= hi.X+1 && pos.Y >= lo.Y-1 && pos.Y <= hi.Y+1
+}
+
+func (s *StaticMapTree) modelForInstanceContext(ctx context.Context, mi *ModelInstance) (*WorldModel, bool) {
+	if lockContext(ctx, s.dataMu.TryRLock) != nil {
+		return nil, false
+	}
+	if mi == nil || mi.spawn.name == "" {
+		s.dataMu.RUnlock()
+		return nil, false
+	}
+	s.dataMu.RUnlock()
+
+	// Serialize lazy model loads and cache mutation. Without this, hundreds of
+	// bots can notice the same absent model and simultaneously read the same
+	// large .vmo into memory.
+	if lockContext(ctx, s.loadMu.TryLock) != nil {
+		return nil, false
+	}
+	defer s.loadMu.Unlock()
+
+	if lockContext(ctx, s.dataMu.TryRLock) != nil {
+		return nil, false
+	}
+	if mi == nil || mi.spawn.name == "" {
+		s.dataMu.RUnlock()
+		return nil, false
+	}
+	name := mi.spawn.name // the cache's key: the file, <name>.vmo, is only built to load it (a lookup per collision test)
+	s.dataMu.RUnlock()
+
+	if entry := s.modelCache[name]; entry != nil {
+		s.modelLRU.MoveToFront(entry.elem)
+		return entry.model, true
+	}
+
+	modelFile := s.basePath + name + ".vmo" // the server reads <name>.vmo (WorldModelStore)
+	model := &WorldModel{}
+	if err := model.readFileContext(ctx, modelFile); err != nil {
+		// Some extracted datasets retain an assembled VMAP under the spawn's
+		// original name. Accept it only through the same format/bounds checks.
+		if !errors.Is(err, os.ErrNotExist) || model.readFileContext(ctx, strings.TrimSuffix(modelFile, ".vmo")) != nil {
+			return nil, false
+		}
+	}
+
+	s.addModelToCacheLocked(name, model)
+	return model, true
+}
+
+func (s *StaticMapTree) addModelToCacheLocked(name string, model *WorldModel) {
+	if s.modelCache == nil {
+		s.modelCache = make(map[string]*modelCacheEntry)
+	}
+	if s.modelLRU == nil {
+		s.modelLRU = list.New()
+	}
+
+	bytes := model.estimatedBytes()
+	entry := &modelCacheEntry{
+		filename: name,
+		model:    model,
+		bytes:    bytes,
+	}
+	entry.elem = s.modelLRU.PushFront(entry)
+	s.modelCache[name] = entry
+	s.modelCacheBytes += bytes
+	s.evictModelCacheLocked()
+}
+
+func (s *StaticMapTree) evictModelCacheLocked() {
+	if s.modelCacheLimit <= 0 {
+		return
+	}
+	evicted := 0
+	for s.modelCacheBytes > s.modelCacheLimit && s.modelLRU != nil && s.modelLRU.Len() > 1 {
+		elem := s.modelLRU.Back()
+		if elem == nil {
+			break
+		}
+		entry, ok := elem.Value.(*modelCacheEntry)
+		if !ok || entry == nil {
+			s.modelLRU.Remove(elem)
+			continue
+		}
+		delete(s.modelCache, entry.filename)
+		s.modelCacheBytes -= entry.bytes
+		s.modelLRU.Remove(elem)
+		evicted++
+	}
+	if evicted > 0 {
+		s.logModelCacheEvictionLocked(evicted)
+	}
+}
+
+func (s *StaticMapTree) logModelCacheEvictionLocked(evicted int) {
+	now := time.Now()
+	if !s.lastCacheLog.IsZero() && now.Sub(s.lastCacheLog) < vmapCacheLogInterval {
+		return
+	}
+	s.lastCacheLog = now
+	fmt.Printf("[vmap] map=%d evicted_models=%d cached_models=%d cache_mb=%.1f cache_limit_mb=%.1f\n",
+		s.mapID, evicted, len(s.modelCache), bytesToMiB(s.modelCacheBytes), bytesToMiB(s.modelCacheLimit))
+}
+
+func bytesToMiB(bytes int64) float64 {
+	return float64(bytes) / (1024.0 * 1024.0)
+}
+
+func (s *StaticMapTree) intersectModelHeightContext(ctx context.Context, mi *ModelInstance, model *WorldModel, pos Vector3, maxSearch float32) float32 {
+	if model == nil {
+		return INVALID_HEIGHT
+	}
+
+	if lockContext(ctx, s.dataMu.TryRLock) != nil {
+		return INVALID_HEIGHT
+	}
+	if mi == nil {
+		s.dataMu.RUnlock()
+		return INVALID_HEIGHT
+	}
+	iPos := mi.iPos
+	iInvRot := mi.iInvRot
+	iInvScale := mi.iInvScale
+	scale := mi.spawn.iScale
+	s.dataMu.RUnlock()
+
+	// the server works in vmap-internal coordinates (x' = mid - x, y' = mid - y): the offset's x and y flip sign
+	p := Vector3{
+		iPos.X - pos.X,
+		iPos.Y - pos.Y,
+		pos.Z - iPos.Z,
+	}
+	p = mat3MulVec(iInvRot, p)
+	p = p.Mul(iInvScale)
+
+	d := mat3MulVec(iInvRot, Vector3{0, 0, -1})
+	ray := NewRay(p, d)
+	modelMax := maxSearch * iInvScale
+	t := model.getHeightContext(ctx, ray, modelMax)
+	if t < modelMax {
+		return t * scale
+	}
+	return INVALID_HEIGHT
+}
+
+// InLineOfSight reports whether the segment a-b is clear of world models (buildings, caves, mines, bridges: WMOs),
+// like the server's spell line-of-sight check, which ignores M2 doodads (trees, fences) and terrain.
+// ok=false when no vmap data could be loaded for the map.
+func (vm *VMapManager) InLineOfSight(mapID uint32, a, b Vector3) (clearPath, ok bool) {
+	return vm.InLineOfSightContext(context.Background(), mapID, a, b)
+}
+
+// InLineOfSightContext is InLineOfSight under ctx.
+func (vm *VMapManager) InLineOfSightContext(ctx context.Context, mapID uint32, a, b Vector3) (clearPath, ok bool) {
+	tree, err := vm.getTreeContext(ctx, mapID)
+	if err != nil || tree == nil {
+		return true, false
+	}
+	for _, p := range []Vector3{a, b} {
+		gx, gy := gameToGridCoords(p.X, p.Y)
+		for dx := -1; dx <= 1; dx++ {
+			for dy := -1; dy <= 1; dy++ {
+				if x, y := gx+dx, gy+dy; x >= 0 && y >= 0 && x <= 63 && y <= 63 {
+					if tree.loadMapTileContext(ctx, uint32(x), uint32(y)) != nil {
+						return false, false
+					}
+				}
+			}
+		}
+	}
+	d := b.Sub(a)
+	dist := float32(math.Sqrt(float64(d.Dot(d))))
+	if dist < 0.1 {
+		return true, ctx.Err() == nil
+	}
+	dir := d.Mul(1 / dist)
+	lo := Vector3{min32(a.X, b.X), min32(a.Y, b.Y), min32(a.Z, b.Z)}
+	hi := Vector3{max32(a.X, b.X), max32(a.Y, b.Y), max32(a.Z, b.Z)}
+	if lockContext(ctx, tree.dataMu.TryRLock) != nil {
+		return false, false
+	}
+	cands := make([]*ModelInstance, 0, 8)
+	for _, mi := range tree.treeValues {
+		if ctx.Err() != nil {
+			tree.dataMu.RUnlock()
+			return false, false
+		}
+		if mi == nil || mi.spawn.name == "" || mi.spawn.Flags&0x1 != 0 { // MOD_M2: doodads don't block spells
+			continue
+		}
+		if tree.isTiled && mi.spawn.Flags&0x4 != 0 {
+			bl, bh := mi.spawn.iBound[0], mi.spawn.iBound[1]
+			if bh.X < lo.X-1 || bl.X > hi.X+1 || bh.Y < lo.Y-1 || bl.Y > hi.Y+1 || bh.Z < lo.Z-1 || bl.Z > hi.Z+1 {
+				continue
+			}
+		}
+		cands = append(cands, mi)
+	}
+	tree.dataMu.RUnlock()
+	for _, mi := range cands {
+		model, okm := tree.modelForInstanceContext(ctx, mi)
+		if !okm || model == nil {
+			return false, false
+		}
+		if lockContext(ctx, tree.dataMu.TryRLock) != nil {
+			return false, false
+		}
+		// internal coordinates (x' = mid - x, y' = mid - y), as the server's ModelInstance::intersectRay
+		off := a.Sub(mi.iPos)
+		p := mat3MulVec(mi.iInvRot, Vector3{-off.X, -off.Y, off.Z}).Mul(mi.iInvScale)
+		md := mat3MulVec(mi.iInvRot, Vector3{-dir.X, -dir.Y, dir.Z})
+		maxT := dist * mi.iInvScale
+		tree.dataMu.RUnlock()
+		if t := model.getHeightContext(ctx, NewRay(p, md), maxT); t < maxT {
+			return false, true
+		}
+	}
+	return true, ctx.Err() == nil
+}
+
+// hitByRay: whether the ray meets the box within maxDist (slab test).
+func (b AABox) hitByRay(ray Ray, maxDist float32) bool {
+	lo, hi := float32(0), maxDist
+	o, d := [3]float32{ray.Origin.X, ray.Origin.Y, ray.Origin.Z}, [3]float32{ray.Direction.X, ray.Direction.Y, ray.Direction.Z}
+	bl, bh := [3]float32{b.Low.X, b.Low.Y, b.Low.Z}, [3]float32{b.High.X, b.High.Y, b.High.Z}
+	for i := 0; i < 3; i++ {
+		if d[i] == 0 {
+			if o[i] < bl[i] || o[i] > bh[i] {
+				return false
+			}
+			continue
+		}
+		t1, t2 := (bl[i]-o[i])/d[i], (bh[i]-o[i])/d[i]
+		if t1 > t2 {
+			t1, t2 = t2, t1
+		}
+		lo, hi = max32(lo, t1), min32(hi, t2)
+		if lo > hi {
+			return false
+		}
+	}
+	return true
+}
+
+// Bounded regular files and cancellation between chunks; a kernel read already
+// underway must return before cancellation can be observed.
+func openVMapContext(ctx context.Context, path string) (*os.File, io.Reader, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, nil, err
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	st, err := f.Stat()
+	if err != nil {
+		f.Close()
+		return nil, nil, err
+	}
+	if !st.Mode().IsRegular() || st.Size() > 64<<20 {
+		f.Close()
+		return nil, nil, fmt.Errorf("vmap file must be regular and at most 64 MiB")
+	}
+	return f, contextReader{ctx: ctx, r: io.LimitReader(f, 64<<20)}, nil
+}

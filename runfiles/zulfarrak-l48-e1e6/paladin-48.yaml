@@ -1,0 +1,25 @@
+# Fresh level-48 Zul'Farrak party; green gear, item level <=56; Zul'Farrak loot excluded. Talents spent through native gameplay.
+level: 48
+money: 57600 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [197]
+gear:
+  head: 14849 # Sunscale Helmet (item level 53, drop)
+  neck: 5029 # Talisman of the Naga Lord (item level 47, drop)
+  shoulders: 9531 # Gemshale Pauldrons (item level 46, quest)
+  chest: 14835 # Tyrant's Chestpiece (item level 48, drop)
+  waist: 8315 # Alabaster Plate Girdle (item level 52, drop)
+  legs: 14850 # Sunscale Legplates (item level 52, drop)
+  feet: 8316 # Alabaster Plate Greaves (item level 53, drop)
+  wrists: 8273 # Valorous Wristguards (item level 46, drop)
+  hands: 8314 # Alabaster Plate Gauntlets (item level 53, drop)
+  finger1: 4549 # Seafire Band (item level 46, quest)
+  finger2: 7552 # Falcon's Hook (item level 44, drop)
+  back: 14801 # Bloodlust Cape (item level 52, drop)
+  main_hand: 1521 # Lumbering Ogre Axe (item level 44, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

@@ -1,0 +1,432 @@
+{
+  "protwarrior": [
+    {
+      "tree": "Protection",
+      "points": 53,
+      "priority": [
+        "Shockwave",
+        "Sword and Board",
+        "Critical Block",
+        "Damage Shield",
+        "Devastate",
+        "Warbringer",
+        "Vitality",
+        "Last Stand",
+        "Shield Mastery",
+        "Improved Revenge",
+        "Toughness",
+        "Anticipation",
+        "Improved Thunder Clap",
+        "Shield Specialization",
+        "One-Handed Weapon Specialization",
+        "Focused Rage",
+        "Improved Defensive Stance",
+        "Gag Order",
+        "Concussion Blow",
+        "Vigilance",
+        "Incite",
+        "Improved Disciplines",
+        "Puncture",
+        "Improved Bloodrage"
+      ]
+    },
+    {
+      "tree": "Arms",
+      "points": 15,
+      "priority": [
+        "Deep Wounds",
+        "Impale",
+        "Deflection",
+        "Improved Heroic Strike",
+        "Improved Rend"
+      ]
+    },
+    {
+      "tree": "Fury",
+      "points": 3,
+      "priority": [
+        "Armored to the Teeth"
+      ]
+    }
+  ],
+  "protpaladin": [
+    {
+      "tree": "Protection",
+      "points": 53,
+      "priority": [
+        "Hammer of the Righteous",
+        "Shield of the Templar",
+        "Judgements of the Just",
+        "Guarded by the Light",
+        "Avenger's Shield",
+        "Touched by the Light",
+        "Combat Expertise",
+        "Ardent Defender",
+        "Holy Shield",
+        "Spiritual Attunement",
+        "Sacred Duty",
+        "Blessing of Sanctuary",
+        "Improved Righteous Fury",
+        "Toughness",
+        "Anticipation",
+        "Divine Strength",
+        "Divinity",
+        "One-Handed Weapon Specialization",
+        "Redoubt",
+        "Improved Devotion Aura",
+        "Reckoning",
+        "Divine Guardian",
+        "Divine Sacrifice"
+      ]
+    },
+    {
+      "tree": "Retribution",
+      "points": 18,
+      "priority": [
+        "Vindication",
+        "Heart of the Crusader",
+        "Improved Judgements",
+        "Deflection",
+        "Benediction",
+        "Conviction"
+      ]
+    }
+  ],
+  "holy": [
+    {
+      "tree": "Holy",
+      "points": 56,
+      "priority": [
+        "Guardian Spirit",
+        "Divine Providence",
+        "Test of Faith",
+        "Circle of Healing",
+        "Empowered Renew",
+        "Serendipity",
+        "Empowered Healing",
+        "Holy Concentration",
+        "Spiritual Healing",
+        "Spiritual Guidance",
+        "Inspiration",
+        "Divine Fury",
+        "Improved Healing",
+        "Healing Focus",
+        "Holy Specialization",
+        "Improved Renew",
+        "Spirit of Redemption",
+        "Surge of Light",
+        "Healing Prayers",
+        "Holy Reach",
+        "Desperate Prayer",
+        "Blessed Resilience",
+        "Spell Warding"
+      ]
+    },
+    {
+      "tree": "Discipline",
+      "points": 15,
+      "priority": [
+        "Meditation",
+        "Inner Focus",
+        "Improved Power Word: Fortitude",
+        "Twin Disciplines",
+        "Improved Inner Fire",
+        "Silent Resolve"
+      ]
+    }
+  ],
+  "holypaladin": [
+    {
+      "tree": "Holy",
+      "points": 51,
+      "priority": [
+        "Beacon of Light",
+        "Infusion of Light",
+        "Judgements of the Pure",
+        "Divine Illumination",
+        "Holy Guidance",
+        "Holy Shock",
+        "Light's Grace",
+        "Holy Power",
+        "Sanctified Light",
+        "Divine Favor",
+        "Illumination",
+        "Divine Intellect",
+        "Healing Light",
+        "Spiritual Focus",
+        "Improved Blessing of Wisdom",
+        "Improved Lay on Hands",
+        "Aura Mastery",
+        "Enlightened Judgements",
+        "Pure of Heart",
+        "Seals of the Pure",
+        "Purifying Power"
+      ]
+    },
+    {
+      "tree": "Protection",
+      "points": 20,
+      "priority": [
+        "Divinity",
+        "Improved Devotion Aura",
+        "Divine Guardian",
+        "Divine Sacrifice",
+        "Divine Strength",
+        "Anticipation",
+        "Guardian's Favor"
+      ]
+    }
+  ],
+  "restodruid": [
+    {
+      "tree": "Restoration",
+      "points": 60,
+      "priority": [
+        "Wild Growth",
+        "Gift of the Earthmother",
+        "Improved Tree of Life",
+        "Tree of Life",
+        "Revitalize",
+        "Empowered Rejuvenation",
+        "Swiftmend",
+        "Living Spirit",
+        "Nature's Bounty",
+        "Gift of Nature",
+        "Nature's Swiftness",
+        "Improved Rejuvenation",
+        "Intensity",
+        "Omen of Clarity",
+        "Master Shapeshifter",
+        "Improved Mark of the Wild",
+        "Nature's Focus",
+        "Subtlety",
+        "Natural Shapeshifter",
+        "Naturalist",
+        "Tranquil Spirit",
+        "Empowered Touch",
+        "Living Seed",
+        "Natural Perfection"
+      ]
+    },
+    {
+      "tree": "Balance",
+      "points": 11,
+      "priority": [
+        "Nature's Splendor",
+        "Moonglow",
+        "Genesis",
+        "Nature's Majesty"
+      ]
+    }
+  ],
+  "combat": [
+    {
+      "tree": "Combat",
+      "points": 51,
+      "priority": [
+        "Killing Spree",
+        "Prey on the Weak",
+        "Savage Combat",
+        "Combat Potency",
+        "Surprise Attacks",
+        "Vitality",
+        "Adrenaline Rush",
+        "Blade Flurry",
+        "Weapon Expertise",
+        "Dual Wield Specialization",
+        "Precision",
+        "Lightning Reflexes",
+        "Improved Sinister Strike",
+        "Improved Slice and Dice",
+        "Deflection",
+        "Endurance",
+        "Aggression",
+        "Hack and Slash",
+        "Close Quarters Combat",
+        "Improved Sprint",
+        "Blade Twisting",
+        "Nerves of Steel"
+      ]
+    },
+    {
+      "tree": "Assassination",
+      "points": 20,
+      "priority": [
+        "Lethality",
+        "Murder",
+        "Ruthlessness",
+        "Malice",
+        "Improved Eviscerate",
+        "Blood Spatter",
+        "Puncturing Wounds",
+        "Vigor"
+      ]
+    }
+  ],
+  "frost": [
+    {
+      "tree": "Frost",
+      "points": 61,
+      "priority": [
+        "Deep Freeze",
+        "Chilled to the Bone",
+        "Enduring Winter",
+        "Summon Water Elemental",
+        "Empowered Frostbolt",
+        "Fingers of Frost",
+        "Brain Freeze",
+        "Arctic Reach",
+        "Ice Shards",
+        "Piercing Ice",
+        "Improved Frostbolt",
+        "Precision",
+        "Frost Channeling",
+        "Ice Floes",
+        "Icy Veins",
+        "Ice Barrier",
+        "Cold Snap",
+        "Winter's Chill",
+        "Shatter",
+        "Cold as Ice",
+        "Arctic Winds",
+        "Frostbite",
+        "Permafrost",
+        "Frozen Core"
+      ]
+    },
+    {
+      "tree": "Arcane",
+      "points": 10,
+      "priority": [
+        "Arcane Concentration",
+        "Arcane Focus",
+        "Arcane Subtlety"
+      ]
+    }
+  ],
+  "affliction": [
+    {
+      "tree": "Affliction",
+      "points": 54,
+      "priority": [
+        "Haunt",
+        "Everlasting Affliction",
+        "Pandemic",
+        "Unstable Affliction",
+        "Malediction",
+        "Eradication",
+        "Contagion",
+        "Shadow Mastery",
+        "Siphon Life",
+        "Empowered Corruption",
+        "Nightfall",
+        "Grim Reach",
+        "Improved Corruption",
+        "Suppression",
+        "Improved Curse of Agony",
+        "Improved Life Tap",
+        "Soul Siphon",
+        "Fel Concentration",
+        "Shadow Embrace",
+        "Death's Embrace",
+        "Improved Drain Soul",
+        "Amplify Curse",
+        "Improved Felhunter"
+      ]
+    },
+    {
+      "tree": "Destruction",
+      "points": 17,
+      "priority": [
+        "Destructive Reach",
+        "Ruin",
+        "Bane",
+        "Improved Shadow Bolt"
+      ]
+    }
+  ],
+  "marksmanship": [
+    {
+      "tree": "Marksmanship",
+      "points": 57,
+      "priority": [
+        "Chimera Shot",
+        "Marked for Death",
+        "Improved Steady Shot",
+        "Wild Quiver",
+        "Master Marksman",
+        "Trueshot Aura",
+        "Piercing Shots",
+        "Ranged Weapon Specialization",
+        "Combat Experience",
+        "Aimed Shot",
+        "Mortal Shots",
+        "Careful Aim",
+        "Lethal Shots",
+        "Focused Aim",
+        "Efficiency",
+        "Improved Stings",
+        "Improved Arcane Shot",
+        "Readiness",
+        "Rapid Recuperation",
+        "Barrage",
+        "Improved Barrage",
+        "Go for the Throat",
+        "Rapid Killing",
+        "Improved Hunter's Mark"
+      ]
+    },
+    {
+      "tree": "Beast Mastery",
+      "points": 14,
+      "priority": [
+        "Focused Fire",
+        "Improved Aspect of the Hawk",
+        "Endurance Training",
+        "Thick Hide",
+        "Improved Revive Pet"
+      ]
+    }
+  ],
+  "elemental": [
+    {
+      "tree": "Elemental",
+      "points": 57,
+      "priority": [
+        "Thunderstorm",
+        "Shamanism",
+        "Lava Flows",
+        "Totem of Wrath",
+        "Lightning Overload",
+        "Elemental Oath",
+        "Elemental Mastery",
+        "Lightning Mastery",
+        "Elemental Precision",
+        "Unrelenting Storm",
+        "Elemental Reach",
+        "Call of Thunder",
+        "Elemental Fury",
+        "Elemental Focus",
+        "Concussion",
+        "Convection",
+        "Call of Flame",
+        "Eye of the Storm",
+        "Elemental Warding",
+        "Storm, Earth and Fire",
+        "Booming Echoes",
+        "Reverberation"
+      ]
+    },
+    {
+      "tree": "Restoration",
+      "points": 14,
+      "priority": [
+        "Improved Water Shield",
+        "Totemic Focus",
+        "Tidal Focus",
+        "Ancestral Healing",
+        "Improved Healing Wave"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "wing": "north",
+  "required_bosses": [
+    14326,
+    14322,
+    14321,
+    14323,
+    14325,
+    14324,
+    11501
+  ],
+  "phases": [
+    {
+      "name": "Guard Mol'dar",
+      "point": {
+        "x": 410.711,
+        "y": -3.15041,
+        "z": -24.558
+      },
+      "kill": 14326
+    },
+    {
+      "name": "Loot Guard Mol'dar",
+      "point": {
+        "x": 410.711,
+        "y": -3.15041,
+        "z": -24.558
+      },
+      "started_by": "loot_14326",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14326,
+        "key": "loot_14326",
+        "urgent_loot": true
+      }
+    },
+    {
+      "name": "Stomper Kreeg",
+      "point": {
+        "x": 491.231,
+        "y": 97.3879,
+        "z": -2.5004
+      },
+      "kill": 14322
+    },
+    {
+      "name": "Loot Stomper Kreeg",
+      "point": {
+        "x": 491.231,
+        "y": 97.3879,
+        "z": -2.5004
+      },
+      "started_by": "loot_14322",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14322,
+        "key": "loot_14322"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Guard Fengus",
+      "point": {
+        "x": 356.795,
+        "y": 258.306,
+        "z": 11.6538
+      },
+      "kill": 14321
+    },
+    {
+      "name": "Loot Guard Fengus",
+      "point": {
+        "x": 356.795,
+        "y": 258.306,
+        "z": 11.6538
+      },
+      "started_by": "loot_14321",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14321,
+        "key": "loot_14321"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Collect the Gordok Courtyard Key from Fengus chest",
+      "point": {
+        "x": 385.031,
+        "y": 260.257,
+        "z": 11.4396
+      },
+      "owned_key": "courtyard_key",
+      "interaction": {
+        "kind": "object_loot",
+        "entry": 179516,
+        "key": "fengus_chest"
+      }
+    },
+    {
+      "name": "Open Gordok Courtyard Door",
+      "point": {
+        "x": 385.327,
+        "y": 374.232,
+        "z": -1.34314
+      },
+      "door": 177219,
+      "interaction": {
+        "kind": "object",
+        "entry": 177219,
+        "key": "courtyard_door"
+      }
+    },
+    {
+      "name": "Guard Slip'kik",
+      "point": {
+        "x": 550.38,
+        "y": 533.725,
+        "z": -25.3185
+      },
+      "kill": 14323
+    },
+    {
+      "name": "Loot Guard Slip'kik",
+      "point": {
+        "x": 550.38,
+        "y": 533.725,
+        "z": -25.3185
+      },
+      "started_by": "loot_14323",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14323,
+        "key": "loot_14323"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Open Gordok Inner Door",
+      "point": {
+        "x": 491.204,
+        "y": 515.133,
+        "z": 29.4675
+      },
+      "door": 177217,
+      "interaction": {
+        "kind": "object",
+        "entry": 177217,
+        "key": "inner_door"
+      }
+    },
+    {
+      "name": "Captain Kromcrush",
+      "point": {
+        "x": 627.59,
+        "y": 481.721,
+        "z": 29.4627
+      },
+      "kill": 14325
+    },
+    {
+      "name": "Loot Captain Kromcrush",
+      "point": {
+        "x": 627.59,
+        "y": 481.721,
+        "z": 29.4627
+      },
+      "started_by": "loot_14325",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14325,
+        "key": "loot_14325"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "Cho'Rush the Observer",
+      "point": {
+        "x": 833.995,
+        "y": 489.543,
+        "z": 37.4015
+      },
+      "kill": 14324
+    },
+    {
+      "name": "Loot Cho'Rush the Observer",
+      "point": {
+        "x": 833.995,
+        "y": 489.543,
+        "z": 37.4015
+      },
+      "started_by": "loot_14324",
+      "interaction": {
+        "kind": "loot",
+        "entry": 14324,
+        "key": "loot_14324"
+      },
+      "optional_loot": true
+    },
+    {
+      "name": "King Gordok",
+      "point": {
+        "x": 828.074,
+        "y": 480.751,
+        "z": 37.318
+      },
+      "kill": 11501
+    },
+    {
+      "name": "Loot King Gordok",
+      "point": {
+        "x": 828.074,
+        "y": 480.751,
+        "z": 37.318
+      },
+      "started_by": "loot_11501",
+      "interaction": {
+        "kind": "loot",
+        "entry": 11501,
+        "key": "loot_11501"
+      },
+      "optional_loot": true
+    }
+  ],
+  "key_observation_note": "Inner key missing after native Mol dar loot; access remains decided by the native inner door. No key ownership assumed."
+}

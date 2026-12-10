@@ -1,0 +1,33 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [198]
+gear:
+  head: 43132 # Nightshock Hood (item level 187, crafted)
+  neck: 45813 # Sky Sapphire Amulet (item level 200, crafted)
+  shoulders: 44380 # Giant Champion's Spaulders (item level 174, quest)
+  chest: 44384 # Chestguard of Unwanted Success (item level 183, quest)
+  waist: 43133 # Nightshock Girdle (item level 187, crafted)
+  legs: 44443 # Dark Nerubian Leggings (item level 167, crafted)
+  feet: 43173 # Scaled Boots of Fallen Hope (item level 175, quest)
+  wrists: 43131 # Eaglebane Bracers (item level 187, crafted)
+  hands: 43212 # Gauntlets of the Windreacher (item level 187, quest)
+  finger1: 45808 # Runed Mana Band (item level 200, crafted)
+  finger2: 44334 # Ring of Temerity (item level 175, quest)
+  trinket1: 36972 # Tome of Arcane Phenomena (item level 187, drop)
+  trinket2: 38763 # Futuresight Rune (item level 174, quest)
+  back: 45810 # Cloak of Crimson Snow (item level 200, crafted)
+  main_hand: 44747 # Hammer of Wrenching Change (item level 174, quest)
+  off_hand: 44032 # Bulwark of Redemption (item level 174, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 5175, count: 1} # Earth Totem (class quest)
+  - {entry: 5176, count: 1} # Fire Totem (class quest)
+  - {entry: 5177, count: 1} # Water Totem (class quest)
+  - {entry: 5178, count: 1} # Air Totem (class quest)
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)

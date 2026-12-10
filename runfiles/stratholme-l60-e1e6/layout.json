@@ -1,0 +1,356 @@
+{
+  "phases": [
+    {
+      "name": "Scarlet streets",
+      "point": {
+        "x": 3612.29,
+        "y": -3335.39,
+        "z": 124.077
+      },
+      "reach": true
+    },
+    {
+      "name": "Timmy the Cruel",
+      "point": {
+        "x": 3624.6,
+        "y": -3188,
+        "z": 130.579
+      },
+      "kill": 10808
+    },
+    {
+      "name": "Enter the Scarlet Bastion",
+      "point": {
+        "x": 3645.56,
+        "y": -3136.76,
+        "z": 134.76
+      },
+      "door": 175967,
+      "interaction": {
+        "kind": "object",
+        "entry": 175967,
+        "key": "bastion_door"
+      }
+    },
+    {
+      "name": "Open the Hoard Door",
+      "point": {
+        "x": 3567.34,
+        "y": -3050.77,
+        "z": 135.651
+      },
+      "door": 175968,
+      "interaction": {
+        "kind": "object",
+        "entry": 175968,
+        "key": "hoard_door"
+      }
+    },
+    {
+      "name": "Descend the Bastion stairs",
+      "point": {
+        "x": 3554,
+        "y": -3025,
+        "z": 125.02
+      },
+      "reach": true
+    },
+    {
+      "name": "Pass the cannon gallery gate",
+      "point": {
+        "x": 3575.01,
+        "y": -2984,
+        "z": 125.33
+      },
+      "reach": true
+    },
+    {
+      "name": "Cannon Master Willey",
+      "point": {
+        "x": 3573.57,
+        "y": -2937.31,
+        "z": 125.085
+      },
+      "kill": 10997
+    },
+    {
+      "name": "Archivist Galford",
+      "point": {
+        "x": 3455.96,
+        "y": -3103.41,
+        "z": 136.545
+      },
+      "kill": 10811
+    },
+    {
+      "name": "Balnazzar",
+      "point": {
+        "x": 3415.84,
+        "y": -3044.54,
+        "z": 136.814
+      },
+      "kill": 10813
+    },
+    {
+      "name": "Magistrate Barthilas",
+      "point": {
+        "x": 3663.23,
+        "y": -3619.14,
+        "z": 137.984
+      },
+      "kill": 10435
+    },
+    {
+      "name": "Undead gauntlet entrance",
+      "point": {
+        "x": 3782.58,
+        "y": -3590.48,
+        "z": 143.987
+      },
+      "door": 175356,
+      "interaction": {
+        "kind": "object",
+        "entry": 175356,
+        "key": "gauntlet_gate"
+      }
+    },
+    {
+      "name": "Baroness Anastari",
+      "point": {
+        "x": 3855.34,
+        "y": -3715.75,
+        "z": 148.175
+      },
+      "kill": 10436
+    },
+    {
+      "name": "Clear Anastari ziggurat",
+      "point": {
+        "x": 3847,
+        "y": -3751,
+        "z": 145.175
+      },
+      "ziggurat": 0
+    },
+    {
+      "name": "Nerub'enkan",
+      "point": {
+        "x": 3854.98,
+        "y": -3528.84,
+        "z": 144.293
+      },
+      "kill": 10437
+    },
+    {
+      "name": "Clear Nerub ziggurat",
+      "point": {
+        "x": 3839.72,
+        "y": -3500.14,
+        "z": 144.293
+      },
+      "ziggurat": 1
+    },
+    {
+      "name": "Undead rat trap",
+      "point": {
+        "x": 3919.88,
+        "y": -3547.34,
+        "z": 134.269
+      },
+      "reach": true
+    },
+    {
+      "name": "Maleki the Pallid",
+      "point": {
+        "x": 4035.81,
+        "y": -3647.78,
+        "z": 135.738
+      },
+      "kill": 10438
+    },
+    {
+      "name": "Clear Maleki ziggurat",
+      "point": {
+        "x": 4057.55,
+        "y": -3666.56,
+        "z": 135.737
+      },
+      "ziggurat": 2
+    },
+    {
+      "name": "Slaughter Square entry",
+      "point": {
+        "x": 4039,
+        "y": -3485,
+        "z": 121.8
+      },
+      "reach": true
+    },
+    {
+      "name": "Sweep abomination spawn 54040",
+      "point": {
+        "x": 4040.22,
+        "y": -3443.81,
+        "z": 119.751
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54002",
+      "point": {
+        "x": 4009.16,
+        "y": -3434.68,
+        "z": 120.951
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54021",
+      "point": {
+        "x": 4052.9,
+        "y": -3432.7,
+        "z": 118.528
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54026",
+      "point": {
+        "x": 4089.61,
+        "y": -3431.32,
+        "z": 116.945
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54039",
+      "point": {
+        "x": 3995.31,
+        "y": -3425.23,
+        "z": 120.991
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54020",
+      "point": {
+        "x": 4022.83,
+        "y": -3424.39,
+        "z": 117.549
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54019",
+      "point": {
+        "x": 4053.98,
+        "y": -3413.3,
+        "z": 116.076
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54022",
+      "point": {
+        "x": 3998.95,
+        "y": -3403.29,
+        "z": 117.52
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54050",
+      "point": {
+        "x": 4012.37,
+        "y": -3401.48,
+        "z": 116.073
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54041",
+      "point": {
+        "x": 4072.01,
+        "y": -3401.01,
+        "z": 115.653
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54018",
+      "point": {
+        "x": 4097.98,
+        "y": -3397.96,
+        "z": 115.993
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 53969",
+      "point": {
+        "x": 3990.78,
+        "y": -3381.93,
+        "z": 118.724
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Sweep abomination spawn 54027",
+      "point": {
+        "x": 4083.99,
+        "y": -3379.84,
+        "z": 116.318
+      },
+      "reach": true,
+      "slaughter": 1
+    },
+    {
+      "name": "Ramstein the Gorger",
+      "point": {
+        "x": 4032.2,
+        "y": -3378.06,
+        "z": 119.75
+      },
+      "kill": 10439
+    },
+    {
+      "name": "Clear Mindless Undead wave",
+      "point": {
+        "x": 3941.75,
+        "y": -3393.06,
+        "z": 119.7
+      },
+      "slaughter": 3
+    },
+    {
+      "name": "Clear Black Guard wave",
+      "point": {
+        "x": 4032.73,
+        "y": -3407.38,
+        "z": 115.56
+      },
+      "slaughter": 4
+    },
+    {
+      "name": "Baron Rivendare",
+      "point": {
+        "x": 4035.83,
+        "y": -3336.31,
+        "z": 115.144
+      },
+      "kill": 10440
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: AzerothCore compatibility
+on:
+  push:
+    branches: [main]
+    paths: ['azsdk/**', 'internal/bench/loadout/**', 'cmd/aztrain/**', 'go.mod', 'go.sum', 'go.work', 'go.work.sum', 'scripts/deadmines_driver.lua', 'scripts/duo-combat.lua', 'scripts/*azerothcore_compatibility.py', '.github/workflows/azerothcore-compatibility.yml']
+  pull_request:
+    paths: ['azsdk/**', 'internal/bench/loadout/**', 'cmd/aztrain/**', 'go.mod', 'go.sum', 'go.work', 'go.work.sum', 'scripts/deadmines_driver.lua', 'scripts/duo-combat.lua', 'scripts/*azerothcore_compatibility.py', '.github/workflows/azerothcore-compatibility.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    name: ${{ matrix.label }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        azerothcore: [76099d23b3b55e79ff9bb4c9c8d0301e9971ba2b, master]
+        include:
+          - label: audited
+            azerothcore: 76099d23b3b55e79ff9bb4c9c8d0301e9971ba2b
+          - label: upstream
+            azerothcore: master
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # Only protocol headers are needed: no core build, database or game assets.
+      - uses: actions/checkout@v5
+        with:
+          repository: azerothcore/azerothcore-wotlk
+          ref: ${{ matrix.azerothcore }}
+          path: server/azerothcore
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/server/game/Server/Protocol/Opcodes.h
+            /src/server/game/Entities/Object/Updates/UpdateFields.h
+            /src/server/shared/SharedDefines.h
+            /src/server/game/Entities/Item/Item.h
+            /src/server/game/Entities/Unit/Unit.h
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.work
+          cache-dependency-path: |
+            azsdk/go.sum
+            go.sum
+      - name: Check compatibility command failure handling
+        run: python -m unittest discover -s scripts -p test_azerothcore_compatibility.py
+      - name: Check SDK contracts, regressions, vet and standalone build
+        run: python scripts/check_azerothcore_compatibility.py
+      - name: Check training prerequisites, DBC validation and repair tool compilation
+        env:
+          GOFLAGS: ''
+        run: go test ./internal/bench/loadout ./cmd/aztrain -run '^TestTraining(Closure|StarterEligibility|DBCValidation)$' -count=1
+      - name: Retain source revision, header hashes and check logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: azerothcore-${{ matrix.label }}-${{ matrix.os }}
+          path: var/local/compatibility/check/
+          if-no-files-found: warn
+          retention-days: 14

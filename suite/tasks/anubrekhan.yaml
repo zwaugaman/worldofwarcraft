@@ -1,0 +1,36 @@
+description: >
+  An isolated Anub'Rekhan encounter in Wrath Naxxramas (10-player normal, map 533).
+  Ten level-80 Alliance characters start inside his room, outside aggro range,
+  with trained class spells, non-raid blue gear up to item level 200, bags and supplies.
+  Two tanks, three healers and five damage dealers. Talents are unspent.
+  This tests raid coordination; leveling to 60 is a separate task.
+goal: checkpoints
+minutes: 120
+wrap_up_minutes: 5
+checkpoints:
+  - {name: "Anub'Rekhan", kill: 15956}
+start: "3245.79 -3476.99 287.076 533 3456"
+spread: 10
+channel: Leeroy Raid Test
+require_fresh: true
+hint: >
+  Defeat Anub'Rekhan with your raid. You have two tanks, three healers and five damage dealers.
+  Allocate your talents and coordinate roles before pulling. This is the stock level-80 Wrath encounter.
+party:
+  - {class: warrior, spec: protwarrior, kit: protwarrior-80}
+  - {class: paladin, spec: protpaladin, kit: protpaladin-80}
+  - {class: priest, spec: holy, kit: holy-80}
+  - {class: paladin, spec: holypaladin, kit: holypaladin-80}
+  - {class: druid, spec: restodruid, race: night elf, kit: restodruid-80}
+  - {class: rogue, spec: combat, kit: combat-80}
+  - {class: mage, spec: frost, kit: frost-80}
+  - {class: warlock, spec: affliction, kit: affliction-80}
+  - {class: hunter, spec: marksmanship, race: dwarf, kit: marksmanship-80}
+  - {class: shaman, spec: elemental, race: draenei, kit: elemental-80}
+models: [none, sol]
+page:
+  title: "Anub'Rekhan (10-player)"
+  short: "Anub'Rekhan"
+  summary: Ten level-80 characters face Anub'Rekhan in Naxxramas with non-raid equipment.
+  scoring: Confirmed kill of Anub'Rekhan, then time to kill. A pull or missing boss is not a kill.
+  order: 7

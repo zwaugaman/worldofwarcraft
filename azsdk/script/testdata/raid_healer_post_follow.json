@@ -1,0 +1,122 @@
+[
+  {
+    "name": "HealthyOuterTankGetsNativeVerifiedPostSwarmSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\n\nrun(6)",
+    "check": "local q=s.healer.post_follow;assert(q and q.state==\"post_swarm_support_arrival_verified\" and q.route and q.movement and q.arrival_check.usable)\nlocal p=q.position;assert((p.x-3273.376709)^2+(p.y+3475.876709)^2<=900)\nassert((p.x-friends.tank.x)^2+(p.y-friends.tank.y)^2+(p.z-friends.tank.z)^2<30^2)\nassert((p.x-boss.x)^2+(p.y-boss.y)^2+(p.z-boss.z)^2>=20^2)\n"
+  },
+  {
+    "name": "priestPostSwarmNativeHealReadiness",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nclass=\"priest\"\nrun(6)",
+    "check": "local q=s.healer.post_follow;assert(q and q.state==\"post_swarm_support_arrival_verified\" and q.route and q.movement and q.arrival_check.usable)\nlocal p=q.position;assert((p.x-3273.376709)^2+(p.y+3475.876709)^2<=900)\nassert((p.x-friends.tank.x)^2+(p.y-friends.tank.y)^2+(p.z-friends.tank.z)^2<30^2)\nassert((p.x-boss.x)^2+(p.y-boss.y)^2+(p.z-boss.z)^2>=20^2)\n"
+  },
+  {
+    "name": "paladinPostSwarmNativeHealReadiness",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nclass=\"paladin\"\nrun(6)",
+    "check": "local q=s.healer.post_follow;assert(q and q.state==\"post_swarm_support_arrival_verified\" and q.route and q.movement and q.arrival_check.usable)\nlocal p=q.position;assert((p.x-3273.376709)^2+(p.y+3475.876709)^2<=900)\nassert((p.x-friends.tank.x)^2+(p.y-friends.tank.y)^2+(p.z-friends.tank.z)^2<30^2)\nassert((p.x-boss.x)^2+(p.y-boss.y)^2+(p.z-boss.z)^2>=20^2)\n"
+  },
+  {
+    "name": "MissingBossNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nboss=nil\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "ForeignBossNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nboss.guid=\"foreign\"\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "DeadBossNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nboss.alive=false\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "UnknownPhaseNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\ns.locust.boss_known=false\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "UnconfirmedEndNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\ns.locust.complete=false\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "NoPriorPhaseNeverPlansPostSupport",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\ns.locust.cycles=0;s.locust.complete=false;act.approach=function() return {ok=true} end\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "PartialRouteNeverAuthorizesPostMove",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nbad_route=true\nrun(40)",
+    "check": "local routes=0;for _,r in ipairs(raw_calls) do assert(r.op==\"world.route\");routes=routes+1 end;assert(routes==2)"
+  },
+  {
+    "name": "BadFloorNeverPlansPostMove",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nbad_floor=true\nrun(40)",
+    "check": "assert(#raw_calls==0 and s.healer.post_follow_attempts==2)"
+  },
+  {
+    "name": "EarlyCompletionOutsideActualRangeIsNotAccepted",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nearly_move_short=12\nrun(40)",
+    "check": "assert(s.healer.post_follow.state==\"swarm_support_arrival_unverified\" and s.healer.post_follow_attempts==2)"
+  },
+  {
+    "name": "LostLineOfSightRejectsPostArrival",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nhook=function(t) if t>=500 then unknown_sight=true end end\nrun(6)",
+    "check": "assert(s.healer.post_follow.state==\"swarm_support_arrival_unverified\")"
+  },
+  {
+    "name": "UnknownNativeHealRangeNeverPlans",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nlocal old=spells.check;spells.check=function(...) local v=old(...);v.range_yards=nil;return v end\nrun(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "GlobalCooldownDoesNotSpendPostPlanBudget",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nunusable=true;local old=spells.check;spells.check=function(...) local v=old(...);v.reason=\"cooldown\";return v end\nrun(80)",
+    "check": "assert(not s.healer.post_follow and s.healer.post_follow_attempts==0 and #raw_calls==0)"
+  },
+  {
+    "name": "CooldownEligibilityCanRecoverBeforePlanning",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nunusable=true;local old=spells.check;spells.check=function(...) local v=old(...);v.reason=\"cooldown\";return v end;hook=function(t) if t>=1500 then unusable=false end end\nrun(12)",
+    "check": "local q=s.healer.post_follow;assert(q and q.state==\"post_swarm_support_arrival_verified\" and q.route and q.movement and q.arrival_check.usable)\nlocal p=q.position;assert((p.x-3273.376709)^2+(p.y+3475.876709)^2<=900)\nassert((p.x-friends.tank.x)^2+(p.y-friends.tank.y)^2+(p.z-friends.tank.z)^2<30^2)\nassert((p.x-boss.x)^2+(p.y-boss.y)^2+(p.z-boss.z)^2>=20^2)\nassert(s.healer.post_follow_attempts==1)"
+  },
+  {
+    "name": "PostPlanBudgetIsSeparateFromSwarm",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\ns.healer={capabilities={},follow_cycle=1,follow_attempts=2}\nrun(6)",
+    "check": "local q=s.healer.post_follow;assert(q and q.state==\"post_swarm_support_arrival_verified\" and q.route and q.movement and q.arrival_check.usable)\nlocal p=q.position;assert((p.x-3273.376709)^2+(p.y+3475.876709)^2<=900)\nassert((p.x-friends.tank.x)^2+(p.y-friends.tank.y)^2+(p.z-friends.tank.z)^2<30^2)\nassert((p.x-boss.x)^2+(p.y-boss.y)^2+(p.z-boss.z)^2>=20^2)\nassert(s.healer.follow_attempts==2 and s.healer.post_follow_attempts==1)"
+  },
+  {
+    "name": "PostMovementTimeoutIsBoundedAndStopsOncePerPlan",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nhold_move=true\nrun(100)",
+    "check": "local stops,routes=0,0;for _,r in ipairs(raw_calls) do if r.op==\"move.stop\" then stops=stops+1 elseif r.op==\"world.route\" then routes=routes+1 end end;assert(stops==2 and routes==2 and s.healer.post_follow_attempts==2)"
+  },
+  {
+    "name": "NewSwarmCancelsPostMovement",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nhold_move=true;hook=function(t) if t>=750 then swarm=true end end\nrun(8)",
+    "check": "local stops=0;for _,r in ipairs(raw_calls) do if r.op==\"move.stop\" then stops=stops+1 end end;assert(stops==1 and s.healer.post_follow.state==\"support_hazard_or_target_changed\")"
+  },
+  {
+    "name": "MissingBossCancelsPostMovement",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nhold_move=true;hook=function(t) if t>=750 then boss=nil end end\nrun(8)",
+    "check": "local stops=0;for _,r in ipairs(raw_calls) do if r.op==\"move.stop\" then stops=stops+1 end end;assert(stops==1 and s.healer.post_follow.state==\"support_hazard_or_target_changed\")"
+  },
+  {
+    "name": "BossApproachInvalidatesChosenPostPoint",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nhold_move=true;hook=function(t) if t>=750 and s.healer and s.healer.post_follow and s.healer.post_follow.point then local p=s.healer.post_follow.point;boss.x=p.x;boss.y=p.y end end\nrun(8)",
+    "check": "assert(s.healer.post_follow.state==\"support_hazard_or_target_changed\")"
+  },
+  {
+    "name": "FailedSupportCannotFallBackToDirectMainApproach",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\nbad_floor=true;local old=cast;cast=function(name,guid,...) assert(guid~=\"tank\",\"unsafe main cast\");return old(name,guid,...) end\nrun(40)",
+    "check": "assert(#raw_calls==0)"
+  },
+  {
+    "name": "CasterOutsideInnerPlatformNeverPlansPostMove",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\n\nposition.x=3328.376709;position.y=-3485.876709;friends.tank.x=3218.376709;run(20)",
+    "check": "assert(not s.healer.post_follow and #raw_calls==0)"
+  },
+  {
+    "name": "ReportedCooldownCannotPlanEvenWithRangeReason",
+    "fixture": "phase_cycle=1;s.locust={cycles=1,complete=true,active=false,boss_known=true};swarm=false\nfriends.tank.alive=true;friends.tank.health=100;friends.tank.x=3328.376709;friends.tank.y=-3475.876709;friends.tank.z=287.1\nboss.x=friends.tank.x;boss.y=friends.tank.y;boss.z=287.1\nspell_ids.Rejuvenation=48441;spell_ids.Renew=48068;spell_ids[\"Flash of Light\"]=48785\nact.approach=function() error(\"unverified generic approach\") end\n\nlocal old=spells.check;spells.check=function(...) local v=old(...);v.usable=false;v.reason=\"out_of_range\";v.cooldown_ms=1000;return v end;run(80)",
+    "check": "assert(not s.healer.post_follow and s.healer.post_follow_attempts==0 and #raw_calls==0)"
+  }
+]

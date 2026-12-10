@@ -1,0 +1,392 @@
+{
+  "roles": {
+    "Bromley": "Tank",
+    "Catrin": "Healer",
+    "Dunstan": "DPS",
+    "Eadric": "DPS",
+    "Fenella": "DPS"
+  },
+  "scenario": {
+    "Name": "razorfen-level38-root",
+    "Description": "Fresh level-38 party in validated ordinary green gear (item level <=45), trained through level 38, native talents. Razorfen Downs at 4x.",
+    "Goal": "achievement:636",
+    "Minutes": 240,
+    "WrapUpMinutes": 5,
+    "Start": {
+      "Name": "",
+      "X": -8949.95,
+      "Y": -132.49,
+      "Z": 83.53,
+      "Map": 0,
+      "Zone": 12
+    },
+    "Spread": 4,
+    "Level": 0,
+    "Money": 0,
+    "Setup": null,
+    "Channel": "General - Elwynn Forest",
+    "Hint": "",
+    "Notice": "",
+    "Hardcore": false,
+    "Checkpoints": [
+      {
+        "name": "Tuten'kash",
+        "kill": 7355
+      },
+      {
+        "name": "Mordresh Fire Eye",
+        "kill": 7357
+      },
+      {
+        "name": "Plaguemaw the Rotting",
+        "kill": 7356
+      },
+      {
+        "name": "Glutton",
+        "kill": 8567
+      },
+      {
+        "name": "Ragglesnout",
+        "kill": 7354
+      },
+      {
+        "name": "Amnennar the Coldbringer",
+        "kill": 7358
+      }
+    ],
+    "RequireFresh": true,
+    "Task": "razorfen-downs-level38",
+    "Models": null,
+    "Runtime": "claude",
+    "Effort": "",
+    "Provider": "",
+    "Race": "human",
+    "Agents": [
+      {
+        "Name": "bromley",
+        "Char": "Bromley",
+        "Race": "human",
+        "Class": "warrior",
+        "Spec": "protwarrior",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 38,
+          "Money": 36100,
+          "Trained": true,
+          "Spells": [
+            1180,
+            2567
+          ],
+          "Gear": {
+            "back": 14771,
+            "chest": 14760,
+            "feet": 6412,
+            "finger1": 15689,
+            "finger2": 24119,
+            "hands": 14772,
+            "head": 14765,
+            "legs": 14766,
+            "main_hand": 33267,
+            "neck": 33265,
+            "off_hand": 4068,
+            "ranged": 29202,
+            "shoulders": 14767,
+            "waist": 14773,
+            "wrists": 6413
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 4599,
+              "Count": 60
+            },
+            {
+              "Entry": 1645,
+              "Count": 100
+            },
+            {
+              "Entry": 3928,
+              "Count": 10
+            },
+            {
+              "Entry": 6149,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "catrin",
+        "Char": "Catrin",
+        "Race": "human",
+        "Class": "priest",
+        "Spec": "holy",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 38,
+          "Money": 36100,
+          "Trained": true,
+          "Spells": [
+            1180,
+            5009
+          ],
+          "Gear": {
+            "back": 4326,
+            "chest": 4038,
+            "feet": 15697,
+            "finger1": 5743,
+            "finger2": 5011,
+            "hands": 9609,
+            "head": 3345,
+            "legs": 4044,
+            "main_hand": 33269,
+            "neck": 5003,
+            "off_hand": 33266,
+            "ranged": 5248,
+            "shoulders": 14423,
+            "waist": 3985,
+            "wrists": 4043
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 4599,
+              "Count": 60
+            },
+            {
+              "Entry": 1645,
+              "Count": 100
+            },
+            {
+              "Entry": 3928,
+              "Count": 10
+            },
+            {
+              "Entry": 6149,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "dunstan",
+        "Char": "Dunstan",
+        "Race": "human",
+        "Class": "rogue",
+        "Spec": "combat",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 38,
+          "Money": 36100,
+          "Trained": true,
+          "Spells": [
+            201,
+            1180,
+            2567
+          ],
+          "Gear": {
+            "back": 14593,
+            "chest": 14592,
+            "feet": 6420,
+            "finger1": 24118,
+            "finger2": 6748,
+            "hands": 14594,
+            "head": 14591,
+            "legs": 14595,
+            "main_hand": 33267,
+            "neck": 5754,
+            "off_hand": 33270,
+            "ranged": 29202,
+            "shoulders": 14596,
+            "waist": 7387,
+            "wrists": 33250
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 4599,
+              "Count": 60
+            },
+            {
+              "Entry": 1645,
+              "Count": 100
+            },
+            {
+              "Entry": 3928,
+              "Count": 10
+            },
+            {
+              "Entry": 6149,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "eadric",
+        "Char": "Eadric",
+        "Race": "human",
+        "Class": "mage",
+        "Spec": "frost",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 38,
+          "Money": 36100,
+          "Trained": true,
+          "Spells": [
+            1180,
+            5009
+          ],
+          "Gear": {
+            "back": 4732,
+            "chest": 7058,
+            "feet": 15697,
+            "finger1": 5743,
+            "finger2": 1996,
+            "hands": 4040,
+            "head": 33232,
+            "legs": 7062,
+            "main_hand": 33269,
+            "neck": 5003,
+            "off_hand": 15929,
+            "ranged": 5248,
+            "shoulders": 14423,
+            "waist": 3985,
+            "wrists": 4043
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 4599,
+              "Count": 60
+            },
+            {
+              "Entry": 1645,
+              "Count": 100
+            },
+            {
+              "Entry": 3928,
+              "Count": 10
+            },
+            {
+              "Entry": 6149,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "fenella",
+        "Char": "Fenella",
+        "Race": "human",
+        "Class": "paladin",
+        "Spec": "ret",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 38,
+          "Money": 36100,
+          "Trained": true,
+          "Spells": [
+            199
+          ],
+          "Gear": {
+            "back": 14602,
+            "chest": 14760,
+            "feet": 6412,
+            "finger1": 24119,
+            "finger2": 20960,
+            "hands": 14772,
+            "head": 33259,
+            "legs": 14766,
+            "main_hand": 1679,
+            "neck": 33265,
+            "shoulders": 15698,
+            "waist": 14773,
+            "wrists": 14770
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 4599,
+              "Count": 60
+            },
+            {
+              "Entry": 1645,
+              "Count": 100
+            },
+            {
+              "Entry": 3928,
+              "Count": 10
+            },
+            {
+              "Entry": 6149,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      }
+    ],
+    "Dir": "suite\\tasks"
+  },
+  "task": "root-owned-razorfen-level38"
+}

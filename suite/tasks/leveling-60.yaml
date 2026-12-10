@@ -1,0 +1,21 @@
+description: >
+  A fresh level-1 Human Arms Warrior starts in Northshire with ordinary starting gear,
+  spells and money. Reach level 60 by playing: quests, combat, training, travel, equipment
+  upgrades and death recovery are the character controller's responsibility.
+  No level boosts, prepared kit or GM privileges. Death does not end the run.
+goal: level:60
+minutes: 10080 # seven days of simulation time; pause/resume long runs
+wrap_up_minutes: 5
+start: northshire
+channel: General - Elwynn Forest
+require_fresh: true
+hint: Reach level 60. You start at level 1 with the ordinary Human Warrior starting state.
+party:
+  - {class: warrior, spec: arms}
+models: [none, sol]
+page:
+  title: Starting zone to level 60
+  short: Level 60
+  summary: A new level-1 Human Warrior progresses from Northshire to level 60 without boosts.
+  scoring: Level and earned XP over time, whether level 60 was reached, deaths and elapsed simulation time.
+  order: 8

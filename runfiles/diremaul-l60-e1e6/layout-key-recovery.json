@@ -1,0 +1,90 @@
+{
+  "kind": "key_recovery",
+  "wing": "east_key_recovery",
+  "required_bosses": [
+    14354
+  ],
+  "phases": [
+    {
+      "name": "Key recovery Pusillin conversation 1",
+      "point": {
+        "x": 86.1935,
+        "y": -197.888,
+        "z": -4.05657
+      },
+      "started_by": "key_recovery_pusillin_1",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "key_recovery_pusillin_1"
+      },
+      "skip_with_key": "crescent_key"
+    },
+    {
+      "name": "Key recovery Pusillin conversation 2",
+      "point": {
+        "x": -154.512,
+        "y": -276.2,
+        "z": -4.14787
+      },
+      "started_by": "key_recovery_pusillin_2",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "key_recovery_pusillin_2"
+      },
+      "skip_with_key": "crescent_key"
+    },
+    {
+      "name": "Key recovery Pusillin conversation 3",
+      "point": {
+        "x": 113.54,
+        "y": -372.365,
+        "z": -4.08966
+      },
+      "started_by": "key_recovery_pusillin_3",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "key_recovery_pusillin_3"
+      },
+      "skip_with_key": "crescent_key"
+    },
+    {
+      "name": "Key recovery Pusillin conversation 4",
+      "point": {
+        "x": 49.3262,
+        "y": -636.426,
+        "z": -25.1286
+      },
+      "started_by": "key_recovery_pusillin_4",
+      "interaction": {
+        "kind": "gossip",
+        "entry": 14354,
+        "index": 0,
+        "key": "key_recovery_pusillin_4"
+      },
+      "skip_with_key": "crescent_key"
+    },
+    {
+      "name": "Key recovery Pusillin conversation 5",
+      "point": {
+        "x": 16.2925,
+        "y": -701.417,
+        "z": -12.6426
+      },
+      "interaction": {
+        "kind": "gossip_or_loot",
+        "entry": 14354,
+        "index": 0,
+        "key": "key_recovery_pusillin_5",
+        "urgent_loot": true
+      },
+      "skip_with_key": "crescent_key",
+      "owned_key": "crescent_key"
+    }
+  ]
+}

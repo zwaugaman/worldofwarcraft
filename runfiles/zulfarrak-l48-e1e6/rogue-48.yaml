@@ -1,0 +1,27 @@
+# Fresh level-48 Zul'Farrak party; green gear, item level <=56; Zul'Farrak loot excluded. Talents spent through native gameplay.
+level: 48
+money: 57600 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [201, 266, 1180]
+gear:
+  head: 14658 # Scorpashi Skullcap (item level 49, drop)
+  neck: 5029 # Talisman of the Naga Lord (item level 47, drop)
+  shoulders: 14660 # Scorpashi Shoulder Pads (item level 47, drop)
+  chest: 19127 # Charred Leather Tunic (item level 50, quest)
+  waist: 17778 # Sagebrush Girdle (item level 47, quest)
+  legs: 45052 # Gruffscale Leggings (item level 55, drop)
+  feet: 8256 # Serpentskin Boots (item level 52, drop)
+  wrists: 15084 # Wicked Leather Bracers (item level 53, crafted)
+  hands: 8260 # Serpentskin Gloves (item level 52, drop)
+  finger1: 21767 # Simple Opal Ring (item level 52, crafted)
+  finger2: 7552 # Falcon's Hook (item level 44, drop)
+  back: 14673 # Pridelord Cape (item level 52, drop)
+  main_hand: 19040 # Zorbin's Mega-Slicer (item level 48, quest)
+  off_hand: 11856 # Ceremonial Elven Blade (item level 45, quest)
+  ranged: 10508 # Mithril Blunderbuss (item level 41, crafted)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="static/viewer.css">
+<script src="static/htmx.min.js"></script>
+<script src="static/idiomorph-ext.min.js"></script>
+<script defer src="static/viewer.js"></script>
+<script defer src="static/alpine.min.js"></script>
+</head>
+<body x-data hx-ext="morph" {{if .Compact}}class="compact"{{end}}>
+<main>
+  <section id="roster">
+    <div class="rhead"><b>Players</b> <span class="muted">· {{len .Boot.Players}}</span>
+      <label class="muted" title="Sort by"><select aria-label="Sort by" x-model="$store.v.sort">
+        <option value="score">score</option><option value="level">level</option><option value="hp">health</option><option value="name">name</option><option value="class">class</option></select></label>
+      <label class="muted" title="Group players by party"><input type="checkbox" x-model="$store.v.bygroup"> groups</label></div>
+    <div class="rlist" id="rlist" hx-get="panel/roster" hx-trigger="roster from:body" hx-vals="js:{...viewerQuery()}" hx-swap="morph:innerHTML" hx-sync="this:queue last"></div>
+    <div class="rlegend"><span style="--c:var(--death)">in combat</span><span style="--c:#6b6a66">dead</span><span class="lg-ghost" style="--c:#8fb8ff">ghost</span><span style="--c:var(--accent)">selected</span></div>
+  </section>
+  <div id="mapwrap"><canvas id="map"></canvas>
+    <div class="mapbar"><select id="mapsel" aria-label="Map"></select>
+      <a href="/command" target="_top" class="command-link">Command center</a>
+      <span class="seg"><button id="fitbtn" title="Auto follow on, and the zoom reset to fit what it follows: the selected player or group, or everyone (F)">Fit</button><button id="followbtn" aria-pressed="true" title="Auto follow: keep the selected player, the selected group, or everyone in view; dragging the map turns it off (A)">Auto follow</button><button id="zoombtn" aria-pressed="true" title="Auto zoom: keep the group, or everyone, in frame; scroll to set how close (Z)">Auto zoom</button></span>
+      <div class="layers" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
+        <button @click="open = !open" :aria-expanded="open" title="What the map shows (L)" @keydown.window.l="if (!['INPUT', 'SELECT'].includes($event.target.tagName)) open = !open">Layers ▾</button>
+        <div class="lpanel" x-show="open" x-cloak>
+          <h5>Overlays</h5>
+          <label title="Where the players (or the selected player or group) spent their time, or where an event happened, up to the playhead (H)"><input type="checkbox" x-model="$store.v.heat"> Heatmap
+            <select x-model="$store.v.heatKind" aria-label="Heatmap of" @click.stop><option value="time">time spent</option><option value="deaths">deaths</option><option value="kills">kills</option><option value="xp">XP gained</option><option value="taken">damage taken</option><option value="dealt">damage dealt</option></select></label>
+          <label title="The painted roads and the guards' patrol paths: the network the SDK's routes prefer (R)"><input type="checkbox" x-model="$store.v.roads"> Roads</label>
+          <label title="Where the server lets players walk, shaded by height over the ground; a building's rooms and storeys show (N)"><input type="checkbox" x-model="$store.v.nav"> Navmesh</label>
+          <h5>On the map</h5>
+          <label title="A short fading trail behind each player; a selected player's whole route is always drawn"><input type="checkbox" x-model="$store.v.trails"> Trails</label>
+          <label title="Boats and zeppelins, to scale, where the server has them"><input type="checkbox" x-model="$store.v.transports"> Transports</label>
+          <label class="slider" title="How much the trees' leaves (and fences' and banners' see-through parts) cover on the zoomed-in map: as now at the right, gone at the left, so the ground and roads under a forest show">Foliage <input type="range" min="0" max="1" step="0.05" x-model.number="$store.v.foliage" @click.stop aria-label="Foliage opacity"></label>
+          <label title="Dashed lines from each party member to its leader"><input type="checkbox" x-model="$store.v.groups"> Group lines</label>
+          <label title="A red line from each player to their target, with its health"><input type="checkbox" x-model="$store.v.targets"> Target lines</label>
+          <label title="Deaths, achievements, levels and quests where they happened"><input type="checkbox" x-model="$store.v.marks"> Event markers</label>
+          <label title="The creatures around the players: hostile red, neutral yellow, friendly green, dead grey; hover one for its name, level and health"><input type="checkbox" x-model="$store.v.units"> Creatures
+            <select x-model="$store.v.unitNames" aria-label="Creature names" title="Which creatures are named on the map" @click.stop><option value="targets">names: targets</option><option value="hostile">names: hostile</option><option value="all">names: all</option><option value="off">names: none</option></select></label>
+          <label title="How close a player can come before a hostile creature attacks: its detection range, a yard less for each level the nearest player is above it (5 to 45 yd), as the server works it out"><input type="checkbox" x-model="$store.v.aggro"> Aggro radii</label>
+          <label title="A pulsing ring on players in combat, and the damage and healing as it happens: dealt (yellow, over the target), taken (red), healed (green)"><input type="checkbox" x-model="$store.v.combat"> Combat</label>
+        </div>
+      </div></div>
+    <div class="hint">drag to pan · scroll to zoom · F fit · A follow · Z zoom · L layers · H heatmap · R roads · N navmesh</div></div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" @click="$store.v.tab = 'feed'" :aria-selected="$store.v.tab === 'feed'">Feed</button>
+      <button role="tab" @click="$store.v.tab = 'stats'" :aria-selected="$store.v.tab === 'stats'">Stats</button>
+    </div>
+    <div id="panebar">
+      <div class="filters" x-show="$store.v.tab === 'feed'">
+        {{range .Cats}}<button class="pill" style="--c:{{.Color}}" :aria-pressed="!!$store.v.cats.{{.Key}}" @click="$store.v.cats.{{.Key}} = !$store.v.cats.{{.Key}}">{{.Label}}</button>{{end}}
+      </div>
+      <div class="filters" x-show="$store.v.tab === 'stats'" x-cloak>
+        <select aria-label="Metric" x-model="$store.v.metric">{{range .Metrics}}<optgroup label="{{.Group}}">{{range .Items}}<option value="{{.Key}}">{{.Label}}</option>{{end}}</optgroup>{{end}}</select>
+        <select aria-label="Time range" x-model="$store.v.range">{{range .Ranges}}<option value="{{.Key}}">{{.Label}}</option>{{end}}</select>
+      </div>
+    </div>
+    <div class="pane" id="pane" hx-get="panel/pane" hx-trigger="pane from:body" hx-vals="js:{...viewerQuery()}" hx-swap="morph:innerHTML" hx-sync="this:queue last"></div>
+  </aside>
+</main>
+<footer>
+  <button id="play" aria-label="Play">▶</button>
+  <button id="live" aria-pressed="true" title="Follow the newest data">● Live</button>
+  <select id="speed" aria-label="Playback speed" title="Replay speed; does not change the game server"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option><option value="300">300×</option></select>
+  <div id="clock">0:00 / 0:00</div>
+  <div class="tlwrap"><canvas id="timeline"></canvas><div id="tltip" hidden></div></div>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script type="application/json" id="boot">{{.BootJSON}}</script>
+</body>
+</html>

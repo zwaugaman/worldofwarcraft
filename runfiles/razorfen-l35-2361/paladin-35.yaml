@@ -1,0 +1,25 @@
+# Fresh level-35 Razorfen Downs party; green gear, item level <=45; dungeon loot excluded. Talents spent through native gameplay.
+level: 35
+money: 30625 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [199]
+gear:
+  head: 33259 # Crimson Barbut (item level 38, quest)
+  neck: 33265 # Pendant of Ferocity (item level 37, quest)
+  shoulders: 15698 # Wrangling Spaulders (item level 38, quest)
+  chest: 14760 # Enduring Breastplate (item level 39, drop)
+  waist: 14773 # Ravager's Cord (item level 39, drop)
+  legs: 14766 # Enduring Breeches (item level 37, drop)
+  feet: 6412 # Chief Brigadier Boots (item level 39, drop)
+  wrists: 14770 # Ravager's Armguards (item level 40, drop)
+  hands: 14772 # Ravager's Handwraps (item level 40, drop)
+  finger1: 24119 # Band of Argas (item level 32, quest)
+  finger2: 20960 # Engraved Truesilver Ring (item level 37, crafted)
+  back: 14602 # Warden's Cloak (item level 39, drop)
+  main_hand: 1679 # Korg Bat (item level 36, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

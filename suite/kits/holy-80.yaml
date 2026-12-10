@@ -1,0 +1,31 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [198, 5009]
+gear:
+  head: 44408 # Cowl of the Vindictive Captain (item level 187, quest)
+  neck: 45813 # Sky Sapphire Amulet (item level 200, crafted)
+  shoulders: 44378 # Mantle of the Flesh Giant (item level 174, quest)
+  chest: 44404 # Bauble-Woven Gown (item level 187, quest)
+  waist: 41986 # Deep Frozen Cord (item level 187, crafted)
+  legs: 42093 # Frostmoon Pants (item level 187, crafted)
+  feet: 42096 # Aurora Slippers (item level 187, crafted)
+  wrists: 44016 # Wristguard of the Bone Witch (item level 174, quest)
+  hands: 42095 # Light Blessed Mittens (item level 187, crafted)
+  finger1: 44336 # Flourishing Band (item level 175, quest)
+  finger2: 43382 # Band of Eyes (item level 175, drop)
+  trinket1: 36972 # Tome of Arcane Phenomena (item level 187, drop)
+  trinket2: 38763 # Futuresight Rune (item level 174, quest)
+  back: 44027 # Bloodbane Shroud (item level 174, quest)
+  main_hand: 44747 # Hammer of Wrenching Change (item level 174, quest)
+  off_hand: 44022 # The Witching Grimoire (item level 174, quest)
+  ranged: 36989 # Ancient Measuring Rod (item level 187, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)
+  - {entry: 44615, count: 40} # class reagent

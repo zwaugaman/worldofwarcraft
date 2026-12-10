@@ -1,0 +1,356 @@
+[
+  {
+    "name": "NativeDruidR33PoseCanHeal",
+    "fixture": "\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "NativePriestR30Point4PoseCanHeal",
+    "fixture": "class=\"priest\";me_guid=\"priest\";position={map=533,x=3268.4,y=-3445.9,z=287.1}\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "PaladinStationaryR31CanHeal",
+    "fixture": "class=\"paladin\";me_guid=\"paladin\";position={map=533,x=3273.376709,y=-3506.876709,z=287.1}\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "ExistingInnerPointPositiveControl",
+    "fixture": "position={map=533,x=3244.376709,y=-3475.876709,z=287.1}\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": false
+  },
+  {
+    "name": "AlreadyStationaryR37UsesNativeFortyYardRange",
+    "fixture": "position={map=533,x=3236.376709,y=-3475.876709,z=287.1}\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "NominalRangeBoundaryMarginIsRetained",
+    "fixture": "position={map=533,x=3233.5,y=-3475.876709,z=287.1}\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "MovingCasterNeverGetsNewCast",
+    "fixture": "moving=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownMovementStateNeverGetsNewCast",
+    "fixture": "moving=nil\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ImpaleElevationNeverGetsNewCast",
+    "fixture": "position.z=305\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "LowSlimeFloorNeverGetsNewCast",
+    "fixture": "position.z=282;floor_value=282\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "WrongMapNeverGetsNewCast",
+    "fixture": "position.map=0\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "MissingFloorNeverGetsNewCast",
+    "fixture": "bad_floor=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "MismatchedFloorNeverGetsNewCast",
+    "fixture": "floor_value=282\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "NonFiniteFloorNeverGetsNewCast",
+    "fixture": "floor_value=0/0\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "OutsideEncounterNeverGetsNewCast",
+    "fixture": "position.x=3273.376709;position.y=-3385.876709;friends.tank.x=position.x;friends.tank.y=position.y\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "BossInsideTwentyYardBufferNeverGetsNewCast",
+    "fixture": "boss.x=position.x+19;boss.y=position.y\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownBossNeverGetsNewCast",
+    "fixture": "missing_boss=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ForeignBossNeverGetsNewCast",
+    "fixture": "boss.guid=\"foreign\"\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "DeadBossNeverGetsNewCast",
+    "fixture": "boss.alive=false\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "LocustCastBossNeverGetsNewCast",
+    "fixture": "boss.casting={spell=28785}\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "BossLocustAuraNeverGetsNewCast",
+    "fixture": "boss_locust=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "OwnLocustAuraNeverGetsNewCast",
+    "fixture": "own_locust=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownAuraObservationNeverGetsNewCast",
+    "fixture": "aura_unknown=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownPhaseNeverGetsNewCast",
+    "fixture": "s.locust.boss_known=false\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "IncompletePhaseNeverGetsNewCast",
+    "fixture": "s.locust.complete=false\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "StillActivePhaseNeverGetsNewCast",
+    "fixture": "s.locust.active=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownArenaNeverGetsNewCast",
+    "fixture": "c.arena_center=nil\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "InvalidTargetNeverGetsNewCast",
+    "fixture": "invalid_target=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownSightNeverGetsNewCast",
+    "fixture": "unknown_sight=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownRangeNeverGetsNewCast",
+    "fixture": "unknown_range=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownDistanceNeverGetsNewCast",
+    "fixture": "unknown_distance=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownCooldownNeverGetsNewCast",
+    "fixture": "unknown_cooldown=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ReportedCooldownNeverGetsNewCast",
+    "fixture": "reported_cooldown=5000\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "UnknownUsabilityNeverGetsNewCast",
+    "fixture": "readiness_reason=\"unknown\"\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "AbsentUsabilityNeverGetsNewCast",
+    "fixture": "unknown_usable=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "AbsentTargetValidityNeverGetsNewCast",
+    "fixture": "unknown_target=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "AbsentLineOfSightNeverGetsNewCast",
+    "fixture": "unknown_los=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "AbsentMapNeverGetsNewCast",
+    "fixture": "position.map=nil\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "NonFiniteRangeNeverGetsNewCast",
+    "fixture": "range_value=0/0\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "NonFiniteDistanceNeverGetsNewCast",
+    "fixture": "distance_value=0/0\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ObservedRangeExcessNeverGetsNewCast",
+    "fixture": "distance_value=50\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "NominalRangeContradictionNeverGetsNewCast",
+    "fixture": "nominal_exceeded=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "SecondFloorLossNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n==2 then bad_floor=true end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "PoseShiftDuringGeometryNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n%2==0 then position.x=position.x+1 end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "BossApproachDuringGeometryNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n==2 then boss.x=position.x+10;boss.y=position.y end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "PhaseChangeDuringGeometryNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n==2 then s.locust.active=true;s.locust.complete=false end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "TargetMoveDuringGeometryNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n==2 then friends.tank.x=friends.tank.x+70 end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ProofBudgetIsBounded",
+    "fixture": "boundary_step=400\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "ExpiredEncounterNeverGetsNewCast",
+    "fixture": "deadline=1;boundary_step=2\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "TimeReversalNeverGetsNewCast",
+    "fixture": "floor_hook=function(n) if n%2==0 then clock=clock-100 end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "StaleApproachCorrectionCannotEnableMovement",
+    "fixture": "server_range[\"48441:tank\"]=true;server_range[\"48443:tank\"]=true;server_range[\"48451:tank\"]=true\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2);assert(server_range[\"48441:tank\"]==nil)",
+    "old_should_fail": true
+  },
+  {
+    "name": "ReadinessFlipInsideActualOuterHelperCannotEnableMovement",
+    "fixture": "position={map=533,x=3244.376709,y=-3475.876709,z=287.1};flip_in_base=true\nrun(1)",
+    "check": "assert(heals==0 and simulated_walks==0 and s.actions==0);assert(#post_calls>0);for _,q in ipairs(post_calls) do assert(q.approach==false) end",
+    "old_should_fail": true
+  },
+  {
+    "name": "NativeFalseOutcomeIsNotAuraSuccess",
+    "fixture": "native_error=\"cast_timeout\"\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0);assert(s.healer.post_main_cast.acknowledged==false);local found=false;for _,q in ipairs(records) do if q.outcome and q.outcome.error and q.outcome.error.code==\"cast_timeout\" then found=true end end;assert(found)",
+    "old_should_fail": false
+  },
+  {
+    "name": "PendingOutcomeCannotCountAnAction",
+    "fixture": "native_pending=true\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0);assert(s.healer.post_main_cast.acknowledged==false)",
+    "old_should_fail": false
+  },
+  {
+    "name": "FreshUsableFailureCannotBorrowAnOldProof",
+    "fixture": "check_hook=function(n) if n==2 then unknown_sight=true end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "RefreshRespectsAnObservedUnexpiredAura",
+    "fixture": "friends.tank.health=100;aura=function(guid,name) if name==\"Rejuvenation\" or name==\"Lifebloom\" then return {seconds_left=30,stacks=3} end end\nrun(1)",
+    "check": "assert(heals==0 and s.actions==0 and simulated_walks==0)",
+    "old_should_fail": false
+  },
+  {
+    "name": "GameClockScale0.1",
+    "fixture": "boundary_step=2.0\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "GameClockScale1",
+    "fixture": "boundary_step=20\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  },
+  {
+    "name": "GameClockScale10",
+    "fixture": "boundary_step=200\nrun(1)",
+    "check": "assert(heals==1 and s.actions==1 and #post_calls==1 and simulated_walks==0);assert(post_calls[1].approach==false);assert(floor_calls<=2)",
+    "old_should_fail": true
+  }
+]

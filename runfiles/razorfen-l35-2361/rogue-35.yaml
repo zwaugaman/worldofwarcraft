@@ -1,0 +1,27 @@
+# Fresh level-35 Razorfen Downs party; green gear, item level <=45; dungeon loot excluded. Talents spent through native gameplay.
+level: 35
+money: 30625 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [201, 1180, 2567]
+gear:
+  head: 14591 # Hawkeye's Helm (item level 40, drop)
+  neck: 5754 # Wolfpack Medallion (item level 31, drop)
+  shoulders: 14596 # Hawkeye's Epaulets (item level 38, drop)
+  chest: 14592 # Hawkeye's Tunic (item level 40, drop)
+  waist: 7387 # Dusky Belt (item level 39, crafted)
+  legs: 14595 # Hawkeye's Breeches (item level 38, drop)
+  feet: 6420 # Glyphed Boots (item level 39, drop)
+  wrists: 33250 # Archer's Wristguard (item level 37, quest)
+  hands: 14594 # Hawkeye's Gloves (item level 37, drop)
+  finger1: 24118 # Signet of Argas (item level 32, quest)
+  finger2: 6748 # Monkey Ring (item level 31, quest)
+  back: 14593 # Hawkeye's Cloak (item level 35, drop)
+  main_hand: 33267 # Fleshripper (item level 38, quest)
+  off_hand: 33270 # Mariner's Sword (item level 38, quest)
+  ranged: 29202 # Whirling Steel Axes (item level 40, crafted)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 4599, count: 60} # 
+  - {entry: 1645, count: 100} # 
+  - {entry: 3928, count: 10} # 
+  - {entry: 6149, count: 10} # 

@@ -1,0 +1,29 @@
+# Fresh level-60 Scholomance party; rare gear, item level <=63; Scholomance loot excluded. Talents spent through native gameplay.
+level: 60
+money: 90000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [196, 264, 1180]
+gear:
+  head: 11925 # Ghostshroud (item level 57, drop)
+  neck: 20649 # Sunprism Pendant (item level 60, quest)
+  shoulders: 16708 # Shadowcraft Spaulders (item level 60, drop)
+  chest: 16721 # Shadowcraft Tunic (item level 63, drop)
+  waist: 16713 # Shadowcraft Belt (item level 58, drop)
+  legs: 16709 # Shadowcraft Pants (item level 61, drop)
+  feet: 20715 # Dunestalker's Boots (item level 63, quest)
+  wrists: 16710 # Shadowcraft Bracers (item level 57, drop)
+  hands: 16712 # Shadowcraft Gloves (item level 59, drop)
+  finger1: 22255 # Magma Forged Band (item level 57, drop)
+  finger2: 18302 # Band of Vigor (item level 58, drop)
+  trinket1: 11815 # role-appropriate non-raid trinket; details in prepare_plan.go
+  trinket2: 13965 # role-appropriate non-raid trinket; details in prepare_plan.go
+  back: 22269 # Shadow Prowler's Cloak (item level 63, drop)
+  main_hand: 5267 # Scarlet Kris (item level 63, drop)
+  off_hand: 18737 # Bone Slicing Hatchet (item level 62, drop)
+  ranged: 13023 # Eaglehorn Long Bow (item level 63, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 8932, count: 80} # 
+  - {entry: 18300, count: 120} # 
+  - {entry: 13446, count: 20} # 
+  - {entry: 13444, count: 20} # 

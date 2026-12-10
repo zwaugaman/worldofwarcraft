@@ -1,0 +1,332 @@
+{
+  "phases": [
+    {
+      "name": "Enter Dragonspire Hall",
+      "point": {
+        "x": 102.43,
+        "y": -319.167,
+        "z": 65.4635
+      },
+      "reach": true
+    },
+    {
+      "name": "Clear Dragonspire rune 1",
+      "point": {
+        "x": 125.358,
+        "y": -340.465,
+        "z": 70.8752
+      },
+      "state": 16,
+      "extinguish": 175197
+    },
+    {
+      "name": "Clear Dragonspire rune 2",
+      "point": {
+        "x": 155.334,
+        "y": -353.045,
+        "z": 70.8337
+      },
+      "state": 17,
+      "extinguish": 175199
+    },
+    {
+      "name": "Clear Dragonspire rune 3",
+      "point": {
+        "x": 124.779,
+        "y": -298.037,
+        "z": 70.8526
+      },
+      "state": 18,
+      "extinguish": 175195
+    },
+    {
+      "name": "Clear Dragonspire rune 4",
+      "point": {
+        "x": 155.321,
+        "y": -286.074,
+        "z": 70.8763
+      },
+      "state": 19,
+      "extinguish": 175200
+    },
+    {
+      "name": "Clear Dragonspire rune 5",
+      "point": {
+        "x": 215.157,
+        "y": -334.733,
+        "z": 76.8124
+      },
+      "state": 20,
+      "extinguish": 175198
+    },
+    {
+      "name": "Clear Dragonspire rune 6",
+      "point": {
+        "x": 228.803,
+        "y": -301.542,
+        "z": 76.8812
+      },
+      "state": 21,
+      "extinguish": 175196
+    },
+    {
+      "name": "Clear Dragonspire rune 7",
+      "point": {
+        "x": 192.74,
+        "y": -258.394,
+        "z": 76.8603
+      },
+      "state": 22,
+      "extinguish": 175194
+    },
+    {
+      "name": "Enter Emberseer chamber",
+      "point": {
+        "x": 175.127,
+        "y": -258.945,
+        "z": 91.5603
+      },
+      "reach": true
+    },
+    {
+      "name": "Activate the Blackrock Altar",
+      "point": {
+        "x": 144.445,
+        "y": -280.941,
+        "z": 91.5476
+      },
+      "state": 9,
+      "state_values": [
+        1,
+        3
+      ],
+      "started_by": "blackrock_altar",
+      "interaction": {
+        "kind": "object",
+        "entry": 175706,
+        "key": "blackrock_altar"
+      }
+    },
+    {
+      "name": "Pyroguard Emberseer",
+      "point": {
+        "x": 144.438,
+        "y": -258.034,
+        "z": 91.55
+      },
+      "kill": 9816
+    },
+    {
+      "name": "Start the rookery event",
+      "point": {
+        "x": 75.9989,
+        "y": -334.744,
+        "z": 91.5107
+      },
+      "started_by": "father_flame",
+      "interaction": {
+        "kind": "object",
+        "entry": 175245,
+        "key": "father_flame"
+      }
+    },
+    {
+      "name": "Solakar Flamewreath",
+      "point": {
+        "x": 80,
+        "y": -280,
+        "z": 91.6
+      },
+      "kill": 10264
+    },
+    {
+      "name": "Goraluk Anvilcrack",
+      "point": {
+        "x": 145.179,
+        "y": -242.707,
+        "z": 110.871
+      },
+      "kill": 10899
+    },
+    {
+      "name": "Return to the upper corridor",
+      "point": {
+        "x": 168.431,
+        "y": -288.574,
+        "z": 111.025
+      },
+      "reach": true
+    },
+    {
+      "name": "Cross the upper corridor",
+      "point": {
+        "x": 161.448,
+        "y": -317.886,
+        "z": 111.023
+      },
+      "reach": true
+    },
+    {
+      "name": "Upper passage",
+      "point": {
+        "x": 174,
+        "y": -365,
+        "z": 116.926
+      },
+      "reach": true
+    },
+    {
+      "name": "Stadium stair",
+      "point": {
+        "x": 113.709,
+        "y": -366.072,
+        "z": 116.932
+      },
+      "reach": true
+    },
+    {
+      "name": "Gather before Blackrock Stadium",
+      "point": {
+        "x": 95,
+        "y": -420,
+        "z": 111.0
+      },
+      "reach": true
+    },
+    {
+      "name": "Enter Blackrock Stadium",
+      "point": {
+        "x": 153.763,
+        "y": -419.833,
+        "z": 110.472
+      },
+      "reach": true
+    },
+    {
+      "name": "Gyth",
+      "point": {
+        "x": 153.763,
+        "y": -419.833,
+        "z": 110.9
+      },
+      "kill": 10339
+    },
+    {
+      "name": "Warchief Rend Blackhand",
+      "point": {
+        "x": 153.763,
+        "y": -419.833,
+        "z": 110.9
+      },
+      "kill": 10429
+    },
+    {
+      "name": "The Beast",
+      "point": {
+        "x": 124.21,
+        "y": -563.799,
+        "z": 107.425
+      },
+      "kill": 10430
+    },
+    {
+      "name": "Return: lower stair approach",
+      "point": {
+        "x": 102.43,
+        "y": -319.167,
+        "z": 65.4635
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: Dragonspire stair",
+      "point": {
+        "x": 125.358,
+        "y": -340.465,
+        "z": 70.8752
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: upper hall",
+      "point": {
+        "x": 215.157,
+        "y": -334.733,
+        "z": 76.8124
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: hall landing",
+      "point": {
+        "x": 192.74,
+        "y": -258.394,
+        "z": 76.8603
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: Emberseer chamber",
+      "point": {
+        "x": 175.127,
+        "y": -258.945,
+        "z": 91.5603
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: upper workshop",
+      "point": {
+        "x": 134.8,
+        "y": -254.7,
+        "z": 110.8
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: upper corridor",
+      "point": {
+        "x": 168.431,
+        "y": -288.574,
+        "z": 111.025
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: corridor crossing",
+      "point": {
+        "x": 161.448,
+        "y": -317.886,
+        "z": 111.023
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: upper passage",
+      "point": {
+        "x": 174,
+        "y": -365,
+        "z": 116.926
+      },
+      "reach": true
+    },
+    {
+      "name": "Return: stadium stair",
+      "point": {
+        "x": 113.709,
+        "y": -366.072,
+        "z": 116.932
+      },
+      "reach": true
+    },
+    {
+      "name": "General Drakkisath",
+      "point": {
+        "x": 36.4509,
+        "y": -285.994,
+        "z": 111.036
+      },
+      "kill": 10363
+    }
+  ]
+}

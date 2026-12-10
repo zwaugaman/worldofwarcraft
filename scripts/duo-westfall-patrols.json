@@ -1,0 +1,524 @@
+{
+  "source": "Native acore_world spawn review; level20-westfall-extension-query.json verifies both complete connected circuits. Live approaches still require fresh native routes.",
+  "clearance": 65,
+  "extension_camps": [
+    {
+      "guid": 89825,
+      "entry": 547,
+      "x": -10854.7,
+      "y": 982.644,
+      "z": 33.8116,
+      "wander": 5.0,
+      "movement": 1,
+      "name": "Great Goretusk",
+      "min_level": 16,
+      "max_level": 17,
+      "rank": 0,
+      "nearest_strong_spawn": {
+        "distance": 116.1,
+        "name": "Foe Reaper 4000",
+        "entry": 573
+      },
+      "minimum_hostile_spawn_margin": 116.1
+    },
+    {
+      "guid": 90338,
+      "entry": 154,
+      "x": -10898.0,
+      "y": 957.335,
+      "z": 37.7209,
+      "wander": 5.0,
+      "movement": 1,
+      "name": "Greater Fleshripper",
+      "min_level": 16,
+      "max_level": 17,
+      "rank": 0,
+      "nearest_strong_spawn": {
+        "distance": 117.6,
+        "name": "Foe Reaper 4000",
+        "entry": 573
+      },
+      "minimum_hostile_spawn_margin": 117.6
+    },
+    {
+      "guid": 89827,
+      "entry": 547,
+      "x": -10987.0,
+      "y": 965.955,
+      "z": 35.0471,
+      "wander": 10.0,
+      "movement": 1,
+      "name": "Great Goretusk",
+      "min_level": 16,
+      "max_level": 17,
+      "rank": 0,
+      "nearest_strong_spawn": {
+        "distance": 127.6,
+        "name": "Riverpaw Mystic",
+        "entry": 453
+      },
+      "minimum_hostile_spawn_margin": 127.6
+    },
+    {
+      "guid": 89828,
+      "entry": 547,
+      "x": -10976.4,
+      "y": 887.5,
+      "z": 36.1314,
+      "wander": 5.0,
+      "movement": 1,
+      "name": "Great Goretusk",
+      "min_level": 16,
+      "max_level": 17,
+      "rank": 0,
+      "nearest_strong_spawn": {
+        "distance": 112.3,
+        "name": "Riverpaw Mystic",
+        "entry": 453
+      },
+      "minimum_hostile_spawn_margin": 112.3
+    },
+    {
+      "guid": 89826,
+      "entry": 547,
+      "x": -10978.9,
+      "y": 1019.41,
+      "z": 37.3854,
+      "wander": 10.0,
+      "movement": 1,
+      "name": "Great Goretusk",
+      "min_level": 16,
+      "max_level": 17,
+      "rank": 0,
+      "nearest_strong_spawn": {
+        "distance": 148.2,
+        "name": "Foe Reaper 4000",
+        "entry": 573
+      },
+      "minimum_hostile_spawn_margin": 148.2
+    }
+  ],
+  "target_regions": [
+    {
+      "entry": 547,
+      "x": -10545.4,
+      "y": 953.413,
+      "z": 43.8703,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10578.1,
+      "y": 908.086,
+      "z": 39.1221,
+      "radius": 13
+    },
+    {
+      "entry": 154,
+      "x": -10549.1,
+      "y": 849.111,
+      "z": 44.8709,
+      "radius": 13
+    },
+    {
+      "entry": 154,
+      "x": -10580.7,
+      "y": 822.654,
+      "z": 49.4535,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10602.0,
+      "y": 831.624,
+      "z": 49.6781,
+      "radius": 13
+    },
+    {
+      "entry": 154,
+      "x": -10620.8,
+      "y": 937.5,
+      "z": 39.5139,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10854.7,
+      "y": 982.644,
+      "z": 33.8116,
+      "radius": 13
+    },
+    {
+      "entry": 154,
+      "x": -10898.0,
+      "y": 957.335,
+      "z": 37.7209,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10987.0,
+      "y": 965.955,
+      "z": 35.0471,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10976.4,
+      "y": 887.5,
+      "z": 36.1314,
+      "radius": 13
+    },
+    {
+      "entry": 547,
+      "x": -10978.9,
+      "y": 1019.41,
+      "z": 37.3854,
+      "radius": 13
+    }
+  ],
+  "spawn_envelopes": [
+    {
+      "entry": 217,
+      "spawn": 4896,
+      "x": -10520.4,
+      "y": 550.595,
+      "radius": 75.0
+    },
+    {
+      "entry": 217,
+      "spawn": 5158,
+      "x": -10436.9,
+      "y": 583.493,
+      "radius": 75.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89722,
+      "x": -11129.3,
+      "y": 890.087,
+      "radius": 65.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89726,
+      "x": -11198.2,
+      "y": 865.46,
+      "radius": 75.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89736,
+      "x": -11167.0,
+      "y": 854.821,
+      "radius": 75.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89740,
+      "x": -11185.3,
+      "y": 809.635,
+      "radius": 75.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89756,
+      "x": -11107.0,
+      "y": 793.103,
+      "radius": 65.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89757,
+      "x": -11189.3,
+      "y": 713.191,
+      "radius": 70.0
+    },
+    {
+      "entry": 453,
+      "spawn": 89760,
+      "x": -11151.8,
+      "y": 738.899,
+      "radius": 65.0
+    },
+    {
+      "entry": 453,
+      "spawn": 90257,
+      "x": -11093.7,
+      "y": 887.162,
+      "radius": 70.0
+    },
+    {
+      "entry": 453,
+      "spawn": 90267,
+      "x": -11160.4,
+      "y": 896.277,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 28407,
+      "x": -10416.1,
+      "y": 1244.29,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134030,
+      "x": -10431.2,
+      "y": 1378.46,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134033,
+      "x": -10730.7,
+      "y": 802.78,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134034,
+      "x": -10757.4,
+      "y": 779.167,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134035,
+      "x": -10770.2,
+      "y": 723.453,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134036,
+      "x": -11161.7,
+      "y": 845.012,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134037,
+      "x": -11124.4,
+      "y": 863.032,
+      "radius": 75.0
+    },
+    {
+      "entry": 462,
+      "spawn": 134038,
+      "x": -11131.2,
+      "y": 826.004,
+      "radius": 75.0
+    },
+    {
+      "entry": 539,
+      "spawn": 4406,
+      "x": -10906.8,
+      "y": 559.45,
+      "radius": 75.0
+    },
+    {
+      "entry": 539,
+      "spawn": 4442,
+      "x": -10811.4,
+      "y": 584.07,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6019,
+      "x": -10779.7,
+      "y": 552.547,
+      "radius": 75.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6022,
+      "x": -10523.2,
+      "y": 619.721,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6023,
+      "x": -10451.3,
+      "y": 621.156,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6027,
+      "x": -10684.5,
+      "y": 575.909,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6028,
+      "x": -10746.0,
+      "y": 578.998,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6053,
+      "x": -10610.4,
+      "y": 576.031,
+      "radius": 70.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6054,
+      "x": -10547.9,
+      "y": 590.534,
+      "radius": 75.0
+    },
+    {
+      "entry": 539,
+      "spawn": 6055,
+      "x": -10487.6,
+      "y": 580.612,
+      "radius": 75.0
+    },
+    {
+      "entry": 565,
+      "spawn": 4919,
+      "x": -10446.1,
+      "y": 572.788,
+      "radius": 75.0
+    },
+    {
+      "entry": 565,
+      "spawn": 6052,
+      "x": -10552.3,
+      "y": 562.217,
+      "radius": 75.0
+    },
+    {
+      "entry": 569,
+      "spawn": 4920,
+      "x": -10463.6,
+      "y": 556.309,
+      "radius": 75.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134039,
+      "x": -10995.5,
+      "y": 1218.46,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134040,
+      "x": -11016.0,
+      "y": 1248.56,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134041,
+      "x": -10965.9,
+      "y": 1263.42,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134042,
+      "x": -11008.3,
+      "y": 1348.14,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134043,
+      "x": -10964.3,
+      "y": 1361.65,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134044,
+      "x": -10941.0,
+      "y": 1392.83,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134045,
+      "x": -10875.5,
+      "y": 1399.31,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134046,
+      "x": -10871.5,
+      "y": 1128.65,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134047,
+      "x": -10922.3,
+      "y": 1240.11,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134073,
+      "x": -10754.2,
+      "y": 832.241,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134074,
+      "x": -10789.4,
+      "y": 784.537,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134075,
+      "x": -10830.8,
+      "y": 743.35,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134076,
+      "x": -10847.1,
+      "y": 798.228,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134077,
+      "x": -10855.5,
+      "y": 842.321,
+      "radius": 70.0
+    },
+    {
+      "entry": 573,
+      "spawn": 134078,
+      "x": -10803.3,
+      "y": 872.987,
+      "radius": 70.0
+    },
+    {
+      "entry": 832,
+      "spawn": 48554,
+      "x": -11112.2,
+      "y": 614.904,
+      "radius": 75.0
+    }
+  ],
+  "northern_link": [
+    -10760,
+    1030,
+    36.49016
+  ],
+  "northern_link_evidence": "level20-westfall-northern-link-query.json: complete queries through the actual refused stopping pose, all five extension centers and normal town return; later live approaches revalidate."
+}

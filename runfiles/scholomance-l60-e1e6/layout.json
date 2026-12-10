@@ -1,0 +1,127 @@
+{
+  "phases": [
+    {
+      "name": "Jandice Barov",
+      "kill": 10503,
+      "point": {
+        "x": 268.223,
+        "y": 73.633,
+        "z": 95.9245
+      }
+    },
+    {
+      "name": "Rattlegore",
+      "kill": 11622,
+      "point": {
+        "x": 137.145,
+        "y": 171.676,
+        "z": 95.9664
+      }
+    },
+    {
+      "name": "Unlock the Viewing Room",
+      "flag": "viewing_door_open",
+      "point": {
+        "x": 174.378,
+        "y": 77.9398,
+        "z": 104.802
+      },
+      "interaction": {
+        "kind": "item",
+        "entry": 175167,
+        "item": 13873,
+        "key": "viewing_room_key"
+      }
+    },
+    {
+      "name": "Marduk Blackpool",
+      "kill": 10433,
+      "point": {
+        "x": 150.368,
+        "y": 116.22,
+        "z": 104.661
+      }
+    },
+    {
+      "name": "Vectus",
+      "kill": 10432,
+      "point": {
+        "x": 143.481,
+        "y": 99.0964,
+        "z": 104.659
+      }
+    },
+    {
+      "name": "Ras Frostwhisper",
+      "kill": 10508,
+      "point": {
+        "x": -25.1079,
+        "y": 141.284,
+        "z": 83.9083
+      }
+    },
+    {
+      "name": "Instructor Malicia",
+      "kill": 10505,
+      "point": {
+        "x": 86.6634,
+        "y": -1.96039,
+        "z": 85.3117
+      }
+    },
+    {
+      "name": "Doctor Theolen Krastinov",
+      "kill": 11261,
+      "point": {
+        "x": 182.246,
+        "y": -95.4371,
+        "z": 85.3117
+      }
+    },
+    {
+      "name": "Lorekeeper Polkelt",
+      "kill": 10901,
+      "point": {
+        "x": 274.877,
+        "y": 1.33366,
+        "z": 85.3117
+      }
+    },
+    {
+      "name": "Lady Illucia Barov",
+      "kill": 10502,
+      "point": {
+        "x": 265.956,
+        "y": 0.903429,
+        "z": 75.3334
+      }
+    },
+    {
+      "name": "Lord Alexei Barov",
+      "kill": 10504,
+      "point": {
+        "x": 178.724,
+        "y": -91.0232,
+        "z": 70.8568
+      }
+    },
+    {
+      "name": "The Ravenian",
+      "kill": 10507,
+      "point": {
+        "x": 103.305,
+        "y": -1.67752,
+        "z": 75.2183
+      }
+    },
+    {
+      "name": "Darkmaster Gandling",
+      "kill": 1853,
+      "point": {
+        "x": 180.771,
+        "y": -5.4286,
+        "z": 75.5702
+      }
+    }
+  ]
+}

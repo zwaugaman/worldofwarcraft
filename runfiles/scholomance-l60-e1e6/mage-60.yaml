@@ -1,0 +1,29 @@
+# Fresh level-60 Scholomance party; rare gear, item level <=63; Scholomance loot excluded. Talents spent through native gameplay.
+level: 60
+money: 90000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [201, 5009]
+gear:
+  head: 12604 # Starfire Tiara (item level 60, drop)
+  neck: 13141 # Tooth of Gnarr (item level 63, drop)
+  shoulders: 22412 # Thuzadin Mantle (item level 63, drop)
+  chest: 16688 # Magister's Robes (item level 63, drop)
+  waist: 16685 # Magister's Belt (item level 58, drop)
+  legs: 16687 # Magister's Leggings (item level 61, drop)
+  feet: 13282 # Ogreseer Tower Boots (item level 59, drop)
+  wrists: 13107 # Magiskull Cuffs (item level 62, drop)
+  hands: 18387 # Brightspark Gloves (item level 60, drop)
+  finger1: 13345 # Seal of Rivendare (item level 63, drop)
+  finger2: 18395 # Emerald Flame Ring (item level 62, drop)
+  trinket1: 18468 # role-appropriate non-raid trinket; details in prepare_plan.go
+  trinket2: 13968 # role-appropriate non-raid trinket; details in prepare_plan.go
+  back: 12968 # Frostweaver Cape (item level 63, drop)
+  main_hand: 15801 # Valiant Shortsword (item level 58, quest)
+  off_hand: 43663 # Stormbound Tome (item level 55, crafted)
+  ranged: 16997 # Stormrager (item level 62, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 8932, count: 80} # 
+  - {entry: 18300, count: 120} # 
+  - {entry: 13446, count: 20} # 
+  - {entry: 13444, count: 20} # 

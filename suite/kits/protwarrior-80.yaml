@@ -1,0 +1,30 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [201, 2567]
+gear:
+  head: 36969 # Helm of the Ley-Guardian (item level 187, drop)
+  neck: 37053 # Amulet of Deflected Blows (item level 187, drop)
+  shoulders: 37115 # Crusader's Square Pauldrons (item level 187, drop)
+  chest: 37052 # Reanimated Armor (item level 187, drop)
+  waist: 36952 # Girdle of Obscuring (item level 187, drop)
+  legs: 37292 # Ley-Guardian's Legguards (item level 200, drop)
+  feet: 37068 # Berserker's Sabatons (item level 187, drop)
+  wrists: 37891 # Cast Iron Shackles (item level 200, drop)
+  hands: 43213 # Gauntlets of Vigilance (item level 187, quest)
+  finger1: 43179 # Solid Platinum Band (item level 175, quest)
+  finger2: 44337 # Staunch Signet (item level 175, quest)
+  trinket1: 36993 # Seal of the Pantheon (item level 187, drop)
+  trinket2: 31080 # Mercurial Stone (item level 105, crafted)
+  back: 44026 # Bloodbane's Resolve (item level 174, quest)
+  main_hand: 36984 # Eternally Folded Blade (item level 187, drop)
+  off_hand: 41113 # Saronite Bulwark (item level 175, crafted)
+  ranged: 43187 # Weighted Throwing Axe (item level 174, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)

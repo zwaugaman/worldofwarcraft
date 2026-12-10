@@ -1,0 +1,29 @@
+# Fresh level-60 Scholomance party; rare gear, item level <=63; Scholomance loot excluded. Talents spent through native gameplay.
+level: 60
+money: 90000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [198, 264]
+gear:
+  head: 22223 # Foreman's Head Protector (item level 55, drop)
+  neck: 15704 # Hunter's Insignia Medal (item level 60, quest)
+  shoulders: 16733 # Spaulders of Valor (item level 60, drop)
+  chest: 16730 # Breastplate of Valor (item level 63, drop)
+  waist: 13502 # Handcrafted Mastersmith Girdle (item level 63, drop)
+  legs: 16732 # Legplates of Valor (item level 61, drop)
+  feet: 13381 # Master Cannoneer Boots (item level 61, drop)
+  wrists: 22205 # Black Steel Bindings (item level 57, drop)
+  hands: 12637 # Backusarian Gauntlets (item level 60, drop)
+  finger1: 18522 # Band of the Ogre King (item level 63, drop)
+  finger2: 22255 # Magma Forged Band (item level 57, drop)
+  trinket1: 18466 # role-appropriate non-raid trinket; details in prepare_plan.go
+  trinket2: 13966 # role-appropriate non-raid trinket; details in prepare_plan.go
+  back: 23127 # Cloak of Revanchion (item level 63, drop)
+  main_hand: 18376 # Timeworn Mace (item level 62, drop)
+  off_hand: 16998 # Sacred Protector (item level 62, quest)
+  ranged: 16996 # Gorewood Bow (item level 62, quest)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 8932, count: 80} # 
+  - {entry: 18300, count: 120} # 
+  - {entry: 13446, count: 20} # 
+  - {entry: 13444, count: 20} # 

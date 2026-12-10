@@ -1,0 +1,789 @@
+{
+  "task": "root-obsidian-sanctum80",
+  "scenario": {
+    "Name": "root-obsidian-sanctum80",
+    "Description": "Fresh level80 raid, two tanks three healers five DPS, validated nonraid equipment up to ilvl200, native role talents. Full Obsidian Sanctum at8x.",
+    "Goal": "checkpoints",
+    "Minutes": 240,
+    "WrapUpMinutes": 5,
+    "Start": {
+      "Name": "northshire",
+      "X": -8949.95,
+      "Y": -132.49,
+      "Z": 83.53,
+      "Map": 0,
+      "Zone": 12
+    },
+    "Spread": 6,
+    "Level": 0,
+    "Money": 0,
+    "Setup": null,
+    "Channel": "Leeroy Raid Test",
+    "Hint": "Defeat Anub'Rekhan with your raid. You have two tanks, three healers and five damage dealers. Allocate your talents and coordinate roles before pulling. This is the stock level-80 Wrath encounter.\n",
+    "Notice": "",
+    "Hardcore": false,
+    "Checkpoints": [
+      {
+        "name": "Vesperon",
+        "kill": 30449
+      },
+      {
+        "name": "Tenebron",
+        "kill": 30452
+      },
+      {
+        "name": "Shadron",
+        "kill": 30451
+      },
+      {
+        "name": "Sartharion",
+        "kill": 28860
+      }
+    ],
+    "RequireFresh": true,
+    "Task": "anubrekhan",
+    "Models": null,
+    "Runtime": "claude",
+    "Effort": "",
+    "Provider": "",
+    "Race": "human",
+    "Agents": [
+      {
+        "Name": "ascot",
+        "Char": "Ascot",
+        "Race": "human",
+        "Class": "warrior",
+        "Spec": "protwarrior",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            196,
+            201,
+            2567
+          ],
+          "Gear": {
+            "back": 37197,
+            "chest": 37735,
+            "feet": 37618,
+            "finger1": 37257,
+            "finger2": 37591,
+            "hands": 37671,
+            "head": 37135,
+            "legs": 37292,
+            "main_hand": 37260,
+            "neck": 43282,
+            "off_hand": 37162,
+            "ranged": 43187,
+            "shoulders": 37814,
+            "trinket1": 37220,
+            "trinket2": 27770,
+            "waist": 37801,
+            "wrists": 37891
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "balfour",
+        "Char": "Balfour",
+        "Race": "human",
+        "Class": "paladin",
+        "Spec": "protpaladin",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            196,
+            201
+          ],
+          "Gear": {
+            "back": 37197,
+            "chest": 37735,
+            "feet": 37618,
+            "finger1": 37257,
+            "finger2": 37591,
+            "hands": 37671,
+            "head": 37135,
+            "legs": 37292,
+            "main_hand": 37260,
+            "neck": 43282,
+            "off_hand": 37162,
+            "shoulders": 37814,
+            "trinket1": 37220,
+            "trinket2": 27770,
+            "waist": 37801,
+            "wrists": 37891
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            },
+            {
+              "Entry": 21177,
+              "Count": 100
+            },
+            {
+              "Entry": 17033,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "coralie",
+        "Char": "Coralie",
+        "Race": "human",
+        "Class": "priest",
+        "Spec": "holy",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            198,
+            5009
+          ],
+          "Gear": {
+            "back": 44027,
+            "chest": 44404,
+            "feet": 42096,
+            "finger1": 44336,
+            "finger2": 43382,
+            "hands": 42095,
+            "head": 44408,
+            "legs": 42093,
+            "main_hand": 44747,
+            "neck": 45813,
+            "off_hand": 44022,
+            "ranged": 36989,
+            "shoulders": 44378,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 41986,
+            "wrists": 44016
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            },
+            {
+              "Entry": 44615,
+              "Count": 40
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "delwyn",
+        "Char": "Delwyn",
+        "Race": "human",
+        "Class": "paladin",
+        "Spec": "holypaladin",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            198
+          ],
+          "Gear": {
+            "back": 45810,
+            "chest": 42725,
+            "feet": 43176,
+            "finger1": 45808,
+            "finger2": 44334,
+            "hands": 42724,
+            "head": 42728,
+            "legs": 42726,
+            "main_hand": 44747,
+            "neck": 45813,
+            "off_hand": 44032,
+            "shoulders": 42727,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 42729,
+            "wrists": 42723
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            },
+            {
+              "Entry": 21177,
+              "Count": 100
+            },
+            {
+              "Entry": 17033,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "elowen",
+        "Char": "Elowen",
+        "Race": "night elf",
+        "Class": "druid",
+        "Spec": "restodruid",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            198
+          ],
+          "Gear": {
+            "back": 44027,
+            "chest": 44385,
+            "feet": 44442,
+            "finger1": 44336,
+            "finger2": 43382,
+            "hands": 38409,
+            "head": 43905,
+            "legs": 43201,
+            "main_hand": 44747,
+            "neck": 45813,
+            "off_hand": 44022,
+            "shoulders": 43258,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 44041,
+            "wrists": 43913
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            },
+            {
+              "Entry": 44605,
+              "Count": 40
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "florian",
+        "Char": "Florian",
+        "Race": "human",
+        "Class": "rogue",
+        "Spec": "combat",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            201,
+            266,
+            1180
+          ],
+          "Gear": {
+            "back": 45811,
+            "chest": 38592,
+            "feet": 43256,
+            "finger1": 43191,
+            "finger2": 43277,
+            "hands": 43255,
+            "head": 44409,
+            "legs": 42731,
+            "main_hand": 37065,
+            "neck": 45812,
+            "off_hand": 36944,
+            "ranged": 36994,
+            "shoulders": 44351,
+            "trinket1": 38765,
+            "trinket2": 44013,
+            "waist": 43165,
+            "wrists": 44036
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "geraint",
+        "Char": "Geraint",
+        "Race": "human",
+        "Class": "mage",
+        "Spec": "frost",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            201,
+            5009
+          ],
+          "Gear": {
+            "back": 45810,
+            "chest": 41554,
+            "feet": 43970,
+            "finger1": 45808,
+            "finger2": 44334,
+            "hands": 43210,
+            "head": 44408,
+            "legs": 41553,
+            "main_hand": 43871,
+            "neck": 45813,
+            "off_hand": 44023,
+            "ranged": 43186,
+            "shoulders": 43973,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 41986,
+            "wrists": 41555
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            },
+            {
+              "Entry": 17020,
+              "Count": 40
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "helvia",
+        "Char": "Helvia",
+        "Race": "human",
+        "Class": "warlock",
+        "Spec": "affliction",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            201,
+            5009
+          ],
+          "Gear": {
+            "back": 45810,
+            "chest": 41554,
+            "feet": 43970,
+            "finger1": 45808,
+            "finger2": 44334,
+            "hands": 43210,
+            "head": 44408,
+            "legs": 41553,
+            "main_hand": 43871,
+            "neck": 45813,
+            "off_hand": 44023,
+            "ranged": 43186,
+            "shoulders": 43973,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 41986,
+            "wrists": 41555
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 6265,
+              "Count": 5
+            },
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "isolde",
+        "Char": "Isolde",
+        "Race": "dwarf",
+        "Class": "hunter",
+        "Spec": "marksmanship",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            227,
+            266
+          ],
+          "Gear": {
+            "back": 45811,
+            "chest": 43129,
+            "feet": 44438,
+            "finger1": 43191,
+            "finger2": 43277,
+            "hands": 42763,
+            "head": 44410,
+            "legs": 43202,
+            "main_hand": 36980,
+            "neck": 45812,
+            "ranged": 36994,
+            "shoulders": 43130,
+            "trinket1": 38765,
+            "trinket2": 44013,
+            "waist": 43167,
+            "wrists": 43131
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 41584,
+              "Count": 1000
+            },
+            {
+              "Entry": 29451,
+              "Count": 40
+            },
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            }
+          ],
+          "Pet": {
+            "Entry": 7432,
+            "Name": "Frostsaber Stalker"
+          },
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "jorvik",
+        "Char": "Jorvik",
+        "Race": "draenei",
+        "Class": "shaman",
+        "Spec": "elemental",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 80,
+          "Money": 160000,
+          "Trained": true,
+          "Spells": [
+            198
+          ],
+          "Gear": {
+            "back": 45810,
+            "chest": 44384,
+            "feet": 43173,
+            "finger1": 45808,
+            "finger2": 44334,
+            "hands": 43212,
+            "head": 43132,
+            "legs": 44443,
+            "main_hand": 44747,
+            "neck": 45813,
+            "off_hand": 44032,
+            "shoulders": 44380,
+            "trinket1": 36972,
+            "trinket2": 38763,
+            "waist": 43133,
+            "wrists": 43131
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 5175,
+              "Count": 1
+            },
+            {
+              "Entry": 5176,
+              "Count": 1
+            },
+            {
+              "Entry": 5177,
+              "Count": 1
+            },
+            {
+              "Entry": 5178,
+              "Count": 1
+            },
+            {
+              "Entry": 33454,
+              "Count": 40
+            },
+            {
+              "Entry": 33445,
+              "Count": 40
+            },
+            {
+              "Entry": 33447,
+              "Count": 10
+            },
+            {
+              "Entry": 33448,
+              "Count": 10
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      }
+    ],
+    "Dir": "suite\\tasks"
+  },
+  "roles": {
+    "Ascot": "Tank",
+    "Balfour": "Tank",
+    "Coralie": "Healer",
+    "Delwyn": "Healer",
+    "Elowen": "Healer",
+    "Florian": "DPS",
+    "Geraint": "DPS",
+    "Helvia": "DPS",
+    "Isolde": "DPS",
+    "Jorvik": "DPS"
+  }
+}

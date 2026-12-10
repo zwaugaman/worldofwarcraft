@@ -1,0 +1,30 @@
+# Anub'Rekhan 10-player test: level 80, non-raid gear, rare quality, item level <= 200.
+# Talents are unspent; the character controller chooses its build.
+level: 80
+money: 160000 # copper
+trained: true # every spell the class trainers teach and class quests reward up to the level
+spells: [201, 266, 1180]
+gear:
+  head: 44409 # Headguard of Retaliation (item level 187, quest)
+  neck: 45812 # Emerald Choker (item level 200, crafted)
+  shoulders: 44351 # Shoulderpads of Abhorrence (item level 163, quest)
+  chest: 38592 # Dark Arctic Chestpiece (item level 175, crafted)
+  waist: 43165 # Strange Voodoo Belt (item level 175, quest)
+  legs: 42731 # Leggings of Visceral Strikes (item level 187, crafted)
+  feet: 43256 # Jormscale Footpads (item level 187, crafted)
+  wrists: 44036 # Njorndar Furywraps (item level 174, quest)
+  hands: 43255 # Seafoam Gauntlets (item level 187, crafted)
+  finger1: 43191 # Jagged Ice Band (item level 174, quest)
+  finger2: 43277 # Jedoga's Greatring (item level 167, drop)
+  trinket1: 38765 # Rune of Infinite Power (item level 174, quest)
+  trinket2: 44013 # Cannoneer's Fuselighter (item level 174, quest)
+  back: 45811 # Frostguard Drape (item level 200, crafted)
+  main_hand: 37065 # Ymiron's Blade (item level 187, drop)
+  off_hand: 36944 # Lifeblade of Belgaristrasz (item level 187, drop)
+  ranged: 36994 # Projectile Activator (item level 187, drop)
+bags: [4499, 4499, 4499, 4499] # Huge Brown Sack (12 slots, vendor)
+items:
+  - {entry: 33454, count: 40} # Salted Venison (test supplies)
+  - {entry: 33445, count: 40} # Honeymint Tea (test supplies)
+  - {entry: 33447, count: 10} # Runic Healing Potion (test supplies)
+  - {entry: 33448, count: 10} # Runic Mana Potion (test supplies)

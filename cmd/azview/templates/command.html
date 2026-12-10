@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Leeroy · Command center</title>
+  <link rel="stylesheet" href="/static/command.css">
+  <script defer src="/static/capture-controls.js"></script>
+  <script defer src="/static/command.js"></script>
+</head>
+<body>
+  <header>
+    <strong>LEEROY</strong><span>Command center</span><span class="run-title">{{.Title}}</span><span id="connection" role="status">Connecting…</span>
+    <nav><a href="/" target="_blank" rel="noopener">Full viewer ↗</a><a href="https://leeroy.dev/docs/" target="_blank" rel="noopener">Docs ↗</a></nav>
+  </header>
+  <main>
+    <section class="observation" aria-label="Game observation">
+      <div class="toolbar">
+        <div class="seg" aria-label="Observation source"><button id="map-mode" aria-pressed="true">Live map / replay</button><button id="screens-mode" aria-pressed="false">Screenshots</button></div>
+        <button id="map-capture">Capture map</button><button id="stop-captures" class="danger" title="Cancel the current map capture and turn off automatic snapshots" hidden>Stop captures</button><button id="copy-link">Copy view link</button>
+        <span id="recording-age" class="muted">Waiting for game recordings</span>
+      </div>
+      <div class="stage" id="stage">
+        <iframe id="viewer" src="/?compact=1" title="Live game map and replay timeline"></iframe>
+        <section id="screens" hidden aria-label="Game screenshots">
+          <div class="toolbar capture-controls">
+            <button id="headless-capture">Capture now</button>
+            <select id="capture-focus" aria-label="Capture focus"><option value="characters">Selected characters</option><option value="view">Current map view</option></select>
+            <select id="capture-size" aria-label="Capture resolution"><option value="1280x720">1280 × 720</option><option value="1600x900" selected>1600 × 900</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option></select>
+            <select id="capture-foliage" aria-label="Capture foliage"><option value="0">Clear ground</option><option value="0.4" selected>Light foliage</option><option value="1">Full foliage</option></select>
+            <label><input id="auto-shots" type="checkbox"> Auto</label><select id="capture-interval" aria-label="Automatic capture interval"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="120">2 minutes</option></select>
+          </div>
+          <p id="capture-status" class="muted" role="status">Headless map snapshots use extracted terrain and recorded character state.</p>
+          <div class="toolbar"><label><input id="follow-shots" type="checkbox" checked> Follow newest</label><button id="shot-older" aria-label="Older screenshot">←</button><button id="shot-newer" aria-label="Newer screenshot">→</button><select id="shot-list" aria-label="Screenshot"></select><a id="shot-open" target="_blank" rel="noopener" hidden>Open ↗</a><a id="shot-download" download hidden>Download</a><a id="shot-metadata" download hidden>Metadata</a></div>
+          <p id="shot-status" role="status">Loading screenshots…</p>
+          <img id="shot-image" alt="Selected game screenshot" hidden>
+          <div id="shot-strip" aria-label="Recent screenshots"></div>
+          <p class="muted small">Map snapshots need no game window or open browser. Auto saves only changed scenes and keeps the latest 24 automatic frames; manual captures and external images are preserved. Native 3D frames appear here when supplied by the optional observer.</p>
+        </section>
+      </div>
+      <div class="observation-note"><span id="view-time">Map follows recorded game state.</span><span>Replay speed changes viewing only.</span></div>
+    </section>
+    <aside aria-label="Character controls">
+      <section class="characters">
+        <div class="section-heading"><strong>Characters</strong><button id="select-all">Select all</button><button id="select-none">Clear</button><button id="refresh">Refresh</button></div>
+        <p id="connection-detail" class="muted" role="status"></p>
+        <div id="roster"><p class="empty">Waiting for sessions or recordings.</p></div>
+        <div class="quick-actions"><button data-action="pause" title="Pause waiting Lua tasks; the world, combat and AI agents keep running">Pause tasks</button><button data-action="resume">Resume tasks</button><button class="danger" data-action="stop" title="Stop selected characters’ Lua tasks, on_tick handler, local movement, casts and attacks">Stop actions</button></div>
+        <p class="muted small">Controls act on selected characters in the live world, including while the map replays. Pausing tasks leaves combat and the server running.</p>
+      </section>
+      <div class="tabs" role="tablist" aria-label="Command center panels">
+        <button role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="true" data-tab="feed">Feed</button>
+        <button role="tab" id="tab-command" aria-controls="panel-command" aria-selected="false" data-tab="command">Commands</button>
+        <button role="tab" id="tab-inspect" aria-controls="panel-inspect" aria-selected="false" data-tab="inspect">Inspect</button>
+        <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-tab="history">History</button>
+      </div>
+      <section class="panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed">
+        <div class="toolbar"><select id="feed-character" aria-label="Feed character"><option value="">All characters</option></select><select id="feed-kind" aria-label="Feed category"><option value="activity">Game &amp; agent activity</option><option value="chat">Game chat</option><option value="damage,heal,kill,death,cast_done">Combat</option><option value="say">Agent transcript</option><option value="api,script_error">API / errors</option><option value="level_up,quest_turned_in,achievement,xp,item_received">Progress</option></select><label><input id="feed-follow" type="checkbox" checked> Follow</label></div>
+        <p id="feed-status" class="muted small" role="status"></p><div id="events" class="scroll-list" aria-label="Recent recorded events"></div>
+      </section>
+      <section class="panel" id="panel-command" role="tabpanel" aria-labelledby="tab-command" hidden>
+        <form id="lua-form">
+          <label for="lua">Lua · <span id="target-label">select a character</span></label>
+          <textarea id="lua" spellcheck="false" rows="7" placeholder="return me.status()">return me.status()</textarea>
+          <div class="toolbar"><button type="submit" id="run-lua">Run Lua</button><select id="preset" aria-label="Lua example"><option value="">Load an example…</option><option value="status">Status</option><option value="tasks">Tasks</option><option value="inventory">Inventory</option><option value="quests">Quest log</option><option value="party">Party</option><option value="nearby">Nearby creatures</option><option value="attention">Pending script questions</option><option value="move">Walk to coordinates</option></select><label><input id="keep-draft" type="checkbox"> Keep draft locally</label></div>
+          <p class="muted small">Start a task for code that waits. Each reply may contain pending requests; inspect the feed or state to confirm the outcome. Ctrl+Enter runs Lua.</p>
+        </form>
+        <form id="chat-form"><label for="chat-text">Game chat / party instructions</label><div class="input-row"><select id="chat-channel" aria-label="Chat channel"><option value="party">Party</option><option value="say">Say</option></select><input id="chat-text" maxlength="255" required placeholder="Message from selected character(s)"><button type="submit">Send</button></div></form>
+        <form id="party-form"><label for="party-peer">Party</label><div class="input-row"><input id="party-peer" maxlength="24" placeholder="Exact character name"><button type="submit">Invite</button><button type="button" data-action="accept">Accept invite</button></div></form>
+        <details><summary>Answer a script question</summary><form id="answer-form"><div class="input-row"><input id="answer-id" type="number" min="1" placeholder="Event ID" aria-label="Attention event ID" required><input id="answer-choice" placeholder="Exact choice" aria-label="Answer choice" required><button type="submit">Answer</button></div></form><p class="muted small">Read attention events with the example above. This uses the SDK’s ask / answer bridge.</p></details>
+        <p id="command-status" role="status" aria-live="polite"></p><pre id="command-result" tabindex="0" aria-label="Command result"></pre>
+      </section>
+      <section class="panel" id="panel-inspect" role="tabpanel" aria-labelledby="tab-inspect" hidden>
+        <div class="toolbar"><select id="inspect-character" aria-label="Inspect character"></select><select id="inspect-part" aria-label="Inspect section"><option value="">Full state</option><option value="tasks">Tasks</option><option value="quests">Quests</option><option value="group">Party</option><option value="target">Target</option><option value="gear">Gear</option><option value="last_minute">Combat meter</option><option value="movement">Movement</option><option value="auras">Auras</option></select></div>
+        <p class="muted small">Live SDK state, refreshed every 2 seconds. Recorded state is used when the SDK is offline.</p><pre id="inspection" tabindex="0"></pre>
+      </section>
+      <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden><p class="muted small">Recent command batches and their SDK replies. A timeout can mean unknown delivery; inspect state before retrying.</p><div id="history" class="scroll-list"></div></section>
+    </aside>
+  </main>
+  <dialog id="capture-dialog"><div class="toolbar"><strong>Map capture</strong><button id="close-capture">Close</button><a id="capture-download" download>Download PNG</a><a id="capture-metadata" download hidden>Metadata JSON</a></div><p id="capture-info" class="muted"></p><img id="capture-image" alt="Captured Leeroy game map"></dialog>
+</body>
+</html>

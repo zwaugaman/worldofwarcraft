@@ -1,0 +1,272 @@
+[
+  {
+    "name": "AcknowledgedRequestWithoutAuraIsNotVerified",
+    "setup": "",
+    "run": "run(80)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and q.outcome.ok==true and q.state==\"mt_aura_unconfirmed\" and not q.effect_observed_ms and busy_ticks==1 and healing_ticks==79 and s.actions==1)"
+  },
+  {
+    "name": "TimeoutPreservedWhenOwnAuraLaterAppears",
+    "setup": "timeout=true;hook=function(t) if t>=11000 then c.mt_recovery.auras={{spell=48161,harmful=false,caster={guid=\"caster\"},seconds_left=1700}} end end",
+    "run": "run(12)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and q.outcome.ok==false and q.outcome.error.code==\"timeout\" and q.own_effect_observed and q.state==\"own_mt_aura_observed\" and s.actions==0)"
+  },
+  {
+    "name": "EquivalentOtherCasterIsSeparateProof",
+    "setup": "hook=function(t) if t>=11000 then c.mt_recovery.auras={{spell=48162,harmful=false,caster={guid=\"other\"}}} end end",
+    "run": "run(12)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and not q.own_effect_observed and q.state==\"equivalent_mt_aura_observed\")"
+  },
+  {
+    "name": "OwnCasterPreferredOverOtherEquivalent",
+    "setup": "hook=function(t) if t>=11000 then c.mt_recovery.auras={{spell=48162,harmful=false,caster={guid=\"other\"}},{spell=48161,harmful=false,caster={guid=\"caster\"}}} end end",
+    "run": "run(8)",
+    "check": "assert(s.recovery_buffs.active.own_effect_observed)"
+  },
+  {
+    "name": "DruidUsesSingleMark",
+    "setup": "class=\"druid\";c.role=\"Healer\"",
+    "run": "run(8)",
+    "check": "assert(#calls==1 and calls[1].spell==48469 and calls[1].target==\"7\")"
+  },
+  {
+    "name": "HolyPaladinUsesKings",
+    "setup": "class=\"paladin\";c.role=\"Healer\"",
+    "run": "run(8)",
+    "check": "assert(#calls==1 and calls[1].spell==20217 and calls[1].target==\"7\")"
+  },
+  {
+    "name": "TankPaladinUsesSanctuary",
+    "setup": "class=\"paladin\";c.role=\"Tank\"",
+    "run": "run(8)",
+    "check": "assert(#calls==1 and calls[1].spell==20911 and calls[1].target==\"7\")"
+  },
+  {
+    "name": "ExistingGreaterBuffPreventsRequest",
+    "setup": "c.mt_recovery.missing.fortitude=false;c.mt_recovery.auras={{spell=48162,harmful=false,caster={guid=\"peer\"}}}",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ForeignOwner",
+    "setup": "c.mt_recovery.owner=\"other\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ChangedLocalOwner",
+    "setup": "concurrency_probe_owner=\"other\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ChangedStateOwner",
+    "setup": "s.owner=\"other\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ForeignTarget",
+    "setup": "c.mt_recovery.main_guid=\"8\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "PeerCacheSource",
+    "setup": "c.mt_recovery.source=\"peer_cache\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "WallClockFact",
+    "setup": "c.mt_recovery.clock=\"wall_ms\"",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "EmptyAuraCache",
+    "setup": "c.mt_recovery.auras={}",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "MissingNotSettled",
+    "setup": "c.mt_recovery.missing.fortitude=nil",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "DeadTarget",
+    "setup": "c.mt_recovery.alive=false",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "Unusable",
+    "setup": "unusable=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "MissingLOS",
+    "setup": "bad_sight=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "UnknownRange",
+    "setup": "unknown_range=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "OutOfRange",
+    "setup": "position.x=80",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "LowMana",
+    "setup": "power.current=0",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "LowOwnHealth",
+    "setup": "health.current=50",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "LowTargetHealth",
+    "setup": "c.mt_recovery.health.current=50",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "GlobalCooldown",
+    "setup": "gcd=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "CasterBusy",
+    "setup": "channel={spell=123}",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "SwarmPriority",
+    "setup": "swarm=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "UnknownSpell",
+    "setup": "unknown_spell=true",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "FutureFactIsNotCurrent",
+    "setup": "freeze_fact=true;c.mt_recovery.observed_ms=12000",
+    "run": "run(1)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ExpiredFactIsNotCurrent",
+    "setup": "freeze_fact=true;c.mt_recovery.observed_ms=7000;c.mt_recovery.expires_ms=9500",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ReadyLaterAfterGCDConsumesOnlyOneRequest",
+    "setup": "gcd=true;hook=function(t) if t>=11500 then gcd=false end end",
+    "run": "run(16)",
+    "check": "assert(#calls==1 and calls[1].at_ms>=11500)"
+  },
+  {
+    "name": "ResolvedPriorRecoveryAllowsOneNewRecovery",
+    "setup": "run(4);c.mt_recovery=new_fact(2)",
+    "run": "run(8)",
+    "check": "assert(#calls==2 and s.recovery_buffs.attempts[\"owner:7:1\"] and s.recovery_buffs.attempts[\"owner:7:2\"])"
+  },
+  {
+    "name": "UnresolvedTimeoutCannotBeRecastInNextRecovery",
+    "setup": "timeout=true;run(4);c.mt_recovery=new_fact(2)",
+    "run": "run(80)",
+    "check": "assert(#calls==1 and s.recovery_buffs.blocked_recovery==2 and s.recovery_buffs.active.outcome.ok==false)"
+  },
+  {
+    "name": "ForeignResultCannotAcknowledgeRequest",
+    "setup": "foreign_result=true",
+    "run": "run(80)",
+    "check": "assert(#calls==1 and not s.recovery_buffs.active.outcome)"
+  },
+  {
+    "name": "UnknownHandleDoesNotRepeat",
+    "setup": "bad_handle=true",
+    "run": "run(80)",
+    "check": "assert(#calls==1 and s.recovery_buffs.active.identity_unconfirmed)"
+  },
+  {
+    "name": "SubmissionExceptionDoesNotRepeat",
+    "setup": "throw_request=true",
+    "run": "run(80)",
+    "check": "assert(#calls==1 and s.recovery_buffs.active.request_error and not s.recovery_buffs.active.outcome)"
+  },
+  {
+    "name": "LateAuraIsQualifiedAfterBudget",
+    "setup": "timeout=true;hook=function(t) if t>=26000 then c.mt_recovery.auras={{spell=48161,harmful=false,caster={guid=\"caster\"}}} end end",
+    "run": "run(80)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and q.outcome.ok==false and q.state==\"aura_observed_after_budget\")"
+  },
+  {
+    "name": "RequestWindowCannotBeExtendedByFreshFrames",
+    "setup": "clock=30001",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "StaleEarlierRecoveryCannotCauseSecondAttempt",
+    "setup": "run(4);c.mt_recovery=new_fact(2);run(4);c.mt_recovery=new_fact(1)",
+    "run": "run(8)",
+    "check": "assert(#calls==2 and s.recovery_buffs.latest_recovery==2)"
+  },
+  {
+    "name": "PendingHandleIsNotACompletionAndDoesNotBlockHealing",
+    "setup": "hold_result=true",
+    "run": "run(80)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and not q.outcome and q.state==\"mt_aura_unconfirmed\" and busy_ticks==1 and healing_ticks==79)"
+  },
+  {
+    "name": "ExpiredAuraCannotVerifyRequest",
+    "setup": "hook=function(t) if t>=11000 then c.mt_recovery.auras={{spell=71,harmful=false},{spell=48161,harmful=false,caster={guid=\"caster\"},seconds_left=0}} end end",
+    "run": "run(80)",
+    "check": "assert(#calls==1 and not s.recovery_buffs.active.effect_observed_ms and s.recovery_buffs.active.state==\"mt_aura_unconfirmed\")"
+  },
+  {
+    "name": "PresentAuraOverridesContradictoryMissingFlag",
+    "setup": "c.mt_recovery.auras={{spell=48162,harmful=false,caster={guid=\"peer\"}}}",
+    "run": "run(8)",
+    "check": "assert(#calls==0)"
+  },
+  {
+    "name": "ChangedFactDuringReadinessCannotBeUsedForSubmission",
+    "setup": "wait=function() waits=(waits or 0)+1;if waits==1 then c.mt_recovery=new_fact(1) end end",
+    "run": "run(8)",
+    "check": "assert(#calls==1 and calls[1].at_ms>=11000)"
+  },
+  {
+    "name": "HealthCanRecoverBeforeAttemptWithoutConsumingRequest",
+    "setup": "health.current=50;c.mt_recovery.health.current=50;hook=function(t) if t>=11500 then health.current=90;c.mt_recovery.health.current=90 end end",
+    "run": "run(16)",
+    "check": "assert(#calls==1 and calls[1].at_ms>=11500)"
+  },
+  {
+    "name": "NativePcallBoundaryModelRetainsRequestThroughLuaClosure",
+    "setup": "local protected=pcall;pcall=function(fn,...) if fn==spells.cast then fn(...);return false,nil end;return protected(fn,...) end",
+    "run": "run(8)",
+    "check": "local q=s.recovery_buffs.active;assert(#calls==1 and q.request_id==calls[1].id and q.outcome.ok==true and not q.identity_unconfirmed and s.actions==1)"
+  }
+]

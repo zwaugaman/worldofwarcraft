@@ -1,0 +1,376 @@
+{
+  "roles": {
+    "Darian": "tank",
+    "Elowen": "healer",
+    "Rook": "dps",
+    "Avelis": "dps",
+    "Corvin": "dps"
+  },
+  "scenario": {
+    "Name": "stratholme-level60-chat",
+    "Description": "Fresh level-60 five-player party in class-appropriate rare gear; full native Stratholme at speed 4.",
+    "Goal": "achievement:646",
+    "Minutes": 480,
+    "WrapUpMinutes": 5,
+    "Start": {
+      "Name": "",
+      "X": -8949.95,
+      "Y": -132.49,
+      "Z": 83.53,
+      "Map": 0,
+      "Zone": 12
+    },
+    "Spread": 4,
+    "Level": 0,
+    "Money": 0,
+    "Setup": null,
+    "Channel": "General - Elwynn Forest",
+    "Hint": "",
+    "Notice": "",
+    "Hardcore": false,
+    "Checkpoints": [],
+    "RequireFresh": true,
+    "Task": "stratholme-local",
+    "Models": null,
+    "Runtime": "claude",
+    "Effort": "",
+    "Provider": "",
+    "Race": "human",
+    "Agents": [
+      {
+        "Name": "darian",
+        "Char": "Darian",
+        "Race": "human",
+        "Class": "warrior",
+        "Spec": "protwarrior",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 60,
+          "Money": 200000,
+          "Trained": true,
+          "Spells": [
+            198,
+            264
+          ],
+          "Gear": {
+            "back": 23127,
+            "chest": 16730,
+            "feet": 13381,
+            "finger1": 18522,
+            "finger2": 22255,
+            "hands": 12637,
+            "head": 22223,
+            "legs": 16732,
+            "main_hand": 18376,
+            "neck": 15704,
+            "off_hand": 16998,
+            "ranged": 16996,
+            "shoulders": 16733,
+            "trinket1": 18466,
+            "trinket2": 13966,
+            "waist": 13502,
+            "wrists": 22205
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 8932,
+              "Count": 80
+            },
+            {
+              "Entry": 18300,
+              "Count": 120
+            },
+            {
+              "Entry": 13446,
+              "Count": 20
+            },
+            {
+              "Entry": 13444,
+              "Count": 20
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "elowen",
+        "Char": "Elowen",
+        "Race": "human",
+        "Class": "priest",
+        "Spec": "holy",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 60,
+          "Money": 200000,
+          "Trained": true,
+          "Spells": [
+            227,
+            5009
+          ],
+          "Gear": {
+            "back": 13376,
+            "chest": 13346,
+            "feet": 16682,
+            "finger1": 13345,
+            "finger2": 18395,
+            "hands": 18527,
+            "head": 18490,
+            "legs": 18386,
+            "main_hand": 13249,
+            "neck": 15856,
+            "ranged": 16997,
+            "shoulders": 17732,
+            "trinket1": 18371,
+            "trinket2": 18469,
+            "waist": 18327,
+            "wrists": 13107
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 8932,
+              "Count": 80
+            },
+            {
+              "Entry": 18300,
+              "Count": 120
+            },
+            {
+              "Entry": 13446,
+              "Count": 20
+            },
+            {
+              "Entry": 13444,
+              "Count": 20
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "rook",
+        "Char": "Rook",
+        "Race": "human",
+        "Class": "rogue",
+        "Spec": "combat",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 60,
+          "Money": 200000,
+          "Trained": true,
+          "Spells": [
+            196,
+            264,
+            1180
+          ],
+          "Gear": {
+            "back": 22269,
+            "chest": 16721,
+            "feet": 20715,
+            "finger1": 22255,
+            "finger2": 18302,
+            "hands": 16712,
+            "head": 11925,
+            "legs": 16709,
+            "main_hand": 5267,
+            "neck": 20649,
+            "off_hand": 18737,
+            "ranged": 13023,
+            "shoulders": 16708,
+            "trinket1": 11815,
+            "trinket2": 13965,
+            "waist": 16713,
+            "wrists": 16710
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 8932,
+              "Count": 80
+            },
+            {
+              "Entry": 18300,
+              "Count": 120
+            },
+            {
+              "Entry": 13446,
+              "Count": 20
+            },
+            {
+              "Entry": 13444,
+              "Count": 20
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "avelis",
+        "Char": "Avelis",
+        "Race": "human",
+        "Class": "mage",
+        "Spec": "frost",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 60,
+          "Money": 200000,
+          "Trained": true,
+          "Spells": [
+            201,
+            5009
+          ],
+          "Gear": {
+            "back": 12968,
+            "chest": 16688,
+            "feet": 13282,
+            "finger1": 13345,
+            "finger2": 18395,
+            "hands": 18387,
+            "head": 12604,
+            "legs": 16687,
+            "main_hand": 15801,
+            "neck": 13141,
+            "off_hand": 43663,
+            "ranged": 16997,
+            "shoulders": 22412,
+            "trinket1": 18468,
+            "trinket2": 13968,
+            "waist": 16685,
+            "wrists": 13107
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 8932,
+              "Count": 80
+            },
+            {
+              "Entry": 18300,
+              "Count": 120
+            },
+            {
+              "Entry": 13446,
+              "Count": 20
+            },
+            {
+              "Entry": 13444,
+              "Count": 20
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      },
+      {
+        "Name": "corvin",
+        "Char": "Corvin",
+        "Race": "human",
+        "Class": "paladin",
+        "Spec": "ret",
+        "Runtime": "none",
+        "Model": "",
+        "Effort": "",
+        "Provider": "",
+        "Kit": {
+          "Level": 60,
+          "Money": 200000,
+          "Trained": true,
+          "Spells": [
+            200
+          ],
+          "Gear": {
+            "back": 23127,
+            "chest": 16730,
+            "feet": 13070,
+            "finger1": 18522,
+            "finger2": 22255,
+            "hands": 12637,
+            "head": 22223,
+            "legs": 16732,
+            "main_hand": 19106,
+            "neck": 12929,
+            "shoulders": 16733,
+            "trinket1": 11815,
+            "trinket2": 13965,
+            "waist": 13142,
+            "wrists": 18533
+          },
+          "Bags": [
+            4499,
+            4499,
+            4499,
+            4499
+          ],
+          "Items": [
+            {
+              "Entry": 8932,
+              "Count": 80
+            },
+            {
+              "Entry": 18300,
+              "Count": 120
+            },
+            {
+              "Entry": 13446,
+              "Count": 20
+            },
+            {
+              "Entry": 13444,
+              "Count": 20
+            }
+          ],
+          "Pet": null,
+          "Talents": null
+        },
+        "Start": null,
+        "Opponent": ""
+      }
+    ],
+    "Dir": "suite\\tasks"
+  },
+  "task": "chat-owned-stratholme-level60"
+}
