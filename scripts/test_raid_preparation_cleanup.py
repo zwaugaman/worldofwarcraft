@@ -1,6 +1,7 @@
 """Failure-path checks for stopping raid preparation without live actors."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 import re
 import tempfile
@@ -20,6 +21,8 @@ class PreparationCleanupTests(unittest.TestCase):
         raid = Mock()
         raid.actors = [{"Char": "Tank"}, {"Char": "Healer"}]
         raid.speed, raid.game_ms, raid.phase_done = 1.0, 0, True
+        raid.actor_workers.side_effect = nullcontext
+        raid.each.side_effect = lambda fn: {a["Char"]: fn(a) for a in raid.actors}
         stops = []
 
         def lua(name, code):
@@ -48,6 +51,7 @@ class PreparationCleanupTests(unittest.TestCase):
             evidence = json.loads((Path(root) / "buffs-cleanup.json").read_text())
             self.assertEqual(evidence["attempted"], ["Tank", "Healer"])
             self.assertEqual(evidence["errors"][0]["character"], "Tank")
+            self.assertEqual(evidence["outcome"], "failed")
 
     def test_cleanup_failure_preserves_the_preparation_error(self):
         raid, stops = self.raid(failed=True, stop_error=TimeoutError("lost cleanup RPC"))
@@ -58,6 +62,7 @@ class PreparationCleanupTests(unittest.TestCase):
             self.assertTrue(any("lost cleanup RPC" in note for note in caught.exception.__notes__))
             evidence = json.loads((Path(root) / "buffs-cleanup.json").read_text())
             self.assertEqual(evidence["errors"][0]["error_type"], "TimeoutError")
+            self.assertEqual(evidence["phase_failure"]["error_type"], "RuntimeError")
 
     def test_success_retains_acknowledged_cleanup_evidence(self):
         raid, stops = self.raid()
@@ -68,6 +73,7 @@ class PreparationCleanupTests(unittest.TestCase):
             evidence = json.loads((Path(root) / "buffs-cleanup.json").read_text())
             self.assertEqual(evidence["errors"], [])
             self.assertEqual(evidence["acknowledged"], ["Tank", "Healer"])
+            self.assertEqual(evidence["outcome"], "completed")
 
     def test_negative_acknowledgement_is_not_success(self):
         raid, stops = self.raid()
@@ -265,7 +271,7 @@ class PreparationCleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             with self.assertRaisesRegex(RuntimeError, "start was not acknowledged"):
                 prepare_phase(raid, {"Tank": {}, "Healer": {}}, Path(root), "buffs")
-            self.assertEqual(stops, ["Tank"])
+            self.assertEqual(stops, ["Tank", "Healer"])
 
     def test_bad_game_budget_fails_before_any_game_request(self):
         raid, _ = self.raid()

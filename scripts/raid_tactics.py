@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from threading import Lock
 import time
 import uuid
 from urllib.error import URLError
@@ -258,98 +259,198 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
     prefix='local control=(function()\n'+control+'\nend)(); '
     owner=uuid.uuid4().hex
     quoted_owner=lua_value(owner)
-    ids={}
-    attempted=[]
+    names=[a["Char"] for a in raid.actors if a["Char"] in configs]
+    ids,starts,states={},{},{}
+    attempted=set()
     window=None
-    try:
-        lab.write_json(directory/(label+"-ownership.json"),{"owner":owner,"phase":label,"game_budget_s":game_seconds,
-            "characters":[a["Char"] for a in raid.actors if a["Char"] in configs]})
-        for actor in raid.actors:
+    phase_errors=[]
+    lock=Lock()
+    phase_wall=time.monotonic()
+    scheduling={"rpc_calls":dict.fromkeys(("start","sample","stop"),0),
+        "rpc_wall_seconds":dict.fromkeys(("start","sample","stop"),0.0),
+        "poll_rounds":0,"completed_actor_poll_skips":0,"final_rechecks":0,
+        "task_done_observed_game_ms":{},
+        "completion_policy":"pending tasks, then fresh full-group verification"}
+
+    def batch(selected,action,fn):
+        """Retain all outcomes; the shared pool drains callbacks before returning."""
+        if not selected:
+            return {},{}
+        wanted=set(selected)
+        values,errors,entered={},{},set()
+        def invoke(actor):
             name=actor["Char"]
-            if name not in configs:
-                continue
-            # The remote claim records spawned task IDs before the RPC can lose
-            # its reply. Cleanup must include this actor even without a local ID.
-            attempted.append(name)
-            code=prefix+'return control.start('+quoted_owner+','+lua_value(configs[name])+',function()\n'+script+'\nend)'
-            with lab.deadline_scope(window.wall_deadline if window is not None else time.monotonic()+15):
-                started=raid.lua(name,code)
-            if not isinstance(started,dict):
-                raise RuntimeError(f"{label}: preparation start was not acknowledged for {name}")
-            task_id=started["task_id"]
-            if type(task_id) not in (int,float) or not math.isfinite(task_id) or int(task_id)!=task_id or task_id<=0:
-                raise RuntimeError(f"{label}: invalid preparation task ID for {name}")
+            if name not in wanted:
+                return
+            begin=time.monotonic()
+            with lock:
+                entered.add(name)
+                scheduling["rpc_calls"][action]+=1
+            try:
+                value=fn(name)
+                with lock:
+                    values[name]=value
+            except (Exception,KeyboardInterrupt) as error:
+                with lock:
+                    errors[name]=error
+            finally:
+                with lock:
+                    scheduling["rpc_wall_seconds"][action]+=time.monotonic()-begin
+        try:
+            raid.each(invoke)
+        except (Exception,KeyboardInterrupt) as error:
+            if action!="stop":
+                raise
+            # Raid.each has drained/cancelled its callbacks. Finish only stops
+            # that never entered; never replay a start or a lost stop reply.
+            errors[None]=error
+            for name in selected:
+                if name not in entered:
+                    invoke({"Char":name})
+        return ({n:values[n] for n in selected if n in values},
+                {n:errors[n] for n in [None,*selected] if n in errors})
+
+    def raise_batch(errors,stage):
+        if errors:
+            rows=[{"character":n,"stage":stage,"error":str(e) or type(e).__name__,
+                   "error_type":type(e).__name__} for n,e in errors.items()]
+            phase_errors.extend(rows)
+            first=next(iter(errors.values()))
+            first.preparation_rpc_errors=rows
+            raise first
+
+    def start(name):
+        nonlocal window
+        with lock:
+            # A start can execute before its reply is lost. Every dispatched
+            # actor belongs in cleanup, including invalid or missing replies.
+            attempted.add(name)
+            deadline=window.wall_deadline if window is not None else time.monotonic()+15
+        code=prefix+'return control.start('+quoted_owner+','+lua_value(configs[name])+',function()\n'+script+'\nend)'
+        with lab.deadline_scope(deadline):
+            started=raid.lua(name,code)
+        if not isinstance(started,dict):
+            raise RuntimeError(f"{label}: preparation start was not acknowledged for {name}")
+        task_id=started["task_id"]
+        if type(task_id) not in (int,float) or not math.isfinite(task_id) or int(task_id)!=task_id or task_id<=0:
+            raise RuntimeError(f"{label}: invalid preparation task ID for {name}")
+        with lock:
             ids[name]=int(task_id)
-            start_ms=GameDeadline.timestamp(started["started_ms"])
-            speed=lab.simulation_speed(started["simulation_speed"])
+        start_ms=GameDeadline.timestamp(started["started_ms"])
+        speed=lab.simulation_speed(started["simulation_speed"])
+        with lock:
+            starts[name]=start_ms
             if window is None:
                 window=GameDeadline(start_ms,game_seconds,speed,label+" preparation")
             elif speed!=window.speed:
                 raise RuntimeError(f"{label}: actors disagree about simulation speed")
-        if window is None:
-            return {}
-        while True:
-            with lab.deadline_scope(window.wall_deadline):
-                states={name:raid.lua(name,prefix+'return control.sample('+quoted_owner+')') for name in ids}
+            else:
+                # Replies may arrive in a different order from native starts.
+                window.start_ms=window.last_ms=min(window.start_ms,start_ms)
+        return started
+
+    def observe(selected):
+        with lab.deadline_scope(window.wall_deadline):
+            observed,errors=batch(selected,"sample",
+                lambda name:raid.lua(name,prefix+'return control.sample('+quoted_owner+')'))
+        states.update(observed)
+        try:
             lab.write_json(directory/(label+".json"),states)
-            if any(v.get("owned") is not True for v in states.values()):
-                raise RuntimeError(f"{label}: preparation ownership changed; see {directory}")
-            if any(v["state"].get("error") for v in states.values()):
-                raise RuntimeError(f"{label}: preparation action failed; see {directory}")
-            if any(t.get("state")=="failed" and t.get("id")==ids[name] for name,v in states.items() for t in v["tasks"]):
-                raise RuntimeError(f"{label}: Lua preparation task failed")
-            if any(lab.simulation_speed(v["simulation_speed"])!=window.speed for v in states.values()):
-                raise RuntimeError(f"{label}: simulation speed changed during preparation")
-            now_ms=max(GameDeadline.timestamp(v["now_ms"]) for v in states.values())
-            if window.expired(now_ms):
-                raise TimeoutError(f"{label}: preparation exceeded {game_seconds:g} game seconds")
-            if all(v["state"].get("done") for v in states.values()):
-                return states
-            time.sleep(min(1,.5/window.speed))
-    finally:
-        primary_error=sys.exc_info()[1]
-        cleanup={"phase":label,"owner":owner,"task_ids":ids,"attempted":[],
-            "remote_task_ids":{},"acknowledged":[],"errors":[]}
-        if window is not None:
-            cleanup["timing"]=window.evidence()
-        first_error=None
-        for name in attempted:
-            task_id=ids.get(name)
-            cleanup["attempted"].append(name)
+        except Exception as error:
+            if not errors:
+                raise
+            next(iter(errors.values())).preparation_evidence_error=str(error)
+        raise_batch(errors,"sample")
+        if any(not isinstance(v,dict) or v.get("owned") is not True for v in states.values()):
+            raise RuntimeError(f"{label}: preparation ownership changed; see {directory}")
+        if any(v["state"].get("error") for v in states.values()):
+            raise RuntimeError(f"{label}: preparation action failed; see {directory}")
+        if any(t.get("state")=="failed" and t.get("id")==ids[name] for name,v in states.items() for t in v["tasks"]):
+            raise RuntimeError(f"{label}: Lua preparation task failed")
+        if any(lab.simulation_speed(v["simulation_speed"])!=window.speed for v in states.values()):
+            raise RuntimeError(f"{label}: simulation speed changed during preparation")
+        now_ms=max(GameDeadline.timestamp(v["now_ms"]) for v in states.values())
+        if window.expired(now_ms):
+            raise TimeoutError(f"{label}: preparation exceeded {game_seconds:g} game seconds")
+
+    def stop(name):
+        with lab.deadline_scope(time.monotonic()+12):
+            acknowledged=raid.lua(name,prefix+'return control.stop('+quoted_owner+')')
+        if not isinstance(acknowledged,dict) or acknowledged.get("owner")!=owner or acknowledged.get("stopped") is not True:
+            raise RuntimeError("Preparation task stop was not acknowledged: "+repr(acknowledged))
+        return acknowledged
+
+    # Start, observation and independent cleanup share the existing bounded
+    # per-realm workers. Failed batches finish before cleanup or the next phase.
+    with raid.actor_workers():
+        try:
+            lab.write_json(directory/(label+"-ownership.json"),{"owner":owner,"phase":label,
+                "game_budget_s":game_seconds,"characters":names})
+            _,errors=batch(names,"start",start)
+            raise_batch(errors,"start")
+            if window is None:
+                return {}
+            pending=list(names)
+            while True:
+                completed=[n for n in names if n not in pending]
+                scheduling["poll_rounds"]+=1
+                scheduling["completed_actor_poll_skips"]+=len(completed)
+                observe(pending)
+                for name in pending:
+                    if states[name]["state"].get("done") is True:
+                        scheduling["task_done_observed_game_ms"].setdefault(name,states[name]["now_ms"])
+                pending=[n for n in names if states[n]["state"].get("done") is not True]
+                if not pending:
+                    # A cached done reply is not current ownership or readiness.
+                    # Recheck completed actors once before releasing the phase.
+                    if completed:
+                        scheduling["final_rechecks"]+=len(completed)
+                        observe(completed)
+                        if any(states[n]["state"].get("done") is not True for n in names):
+                            raise RuntimeError(f"{label}: preparation completion changed; see {directory}")
+                    return states
+                time.sleep(min(1,.5/window.speed))
+        finally:
+            primary_error=sys.exc_info()[1]
+            cleanup={"phase":label,"owner":owner,"task_ids":ids,"attempted":[],
+                "remote_task_ids":{},"acknowledged":[],"errors":[],"phase_errors":phase_errors}
+            if window is not None:
+                cleanup["timing"]=window.evidence()
+            cleanup_begin=time.monotonic()
+            selected=[n for n in names if n in attempted]
+            stopped,errors=batch(selected,"stop",stop)
+            cleanup["attempted"]=selected
+            cleanup["acknowledged"]=list(stopped)
+            cleanup["remote_task_ids"]={n:v.get("task_ids",[]) for n,v in stopped.items()}
+            cleanup["errors"]=[{"character":n,"stage":"stop_task" if n is not None else "dispatch_stop_tasks","task_id":ids.get(n),
+                "error":str(e) or type(e).__name__,"error_type":type(e).__name__} for n,e in errors.items()]
+            cleanup["outcome"]="failed" if primary_error is not None or errors else "completed"
+            if primary_error is not None:
+                cleanup["phase_failure"]={"error":str(primary_error) or type(primary_error).__name__,
+                    "error_type":type(primary_error).__name__}
+            scheduling.update(cleanup_wall_seconds=time.monotonic()-cleanup_begin,
+                total_wall_seconds=time.monotonic()-phase_wall,actor_start_game_ms=starts)
+            cleanup["scheduling"]=scheduling
+            first_error=next(iter(errors.values()),None)
             try:
-                # A failed stop must not skip another actor. Give each
-                # request its own wall budget, including on interruption.
-                with lab.deadline_scope(time.monotonic()+12):
-                    acknowledged=raid.lua(name,prefix+'return control.stop('+quoted_owner+')')
-                if not isinstance(acknowledged,dict) or acknowledged.get("owner")!=owner or acknowledged.get("stopped") is not True:
-                    raise RuntimeError("Preparation task stop was not acknowledged: "+repr(acknowledged))
-                cleanup["remote_task_ids"][name]=acknowledged.get("task_ids",[])
-                cleanup["acknowledged"].append(name)
+                lab.write_json(directory/(label+"-cleanup.json"),cleanup)
             except (Exception,KeyboardInterrupt) as error:
                 first_error=first_error or error
-                cleanup["errors"].append({"character":name,"stage":"stop_task",
-                    "task_id":task_id,"error":str(error) or type(error).__name__,
-                    "error_type":type(error).__name__})
-        try:
-            lab.write_json(directory/(label+"-cleanup.json"),cleanup)
-        except (Exception,KeyboardInterrupt) as error:
-            first_error=first_error or error
-            cleanup["errors"].append({"stage":"write_cleanup_evidence",
-                "error":str(error) or type(error).__name__,"error_type":type(error).__name__})
-        if cleanup["errors"]:
-            detail=f"{label}: preparation cleanup errors: "+json.dumps(cleanup["errors"])
-            retained=primary_error if primary_error is not None else first_error
-            retained.preparation_cleanup_errors=cleanup["errors"]
-            # Keep Python 3.10 support while retaining the original exception.
-            add_note=getattr(retained,"add_note",None)
-            if callable(add_note):
-                add_note(detail)
-            else:
-                print(detail,file=sys.stderr)
-            if primary_error is None:
-                if isinstance(first_error,KeyboardInterrupt):
-                    raise first_error
-                raise RuntimeError(detail) from first_error
+                cleanup["errors"].append({"stage":"write_cleanup_evidence",
+                    "error":str(error) or type(error).__name__,"error_type":type(error).__name__})
+            if cleanup["errors"]:
+                detail=f"{label}: preparation cleanup errors: "+json.dumps(cleanup["errors"])
+                retained=primary_error if primary_error is not None else first_error
+                retained.preparation_cleanup_errors=cleanup["errors"]
+                add_note=getattr(retained,"add_note",None)
+                if callable(add_note):
+                    add_note(detail)
+                else:
+                    print(detail,file=sys.stderr)
+                if primary_error is None:
+                    if isinstance(first_error,KeyboardInterrupt):
+                        raise first_error
+                    raise RuntimeError(detail) from first_error
 
 
 def build_preflight(raid):
