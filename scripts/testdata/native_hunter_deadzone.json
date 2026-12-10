@@ -1,0 +1,1782 @@
+{
+  "source_report": "var/local/raid-attempts/20261206-205054/report.json",
+  "source_sha256": "da6e9d055ae280155622c383019ceb797997d4a791e491bc894336ffe46d303c",
+  "actor": "Branwyn",
+  "qualification": "Retained request records; distance is the client estimate captured at submission. Server too_close outcomes remain false. Additional candidate targets in policy tests are synthetic.",
+  "attempts": [
+    {
+      "at_ms": 1796590329504,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.4435079610684647,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4435079610684647,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590330101,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.4435079610684647,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4435079610684647,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590331101,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.4435079610684647,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4435079610684647,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590331700,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.4435079610684647,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4435079610684647,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590332300,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.4435079610684647,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.4435079610684647,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590333104,
+      "name": "Chimera Shot",
+      "spell": 53209,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 4.027721664797858,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 363,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.027721664797858,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590333700,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 4.027721664797858,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.027721664797858,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590334301,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697827",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 4.027721664797858,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 4.027721664797858,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590397101,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590397902,
+      "name": "Serpent Sting",
+      "spell": 49001,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 385,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590398500,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590399101,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590399701,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590400501,
+      "name": "Serpent Sting",
+      "spell": 49001,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 385,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590401125,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590401700,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590402304,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590403502,
+      "name": "Serpent Sting",
+      "spell": 49001,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 385,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590404302,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697842",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.791860165698571,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.791860165698571,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 5.582,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590571301,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.7703120283803093,
+        "facing": false,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 161,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "reason": "unit_not_infront",
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": false
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 0.400652041809533,
+            "facing": false,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 161,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "reason": "unit_not_infront",
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": false
+          },
+          "corrections": [
+            "face"
+          ]
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590573904,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590574701,
+      "name": "Serpent Sting",
+      "spell": 49001,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 385,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590575301,
+      "name": "Chimera Shot",
+      "spell": 53209,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 363,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590575901,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590576501,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590577302,
+      "name": "Serpent Sting",
+      "spell": 49001,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 3.0000859884018616,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 385,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 3.0000859884018616,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 385,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590577901,
+      "name": "Chimera Shot",
+      "spell": 53209,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.7650382933629376,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 363,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 363,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590578521,
+      "name": "Aimed Shot",
+      "spell": 49050,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.7650382933629376,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 241,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 241,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590579101,
+      "name": "Arcane Shot",
+      "spell": 49045,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.7650382933629376,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 214,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 214,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    },
+    {
+      "at_ms": 1796590579704,
+      "name": "Steady Shot",
+      "spell": 49052,
+      "target": "17379391242168697874",
+      "check": {
+        "cooldown_ms": 0,
+        "distance_yards": 2.7650382933629376,
+        "facing": true,
+        "in_sight": true,
+        "nominal_range_exceeded": false,
+        "power_needed": 151,
+        "range_source": "shared_dbc",
+        "range_variant": "shared",
+        "range_yards": 35,
+        "target_valid": true,
+        "unknown": [
+          "effective_range",
+          "target_eligibility"
+        ],
+        "usable": true
+      },
+      "outcome": {
+        "data": {
+          "attempts": 1,
+          "check": {
+            "cooldown_ms": 0,
+            "distance_yards": 2.7650382933629376,
+            "facing": true,
+            "in_sight": true,
+            "nominal_range_exceeded": false,
+            "power_needed": 151,
+            "range_source": "shared_dbc",
+            "range_variant": "shared",
+            "range_yards": 35,
+            "target_valid": true,
+            "unknown": [
+              "effective_range",
+              "target_eligibility"
+            ],
+            "usable": true
+          },
+          "corrections": {}
+        },
+        "error": {
+          "code": "too_close",
+          "message": "too_close"
+        },
+        "ok": false,
+        "op": "act.cast"
+      },
+      "position": {
+        "map": 533,
+        "o": 0.856,
+        "x": 3253.4,
+        "y": -3451.9,
+        "z": 287.3
+      }
+    }
+  ]
+}

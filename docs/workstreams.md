@@ -84,6 +84,26 @@ The original party's status is available with
 transfer. Native test scopes, raid rosters and the graphical camera keep their
 existing owners.
 
+## Preparation pacing and failure isolation
+
+Shared preparation now uses the bounded actor pool for start, observation and
+independent cleanup. It polls unfinished tasks and performs a fresh final group
+check. New receipts distinguish phase failure from cleanup success and retain
+RPC costs and observed completion times. See [raid harness reliability and
+pacing](raid-harness-reliability.md) for shared failure lessons, offline
+comparisons and the read-only `scripts/raid_pacing.py` command. Source checks do
+not establish a faster native clear or transfer ownership of a running raid.
+
+## Gameplay learning from retained runs
+
+Recorded gameplay lessons and the v25 raid policy are documented in
+[the WoW playbook](wow-playbook.md). The hunter retains pet pressure on a close
+priority add while selecting a usable, already-engaged peer of the same creature
+type for ranged fire. Healers reselect patients and reread health and mana after
+ordinary follow movement using the existing triage rules. Saved native hunter
+refusals and captured earlier policies provide regression controls; synthetic
+policy checks do not establish a faster native clear.
+
 ## Chat references
 
 The titles in the table are the app's chat titles. Their local IDs, in table

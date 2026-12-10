@@ -1,7 +1,7 @@
 -- Encounter policy for the SDK clients. Native game packets decide every result.
 task.stop("concurrency_probe")
 concurrency_probe_state={armed=true,done=false,actions=0,failures={},blocked={},attempts={},spellbook={},
-    controller={kind="sdk_lua",autonomous=false,name="Anub'Rekhan role tactics v23"},
+    controller={kind="sdk_lua",autonomous=false,name="Anub'Rekhan role tactics v25"},
     suppressed={airborne=0,threat=0,offtank=0},phases={},locust={}}
 task.spawn("concurrency_probe",function()
     local c,s=concurrency_probe_config,concurrency_probe_state
@@ -17,6 +17,7 @@ task.spawn("concurrency_probe",function()
     local kill_cursor
     local successful,refused,server_range={},{ },{}
     local cast_metadata,cast_cooldowns={},{}
+    local ranged_clearance=9 -- the existing ranged repositioning clearance
     local auto_requested,auto_requested_ms
     local resurrection_cursor=events.seq()
     local observe_ok,observe_fn=pcall(function() return units.observe end)
@@ -139,9 +140,29 @@ task.spawn("concurrency_probe",function()
             meaning="last entered API boundary; not a wire or CPU timing measurement"}
         return true
     end
-    local function cast(name,target,instant,health_ceiling,no_approach)
+    local function range_clear(target,minimum,name)
+        local observed=unit(target)
+        local distance=observed and observed.distance
+        if type(distance)~="number" or distance~=distance or math.abs(distance)>=math.huge or distance<0 then distance=nil end
+        if observed and observed.guid==target and observed.alive==true and distance and distance>=minimum then
+            s.ranged_deferred=nil
+            return true,observed,distance
+        end
+        s.ranged_deferred={target=target,name=name,distance=distance,minimum=minimum,
+            observed_ms=now(),source="current client target observation; not server range proof"}
+        return false,observed,distance
+    end
+    local function cast(name,target,instant,health_ceiling,no_approach,minimum_range)
+        if minimum_range and not range_clear(target,minimum_range,name) then return false end
         if target==c.boss and s.boss_missing then return false end
-        if refused[name] and now()-refused[name]<1200 then return false end
+        if refused[name] and now()-refused[name]<1200 then
+            local previous=s.cast_refusals and s.cast_refusals[name]
+            -- A range refusal on one enemy must not waste a fresh legal shot
+            -- on another. Other refusal throttles keep their existing scope.
+            if not previous or previous.code~="too_close" or previous.target==target then
+                return false,previous and previous.target==target and previous.code or nil
+            end
+        end
         local cached=true
         -- Tank proc resets (notably Sword and Board) must still get a fresh
         -- readiness check; metadata itself is stable during this owned task.
@@ -181,7 +202,7 @@ task.spawn("concurrency_probe",function()
                 -- checked again for every actual submission.
                 cast_cooldowns[name]=now()+math.min(check.cooldown_ms,5000)
             end
-            local code=check.reason or "not_available"; s.blocked[code]=(s.blocked[code] or 0)+1; return false
+            local code=check.reason or "not_available"; s.blocked[code]=(s.blocked[code] or 0)+1; return false,code
         end
         local remaining=deadline and (deadline-now())/1000 or 10
         if remaining<0.1 then return false end
@@ -202,6 +223,7 @@ task.spawn("concurrency_probe",function()
             end
         end
         local start=now()
+        if minimum_range and not range_clear(target,minimum_range,name) then return false end
         local outcome
         if instant and target==me_guid then
             outcome=await(spells.cast(spell.id,target),math.min(3,remaining))
@@ -222,7 +244,10 @@ task.spawn("concurrency_probe",function()
         if outcome.ok then s.actions=s.actions+1; successful[name]=now(); return true end
         local code=(outcome.error or {}).code or "unknown"
         if c.role=="DPS" and class~="rogue" and (code=="move_limit" or code=="out_of_range") then s.reposition_target=target end
-        s.failures[code]=(s.failures[code] or 0)+1; refused[name]=now(); return false
+        s.failures[code]=(s.failures[code] or 0)+1; refused[name]=now()
+        s.cast_refusals=s.cast_refusals or {}
+        s.cast_refusals[name]={target=target,code=code,observed_ms=now()}
+        return false,code
     end
     local function refresh(name,target,seconds)
         local a=aura(target,name,true)
@@ -805,14 +830,54 @@ task.spawn("concurrency_probe",function()
             guards=evidence,observed_ms=now(),threshold=.30,source="low boss health and native Guard contact on living tanks"}
         return true
     end
-    local function execute_target(target,u)
+    local function execute_target(target,u,submit)
         if c.role~="DPS" or not u or u.guid~=target or type(u.health)~="number" or type(u.max_health)~="number" or u.max_health<=0 or u.health<=0 or
                 not (target==c.boss or u.entry==16573) then return false end
-        if class=="warlock" and fraction(u)<=.25 then return cast("Drain Soul",target)
-        elseif class=="hunter" and fraction(u)<=.20 then return cast("Kill Shot",target) end
+        submit=submit or cast
+        if class=="warlock" and fraction(u)<=.25 then return submit("Drain Soul",target)
+        elseif class=="hunter" and fraction(u)<=.20 then return submit("Kill Shot",target) end
         return false
     end
     -- END verified boss finish policy
+    -- BEGIN range-aware hunter targeting
+    local function hunter_target(target,guards,scarabs)
+        if class~="hunter" or c.role~="DPS" then return target,target end
+        local previous=s.hunter_target_choice
+        s.hunter_target_choice=nil
+        local preferred=unit(target)
+        local function finite(n) return type(n)=="number" and n==n and math.abs(n)<math.huge end
+        if not preferred or preferred.guid~=target or preferred.alive~=true or preferred.in_combat~=true or not finite(preferred.distance) or
+                preferred.distance>=ranged_clearance then return target,target end
+        local peers=preferred.entry==16573 and guards or preferred.entry==16698 and scarabs or {}
+        local ordered={}
+        if previous and previous.priority==target then
+            for _,candidate in ipairs(peers) do
+                if candidate.guid==previous.ranged then ordered[1]=candidate;break end
+            end
+        end
+        for _,candidate in ipairs(peers) do
+            if not ordered[1] or candidate.guid~=ordered[1].guid then ordered[#ordered+1]=candidate end
+        end
+        local choice={priority=target,pet=target,ranged=target,observed_ms=now(),
+            reason="no_usable_same_priority_peer",clearance=ranged_clearance}
+        s.hunter_target_choice=choice
+        for _,candidate in ipairs(ordered) do
+            if type(candidate.guid)=="string" and candidate.guid~="" and candidate.guid~=target and candidate.entry==preferred.entry and candidate.alive==true and
+                    candidate.in_combat==true and finite(candidate.distance) and candidate.distance>=ranged_clearance then
+                if not cast_boundary("spells.check","Auto Shot",candidate.guid) then return target,target end
+                local check=spells.check(75,candidate.guid)
+                if check and check.usable==true and check.target_valid==true and check.in_sight==true and
+                        finite(check.distance_yards) and check.distance_yards>=ranged_clearance and
+                        finite(check.range_yards) and check.distance_yards<=check.range_yards and
+                        check.nominal_range_exceeded~=true then
+                    choice.ranged=candidate.guid;choice.check=check;choice.reason="usable_same_priority_peer"
+                    return candidate.guid,target
+                end
+            end
+        end
+        return target,target
+    end
+    -- END range-aware hunter targeting
     local function stationary_guard_wait(guard,own_hp,power)
         local state=s.guard_control
         if not state or state.target~=guard.guid then
@@ -1495,23 +1560,27 @@ task.spawn("concurrency_probe",function()
                 -- A retained support request is separate from its native result.
             elseif c.role=="Healer" then
                 -- BEGIN owned healer support
-                local target=lowest_friend(); local main=unit(c.main_guid)
-                local tank=main and main.alive and main or unit(c.off_guid)
-                local primary=tank and tank.alive and tank.guid or (target and target.guid)
                 local h=s.healer or {capabilities={}}; s.healer=h
-                local ended=s.locust and s.locust.ended_ms
-                local residual=type(ended)=="number" and ended<=now() and now()-ended<=6000
-                local exposure=main and units.has_aura(c.main_guid,28786)==true
-                local stacks=0
-                for _,a in ipairs(main and units.auras(c.main_guid) or {}) do
-                    if a.spell==28786 then stacks=math.max(stacks,a.stacks or 1) end
+                local target,main,tank,primary,ended,residual,exposure,stacks,burst
+                local function observe_patients()
+                    target=lowest_friend();main=unit(c.main_guid)
+                    tank=main and main.alive and main or unit(c.off_guid)
+                    primary=tank and tank.alive and tank.guid or (target and target.guid)
+                    ended=s.locust and s.locust.ended_ms
+                    residual=type(ended)=="number" and ended<=now() and now()-ended<=6000
+                    exposure=main and units.has_aura(c.main_guid,28786)==true
+                    stacks=0
+                    for _,a in ipairs(main and units.auras(c.main_guid) or {}) do
+                        if a.spell==28786 then stacks=math.max(stacks,a.stacks or 1) end
+                    end
+                    burst=main and main.alive and (swarm or exposure or residual) and
+                        type(main.distance)=="number" and main.distance<=38
+                    if burst and (not target or target.guid==c.main_guid or
+                            fraction(target)>=.25 or fraction(main)<=.45) then target=main end
+                    h.burst={active=burst==true,observed_ms=now(),residual=residual==true,stacks=stacks,
+                        selected=target and target.guid,source="native Swarm state/aura; six-second post-phase healing allowance"}
                 end
-                local burst=main and main.alive and (swarm or exposure or residual) and
-                    type(main.distance)=="number" and main.distance<=38
-                if burst and (not target or target.guid==c.main_guid or
-                        fraction(target)>=.25 or fraction(main)<=.45) then target=main end
-                h.burst={active=burst==true,observed_ms=now(),residual=residual==true,stacks=stacks,
-                    selected=target and target.guid,source="native Swarm state/aura; six-second post-phase healing allowance"}
+                observe_patients()
                 local function known(name)
                     local spell=spells.find(name)
                     h.capabilities[name]={known=spell~=nil,id=spell and spell.id,observed_ms=now()}
@@ -1969,60 +2038,71 @@ task.spawn("concurrency_probe",function()
                         if not value or (value.seconds_left and value.seconds_left<seconds) then return cast(name,guid) end
                         return false
                     end
-                    local f=fraction(target)
                     if tank and tank.alive and tank.distance>36 and not swarm and not (post_main and tank.guid==c.main_guid) then
+                        local previous_target=target.guid
                         local approach=act.approach{unit=tank.guid,range=32,timeout=4}
                         if not approach.ok then record({at_ms=now(),op="healer_follow",outcome=approach}) end
+                        -- A blocking follow can outlive the patient, their injury,
+                        -- or the current tank. Reuse the same triage policy on new
+                        -- snapshots even when the movement itself was refused.
+                        observe_patients();power=me.power()
+                        h.follow_reassessment={observed_ms=now(),previous_target=previous_target,
+                            selected=target and target.guid,tank=tank and tank.guid,
+                            health=target and target.health,power=power,
+                            source="fresh client observations after approach; not native cast acceptance"}
                     end
-                    if burst and target.guid==c.main_guid then
-                        -- Predictable tank bursts outrank maintenance buffs and
-                        -- mana utility; all casts retain the existing native
-                        -- readiness, range, LOS and movement restrictions.
-                        if class=="priest" then
-                            if f<.50 then cast("Guardian Spirit",primary) end
-                            if f<.50 then cast("Flash Heal",primary)
-                            elseif f<.98 or stacks>=5 then cast("Greater Heal",primary)
-                            else refresh("Renew",primary,2) end
-                        elseif class=="paladin" then
-                            if f<.20 and cast("Lay on Hands",primary) then
-                            elseif f<.60 and cast("Holy Shock",primary) then
-                            elseif f<.98 or stacks>=5 then cast("Holy Light",primary) end
-                        elseif class=="druid" then
-                            if f<.60 and (aura(primary,"Rejuvenation") or aura(primary,"Regrowth")) and cast("Swiftmend",primary) then
-                            elseif f<.98 or stacks>=5 then cast("Nourish",primary)
-                            else refresh("Rejuvenation",primary,2) end
-                        end
-                    elseif class=="priest" then
-                        if power.current<power.max*.60 and not burst then cast("Shadowfiend",c.boss) end
-                        if fraction(tank)<.30 then cast("Guardian Spirit",primary) end
-                        if not refresh("Renew",primary,2) then
-                            if f<.65 and not units.has_aura(target.guid,6788) and not aura(target.guid,"Power Word: Shield") then
-                                cast("Power Word: Shield",target.guid)
-                            elseif not refresh("Prayer of Mending",primary,1) then
-                                if f<.45 then cast("Flash Heal",target.guid)
-                                elseif f<.90 then cast("Greater Heal",target.guid)
+                    if target then
+                        local f=fraction(target)
+                        if burst and target.guid==c.main_guid then
+                            -- Predictable tank bursts outrank maintenance buffs and
+                            -- mana utility; all casts retain the existing native
+                            -- readiness, range, LOS and movement restrictions.
+                            if class=="priest" then
+                                if f<.50 then cast("Guardian Spirit",primary) end
+                                if f<.50 then cast("Flash Heal",primary)
+                                elseif f<.98 or stacks>=5 then cast("Greater Heal",primary)
+                                else refresh("Renew",primary,2) end
+                            elseif class=="paladin" then
+                                if f<.20 and cast("Lay on Hands",primary) then
+                                elseif f<.60 and cast("Holy Shock",primary) then
+                                elseif f<.98 or stacks>=5 then cast("Holy Light",primary) end
+                            elseif class=="druid" then
+                                if f<.60 and (aura(primary,"Rejuvenation") or aura(primary,"Regrowth")) and cast("Swiftmend",primary) then
+                                elseif f<.98 or stacks>=5 then cast("Nourish",primary)
+                                else refresh("Rejuvenation",primary,2) end
+                            end
+                        elseif class=="priest" then
+                            if power.current<power.max*.60 and not burst then cast("Shadowfiend",c.boss) end
+                            if fraction(tank)<.30 then cast("Guardian Spirit",primary) end
+                            if not refresh("Renew",primary,2) then
+                                if f<.65 and not units.has_aura(target.guid,6788) and not aura(target.guid,"Power Word: Shield") then
+                                    cast("Power Word: Shield",target.guid)
+                                elseif not refresh("Prayer of Mending",primary,1) then
+                                    if f<.45 then cast("Flash Heal",target.guid)
+                                    elseif f<.90 then cast("Greater Heal",target.guid)
+                                    end
                                 end
                             end
-                        end
-                    elseif class=="paladin" then
-                        if power.current<power.max*.7 then cast("Divine Illumination",me_guid,true) end
-                        local safe_plea=power.current<power.max*.60 and not swarm and not exposure and not residual and main and main.alive and fraction(main)>.85 and
-                            ((s.locust.cycles or 0)==0 and now()-s.started_ms<50000 or
-                             s.locust.complete==true and type(ended)=="number" and now()>=ended+6000 and now()<=ended+45000)
-                        if power.current<power.max*.60 and safe_plea then cast("Divine Plea",me_guid,true) end
-                        if not refresh("Beacon of Light",primary,5) then
-                            if f<.25 then cast("Lay on Hands",target.guid) end
-                            if f<.60 and cast("Holy Shock",target.guid) then
-                            elseif f<.65 or (swarm and target.guid==primary and f<.95) then cast("Holy Light",target.guid)
-                            elseif f<.9 then cast("Flash of Light",target.guid)
+                        elseif class=="paladin" then
+                            if power.current<power.max*.7 then cast("Divine Illumination",me_guid,true) end
+                            local safe_plea=power.current<power.max*.60 and not swarm and not exposure and not residual and main and main.alive and fraction(main)>.85 and
+                                ((s.locust.cycles or 0)==0 and now()-s.started_ms<50000 or
+                                 s.locust.complete==true and type(ended)=="number" and now()>=ended+6000 and now()<=ended+45000)
+                            if power.current<power.max*.60 and safe_plea then cast("Divine Plea",me_guid,true) end
+                            if not refresh("Beacon of Light",primary,5) then
+                                if f<.25 then cast("Lay on Hands",target.guid) end
+                                if f<.60 and cast("Holy Shock",target.guid) then
+                                elseif f<.65 or (swarm and target.guid==primary and f<.95) then cast("Holy Light",target.guid)
+                                elseif f<.9 then cast("Flash of Light",target.guid)
+                                end
                             end
-                        end
-                    elseif class=="druid" then
-                        if not refresh("Rejuvenation",primary,2) and not (fraction(tank)<.85 and refresh("Regrowth",primary,3)) then
-                            local bloom=aura(primary,"Lifebloom",true)
-                            if not bloom or ((swarm or fraction(tank)<.7) and (bloom.stacks or 1)<3) then cast("Lifebloom",primary)
-                            elseif f<.40 and (aura(target.guid,"Rejuvenation") or aura(target.guid,"Regrowth")) and cast("Swiftmend",target.guid) then
-                            elseif f<.90 then cast("Nourish",target.guid)
+                        elseif class=="druid" then
+                            if not refresh("Rejuvenation",primary,2) and not (fraction(tank)<.85 and refresh("Regrowth",primary,3)) then
+                                local bloom=aura(primary,"Lifebloom",true)
+                                if not bloom or ((swarm or fraction(tank)<.7) and (bloom.stacks or 1)<3) then cast("Lifebloom",primary)
+                                elseif f<.40 and (aura(target.guid,"Rejuvenation") or aura(target.guid,"Regrowth")) and cast("Swiftmend",target.guid) then
+                                elseif f<.90 then cast("Nourish",target.guid)
+                                end
                             end
                         end
                     end
@@ -2049,6 +2129,8 @@ task.spawn("concurrency_probe",function()
                     -- suppress an otherwise usable boss cast from the platform.
                     target=c.boss
                 end
+                local pet_target
+                target,pet_target=hunter_target(target,guards,scarabs)
                 local nearby_scarabs=0
                 for _,scarab in ipairs(scarabs) do if scarab.distance<=8 then nearby_scarabs=nearby_scarabs+1 end end
                 local cluster=0
@@ -2109,7 +2191,7 @@ task.spawn("concurrency_probe",function()
                         if melee and u.distance>melee_range and not guard_tank and not (swarm and c.swarm_anchor) then
                             local result=act.approach{unit=target,range=target==c.boss and (c.melee_approach or 10) or 3.5,timeout=4}
                             if not result.ok then record({at_ms=now(),op="act.approach",outcome=result}) end
-                        elseif not melee and u.distance<9 then
+                        elseif not melee and u.distance<ranged_clearance then
                             if c.stationary and c.arena_center then stationary_anchor(boss)
                             else
                                 local p=me.position(); local dx,dy=p.x-u.x,p.y-u.y; local length=math.max(1,math.sqrt(dx*dx+dy*dy))
@@ -2184,29 +2266,55 @@ task.spawn("concurrency_probe",function()
                             end
                             if power.current<power.max*.25 and own_hp>.6 then cast("Life Tap",me_guid) end
                         elseif class=="hunter" then
-                            maintain_pet(target)
+                            maintain_pet(pet_target or target)
+                            local base_cast=cast
+                            local range_refused=false
+                            local function cast(name,guid,instant)
+                                if guid~=me_guid and range_refused then return false end
+                                local acknowledged,reason=base_cast(name,guid,instant,nil,nil,guid~=me_guid and ranged_clearance or nil)
+                                if guid~=me_guid and reason=="too_close" then range_refused=true end
+                                return acknowledged,reason
+                            end
+                            local function refresh(name,guid,seconds)
+                                local value=aura(guid,name,true)
+                                if not value or (value.seconds_left and value.seconds_left<seconds) then return cast(name,guid) end
+                                return false
+                            end
                             local viper=aura(me_guid,"Aspect of the Viper",true)
                             if power.current<power.max*.20 and not viper then cast("Aspect of the Viper",me_guid)
                             elseif power.current>power.max*.60 and viper then cast("Aspect of the Dragonhawk",me_guid) end
-                            if auto_requested==target and last_auto~=target then
-                                for _,event in ipairs(combat.log(auto_requested_ms)) do
-                                    if event.spell==75 and event.src and event.src.guid==me_guid and event.dst and event.dst.guid==target then
-                                        last_auto=target; s.auto_shot={target=target,confirmed=true,source="native combat log"}; break
+                            local ready,observed,distance=range_clear(target,ranged_clearance,"Auto Shot")
+                            if not ready then
+                                if last_auto or auto_requested then spells.stop_auto_repeat() end
+                                last_auto,auto_requested,auto_requested_ms=nil,nil,nil
+                                s.hunter_range_hold={target=target,pet=pet_target or target,distance=distance,observed_ms=now()}
+                                if observed and observed.alive and cluster>=3 and not pack_warning() then cast_area("Volley",scarabs[1]) end
+                            else
+                                s.hunter_range_hold=nil
+                                if auto_requested==target and last_auto~=target then
+                                    for _,event in ipairs(combat.log(auto_requested_ms)) do
+                                        if event.spell==75 and event.src and event.src.guid==me_guid and event.dst and event.dst.guid==target then
+                                            last_auto=target; s.auto_shot={target=target,confirmed=true,source="native combat log"}; break
+                                        end
                                     end
                                 end
-                            end
-                            if last_auto~=target and (auto_requested~=target or now()-auto_requested_ms>8000) then
-                                auto_requested,auto_requested_ms=target,now()
-                                local result=await(spells.cast(75,target),.1)
-                                record({at_ms=now(),op="auto_shot",outcome=result})
-                                if result.ok then last_auto=target; s.auto_shot={target=target,confirmed=true,source="server cast outcome"}
-                                else s.auto_shot={target=target,confirmed=false,source="request pending or refused",outcome=result} end
-                            end
-                            cast("Rapid Fire",me_guid,true)
-                            if execute_target(target,u) then
-                            elseif cluster>=3 and not pack_warning() and cast_area("Volley",scarabs[1]) then
-                            elseif not refresh("Serpent Sting",target,2) then
-                                if not cast("Chimera Shot",target) and not cast("Aimed Shot",target) and not cast("Arcane Shot",target) then cast("Steady Shot",target) end
+                                if last_auto~=target and (auto_requested~=target or now()-auto_requested_ms>8000) and
+                                        range_clear(target,ranged_clearance,"Auto Shot") then
+                                    auto_requested,auto_requested_ms=target,now()
+                                    local result=await(spells.cast(75,target),.1)
+                                    record({at_ms=now(),op="auto_shot",outcome=result})
+                                    if result.ok then last_auto=target; s.auto_shot={target=target,confirmed=true,source="server cast outcome"}
+                                    else
+                                        s.auto_shot={target=target,confirmed=false,source="request pending or refused",outcome=result}
+                                        if result.error and result.error.code=="too_close" then range_refused=true end
+                                    end
+                                end
+                                if not range_refused then cast("Rapid Fire",me_guid,true) end
+                                if execute_target(target,observed,cast) then
+                                elseif cluster>=3 and not pack_warning() and cast_area("Volley",scarabs[1]) then
+                                elseif not refresh("Serpent Sting",target,2) then
+                                    if not cast("Chimera Shot",target) and not cast("Aimed Shot",target) and not cast("Arcane Shot",target) then cast("Steady Shot",target) end
+                                end
                             end
                         elseif class=="shaman" then
                             if power.current<power.max*.60 then cast("Thunderstorm",me_guid) end
