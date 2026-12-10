@@ -260,6 +260,12 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
     prefix='local control=(function()\n'+control+'\nend)(); '
     owner=uuid.uuid4().hex
     quoted_owner=lua_value(owner)
+    quoted_version=lua_value(hashlib.sha256(control.encode("utf-8")).hexdigest())
+    # Match the Go backend's phase-owned cache. Only a successful claim can
+    # install it; cleanup remains self-contained when start or its reply is lost.
+    cached='local cache=raid_prepare_go_control;'+\
+        "if type(cache)~='table' or cache.owner~="+quoted_owner+" or cache.version~="+quoted_version+\
+        " or type(cache.control)~='table' or type(cache.control.sample)~='function' then error('preparation helper cache unavailable') end;"
     names=[a["Char"] for a in raid.actors if a["Char"] in configs]
     trace=PhaseTrace(owner,label,game_seconds,names)
     ids,starts,states={},{},{}
@@ -270,6 +276,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
     phase_wall=time.monotonic()
     scheduling={"rpc_calls":dict.fromkeys(("start","sample","stop"),0),
         "rpc_wall_seconds":dict.fromkeys(("start","sample","stop"),0.0),
+        "lua_request_code_bytes":dict.fromkeys(("start","sample","stop"),0),
         "poll_rounds":0,"completed_actor_poll_skips":0,"final_rechecks":0,
         "task_done_observed_game_ms":{},
         "completion_policy":"pending tasks, then fresh full-group verification"}
@@ -323,6 +330,12 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
             first.preparation_rpc_errors=rows
             raise first
 
+    def evaluate(name,action,code):
+        size=len(code.encode("utf-8"))
+        with lock:
+            scheduling["lua_request_code_bytes"][action]+=size
+        return raid.lua(name,code)
+
     def start(name):
         nonlocal window
         with lock:
@@ -330,9 +343,10 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
             # actor belongs in cleanup, including invalid or missing replies.
             attempted.add(name)
             deadline=window.wall_deadline if window is not None else time.monotonic()+15
-        code=prefix+'return control.start('+quoted_owner+','+lua_value(configs[name])+',function()\n'+script+'\nend)'
+        code=prefix+'local result=control.start('+quoted_owner+','+lua_value(configs[name])+',function()\n'+script+'\nend);\n'+\
+            'raid_prepare_go_control={owner='+quoted_owner+',version='+quoted_version+',control=control};return result'
         with lab.deadline_scope(deadline):
-            started=raid.lua(name,code)
+            started=evaluate(name,"start",code)
         with lock: trace.record(name,"start",response=started)
         if not isinstance(started,dict):
             raise RuntimeError(f"{label}: preparation start was not acknowledged for {name}")
@@ -356,7 +370,7 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
 
     def observe(selected):
         def sample(name):
-            value=raid.lua(name,prefix+'return control.sample('+quoted_owner+')')
+            value=evaluate(name,"sample",cached+'return cache.control.sample('+quoted_owner+')')
             with lock: trace.record(name,"sample",response=value)
             return value
         with lab.deadline_scope(window.wall_deadline):
@@ -383,7 +397,9 @@ def prepare_phase(raid,configs,directory,label,game_seconds=180,driver="raid_pre
 
     def stop(name):
         with lab.deadline_scope(time.monotonic()+12):
-            acknowledged=raid.lua(name,prefix+'return control.stop('+quoted_owner+')')
+            code=prefix+'local result=control.stop('+quoted_owner+');local cache=raid_prepare_go_control;'+\
+                "if result.stopped and type(cache)=='table' and cache.owner=="+quoted_owner+' then raid_prepare_go_control=nil end;return result'
+            acknowledged=evaluate(name,"stop",code)
         with lock: trace.record(name,"stop",response=acknowledged)
         if not isinstance(acknowledged,dict) or acknowledged.get("owner")!=owner or acknowledged.get("stopped") is not True:
             raise RuntimeError("Preparation task stop was not acknowledged: "+repr(acknowledged))

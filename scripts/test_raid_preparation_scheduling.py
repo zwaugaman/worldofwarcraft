@@ -15,7 +15,7 @@ from raid_tactics import prepare_phase
 
 
 def operation(code):
-    return re.search(r'return control\.(start|sample|stop)\("([a-z0-9]+)"', code).groups()
+    return re.search(r'\bcontrol\.(start|sample|stop)\("([a-z0-9]+)"', code).groups()
 
 
 def offline_raid(count=2):

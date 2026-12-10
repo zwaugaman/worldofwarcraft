@@ -57,6 +57,14 @@ The game-time ceiling, real-time watchdog and exact owner tokens retain their
 roles. Progress determines when the phase advances; ceilings contain hangs.
 The scheduler adds no boss-specific distance, item or spell exceptions.
 
+The Python coordinator now shares the Go backend's phase-owned helper cache.
+A successful start installs the unchanged ownership helper with its owner token
+and source hash; subsequent samples send a short checked lookup. Cleanup always
+includes the full helper, so a lost start reply or missing cache cannot remove
+its ability to retire the token and stop only captured tasks. Missing/changed
+caches fail explicitly; a foreign claim/cache is preserved. Driver replies,
+readiness rules, polling, budgets and RPC mutation retry behavior stay the same.
+
 ## Measure the pauses
 
 New `*-cleanup.json` receipts record an explicit phase outcome, the original
@@ -64,6 +72,12 @@ phase failure, separate cleanup errors, RPC counts and wall cost, skipped polls,
 final rechecks and observed task completion timestamps. A successful cleanup can
 accompany a failed phase. Completion timestamps include observation delay and
 must not be described as native cast completion times.
+
+New Python receipts also retain `scheduling.lua_request_code_bytes` by start,
+sample and stop. The pacing report exposes these counts when available and
+keeps historical/invalid counts unknown. They count UTF-8 Lua code prepared for
+attempted evaluations, including requests whose preflight or transport fails;
+they are not transmitted HTTP-byte counts or proof that a request executed.
 
 Read either new or historical receipts with:
 
@@ -99,6 +113,49 @@ raid survival or encounter acceptance. Regression tests also exercise lost
 replies, interrupted cleanup, changed ownership, task progress and joined
 workers. Existing live processes retain their loaded controller; normal owned
 adoption and a native run are needed to measure the viewing experience.
+
+## Cached Python request comparison
+
+Comparisons against commit `12974cf` use the actual production Python request
+construction and current Lua driver sources with emulated replies. One actor
+requires six observations; all other actors complete on the first observation.
+All eight profiles retain their completed outcomes and 44/164 RPC counts.
+Profiles use empty configs and one fixed owner token; real config sizes and
+poll counts can change the proportions.
+
+| Driver | Actors | Before code bytes | Cached code bytes | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Build/buff/rest | 10 | 301,624 | 211,862 | 29.76% |
+| Build/buff/rest | 40 | 1,155,124 | 842,792 | 27.04% |
+| Pet preparation | 10 | 270,394 | 180,632 | 33.20% |
+| Pet preparation | 40 | 1,030,204 | 717,872 | 30.32% |
+| Entrance clearing | 10 | 193,714 | 103,952 | 46.34% |
+| Entrance clearing | 40 | 723,484 | 411,152 | 43.17% |
+| Consumables | 10 | 210,984 | 121,222 | 42.54% |
+| Consumables | 40 | 792,564 | 480,232 | 39.41% |
+
+The corresponding request-code fixture is captured by production Python and
+executed in the real SDK Lua engine. It covers completion, a lost start reply,
+partial builders, missing/changed/foreign caches, foreign claims and late starts.
+Python-generated and Go-generated protocol calls also interoperate for the same
+owner and helper source. This tests protocol compatibility, without handing a
+running actor between controllers. Full driver evidence remains in samples.
+
+`BenchmarkPythonCachedLuaSampling` measures just SDK Lua evaluation against one
+owned fixture task, with no ticks, HTTP or realm. On this host, three single-CPU
+100 ms samples had median times of 524,540 ns uncached and 69,993 ns cached;
+allocations fell from 3,147 to 405 per sample. This is local evaluation cost,
+not network latency, native cast timing or a measured faster raid clear.
+
+```powershell
+./var/local/tools/go/bin/go.exe test ./internal/raidphase -run '^TestProductionPythonCachedLua$' -v
+./var/local/tools/go/bin/go.exe test ./internal/raidphase -run '^$' -bench '^BenchmarkPythonCachedLuaSampling$' -benchtime=100ms -count=3 -cpu=1
+python -X utf8 -m unittest discover -s scripts -p 'test_raid_preparation_cache.py'
+```
+
+New controller invocations use the Python change. An already loaded controller
+needs its owner's verified quiet checkpoint and replacement; the world remains
+running. This work adopted no running actor or controller.
 
 ## Go migration and replay
 

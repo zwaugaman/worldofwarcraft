@@ -12,7 +12,7 @@ from raid_tactics import prepare_phase
 
 
 def operation(code):
-    match = re.search(r'return control\.(start|sample|stop)\("([a-z0-9]+)"', code)
+    match = re.search(r'\bcontrol\.(start|sample|stop)\("([a-z0-9]+)"', code)
     return match.groups()
 
 

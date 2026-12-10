@@ -22,6 +22,7 @@ class PacingTests(unittest.TestCase):
         row = preparation_pacing(self.root)["phases"][0]
         self.assertIsNone(row["outcome"])
         self.assertIsNone(row["rpc_calls"])
+        self.assertIsNone(row["lua_request_code_bytes"])
         self.assertIsNone(row["cleanup_wall_seconds"])
         self.assertIsNone(row["last_observed_done_actor"])
         self.assertEqual(row["phase_game_seconds"], 400)
@@ -31,6 +32,7 @@ class PacingTests(unittest.TestCase):
         self.write("buffs-cleanup.json", {"phase": "buffs", "outcome": "failed", "errors": [],
             "phase_failure": {"error_type": "TimeoutError", "error": "lost reply"},
             "scheduling": {"rpc_calls": {"start": 2, "sample": 6, "stop": 2},
+                "lua_request_code_bytes": {"start": 200, "sample": 60, "stop": 100},
                 "actor_start_game_ms": {"Tank": 1000, "Healer": 1000},
                 "task_done_observed_game_ms": {"Tank": 2000, "Healer": 9000},
                 "cleanup_wall_seconds": 1, "total_wall_seconds": 5}})
@@ -41,6 +43,14 @@ class PacingTests(unittest.TestCase):
         self.assertEqual(row["last_observed_done_actor"], "Healer")
         self.assertEqual(row["last_observed_done_after_game_seconds"], 8)
         self.assertEqual(sum(row["rpc_calls"].values()), 10)
+        self.assertEqual(sum(row["lua_request_code_bytes"].values()), 360)
+
+    def test_partial_or_invalid_code_byte_counts_stay_unknown(self):
+        for value in ({"start": 100}, {"start": True, "sample": 1, "stop": 1},
+                      {"start": -1, "sample": 1, "stop": 1}, {"start": 1.5, "sample": 1, "stop": 1}):
+            with self.subTest(measurement=value):
+                self.write("bytes-cleanup.json", {"phase": "rest", "scheduling": {"lua_request_code_bytes": value}})
+                self.assertIsNone(preparation_pacing(self.root)["phases"][0]["lua_request_code_bytes"])
 
     def test_malformed_receipt_does_not_hide_other_receipts(self):
         (self.root / "broken-cleanup.json").write_text("{", encoding="utf-8")

@@ -73,6 +73,16 @@ never ran, its reply was lost or the cache disappeared. Failed foreign starts
 do not overwrite another owner's cache; cleanup clears only its own cache after
 an acknowledged stop. The underlying task claim remains authoritative.
 
+Python's default `prepare_phase` now uses this same cache framing. A compact
+fixture is captured from production Python requests, checked for drift by Python
+tests and executed directly in the SDK Lua engine. Ten scenarios cover normal
+sampling, lost starts, partial builders, cache/ownership failures, late starts
+and protocol calls in both Python/Go directions with identical helper source.
+This does not automatically migrate or share an actor between live controllers.
+Python receipts retain full driver replies and per-operation UTF-8 request-code
+byte counts. See [the Python measurements](raid-harness-reliability.md#cached-python-request-comparison)
+for production-source request sizes and the isolated Lua evaluation benchmark.
+
 Direct Lua-engine checks cover complete phases, partial builder failures,
 missing/changed caches, lost replies, foreign owners and late queued starts.
 RPC checks use small wire fixtures and the real in-process handler for dispatch

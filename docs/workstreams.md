@@ -111,6 +111,15 @@ the client's lifetime. `azphase verify` exposes the same read-only check without
 contacting RPC or adopting a controller. Test-process/listener checks establish
 the OS boundary; native raid pacing and live adoption remain separate evidence.
 
+Default Python preparation now uses the same phase-owned helper cache as Go.
+Eight production-source request profiles preserve 44/164 RPC counts while
+reducing prepared Lua code bytes by 27–46%. New receipts and the pacing report
+retain those byte counts. Captured Python requests execute in the real SDK Lua
+engine, including failure cleanup and Python/Go protocol compatibility. A local
+sampling benchmark shows lower evaluation/allocation cost; native clear-speed
+and survival gains remain unmeasured. Existing controller owners adopt at their
+quiet checkpoints, keeping worlds running.
+
 ## Gameplay learning from retained runs
 
 Recorded gameplay lessons and the v26 raid policy are documented in
