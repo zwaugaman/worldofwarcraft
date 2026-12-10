@@ -99,7 +99,11 @@ bounded and drained actor workers, independent cleanup and read-only replay of
 Python's new control-protocol traces. Eight shared failure/progress profiles
 exercise both implementations. The live transport remains Python; see
 [Go preparation and trace replay](go-preparation.md) for the measured scope and
-the explicit process/realm verification boundary before live adoption.
+the explicit process/realm verification boundary before live adoption. The
+next slice adds a Go Lua backend and bounded RPC client with mandatory verifier
+callbacks. Its phase-owned helper cache reduces request code bytes by 45–48%
+in offline 10/40-actor fixtures while preserving RPC counts and cleanup. Python
+remains the default live coordinator; no running actor is adopted by this work.
 
 ## Gameplay learning from retained runs
 

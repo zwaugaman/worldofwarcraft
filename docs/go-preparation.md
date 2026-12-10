@@ -1,16 +1,17 @@
 # Go preparation engine and trace replay
 
 The Go engine in `internal/raidphase` runs the start, observe and cleanup
-protocol behind a `Backend` interface. It does not choose realms, discover
-listeners, start SDK processes or contain combat strategy. Python remains the
-live coordinator and retains its process-identity, realm-routing and evidence
-boundaries. Existing Lua preparation drivers and their ownership helper are
-unchanged.
+protocol behind a `Backend` interface. Its Lua backend and RPC client can run
+the existing drivers on an explicitly verified endpoint. They do not choose
+realms, discover listeners, start SDK processes or contain combat strategy.
+Python remains the default live coordinator and retains its process-identity,
+realm-routing and evidence boundaries. Existing Lua preparation drivers and
+their ownership helper are unchanged.
 
-This is the first migration slice. Python now captures bounded control-protocol
-traces in preparation cleanup receipts; the Go engine can replay those replies
-before a live transport is migrated. There is no second controller attached to
-an actor and no automatic backend switch.
+Python captures bounded control-protocol traces in preparation cleanup receipts;
+the Go engine can replay those replies before live routing is migrated. The Go
+backend is a candidate for explicit integration, with no automatic backend
+switch or second controller attached to an actor.
 
 ## Engine contract
 
@@ -30,13 +31,54 @@ an actor and no automatic backend switch.
 
 Transport implementations must honor contexts, route immutable actor identities,
 and verify process/listener ownership before sending requests. The engine's
-owner-token checks do not replace those transport checks. Driver state is a
-control-protocol projection; Python continues retaining complete live replies.
+owner-token checks do not replace those transport checks. The engine validates
+a control-protocol projection; `LuaBackend` also retains the complete original
+sample in `Sample.Raw`, including inventory and other driver evidence. Replay
+traces continue containing only their bounded projection.
 
 Tests use direct backends, Go `testing/synctest` and real SDK Lua engines stepped
 explicitly with `CallTick`. The production `raid_prepare_control.lua` is tested
 for completion, token retirement, a lost reply after actual evaluation, and
 preservation of an existing foreign task. No realm or SDK daemon is required.
+
+## Lua backend and verified RPC
+
+`NewLuaBackend` captures a helper source and an explicit map of actor names to
+`LuaActor{Driver, Config}`. Configs are JSON objects, converted to Lua tables
+without requiring a JSON library in the engine. String encoding preserves
+UTF-8, control characters and quotes using Lua 5.1 decimal byte escapes. Unknown
+actors, empty owners and invalid configs are refused before evaluation.
+
+Pass an `Evaluate` function that preserves routing and verification, or use
+`RPC.Evaluate` from `NewRPC(endpoint, verifyPinnedSDK, transport)`. The RPC
+constructor requires a verifier and a numeric loopback HTTP `/rpc` URL with an
+explicit port. The verifier must check the chosen realm's recorded process
+identity and native TCP listener ownership within the supplied context. It runs
+before a request and again before accepting a reply. This callback is a required
+integration boundary, not a native verifier implemented by the Go package.
+
+The default HTTP transport uses no proxy. Redirects and application retries are
+disabled; a lost mutation reply remains a failure requiring token-owned cleanup.
+Request and response bodies are bounded at 8 MiB, and each RPC has a 15-second
+ceiling with any shorter caller deadline preserved. Replies must contain one
+JSON-RPC 2.0 document with the matching string request ID and exactly one result
+or error. Lua errors and asynchronous `script_errors` remain failures.
+
+A successful start installs one actor-local helper cache, marked with its owner
+and helper source hash. Samples send a short lookup and ownership/version check
+instead of the whole helper. Missing or changed caches fail closed. Stop always
+includes the complete helper, so cleanup can retire an owner even when start
+never ran, its reply was lost or the cache disappeared. Failed foreign starts
+do not overwrite another owner's cache; cleanup clears only its own cache after
+an acknowledged stop. The underlying task claim remains authoritative.
+
+Direct Lua-engine checks cover complete phases, partial builder failures,
+missing/changed caches, lost replies, foreign owners and late queued starts.
+RPC checks use small wire fixtures and the real in-process handler for dispatch
+refusals; the local engine-backed-handler integration witness also covers
+completion, lost replies and asynchronous task errors. These are SDK glue checks,
+not native gameplay evidence. Default Python routing is unchanged, and no live
+realm or another owner's controller is needed for these checks.
 
 ## Replay a preparation receipt
 
@@ -78,11 +120,27 @@ clock individually. Replay can therefore identify observations that Python's
 aggregate checks previously accepted. Resolve any such difference before live
 backend adoption.
 
+Real Lua engines also run the 10/40-actor completion fixtures through the new
+backend, with one actor requiring six observations. The cache reduces Lua code
+bytes submitted to the evaluator, compared with the prior uncached-helper
+protocol using those same fixture drivers:
+
+| Actors | RPCs | Uncached code bytes | Cached code bytes | Reduction |
+| --- | --- | --- | --- | --- |
+| 10 | 44 | 189,551 | 98,865 | 47.84% |
+| 40 | 164 | 707,051 | 391,275 | 44.66% |
+
+These count start, sample and stop scripts, rather than HTTP bytes or production
+driver sizes. They establish smaller candidate payloads, not native clear speed,
+fewer wipes or a measured runtime improvement. Reproduce with
+`go test ./internal/raidphase -run '^TestLuaBackendSharedProfilePayload$' -v`.
+
 ```powershell
 ./var/local/tools/go/bin/go.exe test ./internal/raidphase ./cmd/azphase -count=1
 python -X utf8 -m unittest discover -s scripts -p 'test_raid_phase_trace.py'
 ```
 
-The Windows source check includes the new package and command. A later Go
-transport must preserve the existing process/realm checks and prove parity at
-the SDK boundary. Native pacing and survival claims still require an owned run.
+The Windows source check includes the package and command. Live Go adoption
+still needs integration of the existing native process/realm verifier and an
+explicit owner-controlled handoff. Native pacing and survival claims require
+an owned run.

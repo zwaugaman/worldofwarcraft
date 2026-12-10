@@ -109,3 +109,11 @@ actor profiles retain the same RPC counts, while real Lua-engine tests exercise
 the existing preparation claim and retirement helper. See
 [Go preparation and trace replay](go-preparation.md) for commands, cancellation
 contracts, unsupported historical evidence and the remaining adoption boundary.
+
+The candidate Go Lua backend caches the unchanged preparation helper after a
+successful owner-token start. Samples send short ownership/version checks;
+cleanup retains the full helper for lost starts and missing caches. In real Lua
+engine fixtures this cuts request code bytes by 45–48% across 10/40 actors with
+the same 44/164 RPCs. The RPC adapter requires process/listener verifier callbacks,
+refuses redirects and never automatically retries mutations. Default Python
+routing stays in place; these checks do not establish native raid improvement.

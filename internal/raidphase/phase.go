@@ -53,6 +53,9 @@ type Sample struct {
 	TaskID TaskID  `json:"task_id"`
 	At     *GameMS `json:"now_ms"`
 	Speed  float64 `json:"simulation_speed"`
+	// Raw retains the complete driver reply when supplied by a live backend.
+	// Replay traces intentionally contain only the control projection above.
+	Raw json.RawMessage `json:"raw,omitempty"`
 }
 
 type Stop struct {
