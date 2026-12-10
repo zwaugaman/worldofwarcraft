@@ -1,0 +1,681 @@
+{
+  "source": {
+    "report": "var/local/raid-attempts/20261206-205054/report.json",
+    "sha256": "da6e9d055ae280155622c383019ceb797997d4a791e491bc894336ffe46d303c",
+    "actor": "Dunina",
+    "boss": "17379391229720003283"
+  },
+  "qualification": "Exact retained failures and bracketing controller phase samples, not full-fight rates or native phase guarantees. Replay places a synthetic live add at the recorded spell-check distance and explicitly enables the existing anchored-Swarm policy; actor/target poses and absence of nearby AoE targets are synthetic.",
+  "retained_out_of_range": 37,
+  "preceded_by_active_phase_sample": 32,
+  "stable_bracketing_cases": 29,
+  "cases": [
+    {
+      "at_ms": 1796590359878,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 32.88409785293741,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590359269,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590360300,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590361876,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 13.11087060337778,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590361391,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590362518,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590363877,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590363665,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590364803,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590365677,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590364803,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590365941,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590367476,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590367064,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590368180,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590369276,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590368180,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590369479,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590371076,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590370635,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590371710,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590372876,
+      "target": "17379391240071545836",
+      "spell": 48638,
+      "distance_yards": 6.654437897500393,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590371710,
+        "active": true,
+        "cycle": 1
+      },
+      "phase_after": {
+        "game_ms": 1796590373026,
+        "active": true,
+        "cycle": 1
+      }
+    },
+    {
+      "at_ms": 1796590450478,
+      "target": "17379391240071545851",
+      "spell": 48638,
+      "distance_yards": 18.603720573838263,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590449441,
+        "active": true,
+        "cycle": 2
+      },
+      "phase_after": {
+        "game_ms": 1796590451213,
+        "active": true,
+        "cycle": 2
+      }
+    },
+    {
+      "at_ms": 1796590452276,
+      "target": "17379391240071545851",
+      "spell": 48638,
+      "distance_yards": 6.637355295676503,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590451213,
+        "active": true,
+        "cycle": 2
+      },
+      "phase_after": {
+        "game_ms": 1796590452868,
+        "active": true,
+        "cycle": 2
+      }
+    },
+    {
+      "at_ms": 1796590454084,
+      "target": "17379391240071545851",
+      "spell": 48638,
+      "distance_yards": 6.637355295676503,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590452868,
+        "active": true,
+        "cycle": 2
+      },
+      "phase_after": {
+        "game_ms": 1796590454478,
+        "active": true,
+        "cycle": 2
+      }
+    },
+    {
+      "at_ms": 1796590540076,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 29.944972115206063,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590538532,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590540398,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590541876,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 12.181492660086217,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590540398,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590542523,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590543877,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590542523,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590544598,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590545676,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590544598,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590546436,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590547476,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590546436,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590548209,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590549276,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590548209,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590550062,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590551876,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590550062,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590552873,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590553876,
+      "target": "17379391240071545866",
+      "spell": 48638,
+      "distance_yards": 6.43142443124723,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590552873,
+        "active": true,
+        "cycle": 3
+      },
+      "phase_after": {
+        "game_ms": 1796590555383,
+        "active": true,
+        "cycle": 3
+      }
+    },
+    {
+      "at_ms": 1796590629876,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 23.06466474427116,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590629648,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590631761,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590631676,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 10.924099282293005,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590629648,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590631761,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590633676,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 6.8689312592489316,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590631761,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590634217,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590635478,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 6.8689312592489316,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590634217,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590636357,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590637276,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 6.8689312592489316,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590636357,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590638281,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590639076,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 6.8689312592489316,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590638281,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590640334,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590642876,
+      "target": "17379391240071545880",
+      "spell": 48638,
+      "distance_yards": 6.8689312592489316,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590642331,
+        "active": true,
+        "cycle": 4
+      },
+      "phase_after": {
+        "game_ms": 1796590644289,
+        "active": true,
+        "cycle": 4
+      }
+    },
+    {
+      "at_ms": 1796590720276,
+      "target": "17379391240071545897",
+      "spell": 48638,
+      "distance_yards": 29.03523902054999,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590719605,
+        "active": true,
+        "cycle": 5
+      },
+      "phase_after": {
+        "game_ms": 1796590722136,
+        "active": true,
+        "cycle": 5
+      }
+    },
+    {
+      "at_ms": 1796590722276,
+      "target": "17379391240071545897",
+      "spell": 48638,
+      "distance_yards": 9.43465638424989,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590722136,
+        "active": true,
+        "cycle": 5
+      },
+      "phase_after": {
+        "game_ms": 1796590724924,
+        "active": true,
+        "cycle": 5
+      }
+    },
+    {
+      "at_ms": 1796590817676,
+      "target": "17379391240071545897",
+      "spell": 48638,
+      "distance_yards": 23.911743649826125,
+      "outcome": {
+        "ok": false,
+        "error": {
+          "code": "out_of_range",
+          "message": "out_of_range"
+        }
+      },
+      "phase_before": {
+        "game_ms": 1796590817151,
+        "active": true,
+        "cycle": 6
+      },
+      "phase_after": {
+        "game_ms": 1796590821037,
+        "active": true,
+        "cycle": 6
+      }
+    }
+  ]
+}

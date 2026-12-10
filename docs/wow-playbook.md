@@ -124,6 +124,41 @@ identities and failed request fields are retained. This correlation and replay
 establish the cache correction, not a diagnosis of every refusal or a measured
 clear-speed improvement. An attack already in flight can still be refused.
 
+## Match melee actions to an intentional position hold
+
+The V23 clear retains 37 rogue `Sinister Strike` range refusals. Thirty-two have
+an active Swarm in the preceding controller sample. Twenty-nine are bracketed
+by samples from the same active cycle, with recorded spell-check distances
+between 6.43 and 32.88 yards. Samples describe controller observations, not an
+atomic native phase proof. Exact selected failures, bracket timestamps and the
+original report hash are in `scripts/testdata/native_rogue_contact.json`.
+
+The controller already prevents chasing during anchored Swarm, but previously
+continued facing, auto-attacking and trying targeted melee abilities on a
+distant add. V26 now uses its existing melee contact distance consistently:
+
+- Refresh the exact living target's distance before facing, before starting
+  auto-attack and before the targeted rogue rotation during that position hold.
+- Defer targeted attacks and offensive cooldowns while contact is unavailable.
+  Request an auto-attack stop once per held target and cycle; retain its raw
+  request rather than treating it as confirmed success or replaying it.
+- Keep the existing nearby `Fan of Knives` path available. An acknowledged area
+  cast retains the previous follow-up cooldown path.
+- Reopen the attack path when current contact qualifies, or when the phase hold
+  ends. Native readiness and outcomes still decide whether an attack succeeds.
+
+This adds no range threshold, chasing permission, retry delay or permanent
+target exclusion. Ordinary movement, other classes and the separate boss-Swarm
+suppression keep their existing policies. `rogue_contact_hold` records the
+current client observation and stop request.
+
+Twenty-five synthetic cases and all 29 saved-distance replays pass in the real
+SDK Lua engine; the complete controller also compiles there. The captured V25
+policy attempts the out-of-contact attack in every saved replay. The replay's
+cached target pose, anchor configuration and lack of nearby area targets are
+synthetic; the recorded native refusal remains false. These establish the
+decision change, not a native DPS or clear-speed gain.
+
 ## Position for useful uptime
 
 The same retained histories contain 822 `move_limit`, 583 `out_of_range` and

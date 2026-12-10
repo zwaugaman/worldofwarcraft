@@ -96,7 +96,7 @@ not establish a faster native clear or transfer ownership of a running raid.
 
 ## Gameplay learning from retained runs
 
-Recorded gameplay lessons and the v25 raid policy are documented in
+Recorded gameplay lessons and the v26 raid policy are documented in
 [the WoW playbook](wow-playbook.md). The hunter retains pet pressure on a close
 priority add while selecting a usable, already-engaged peer of the same creature
 type for ranged fire. Healers reselect patients and reread health and mana after
@@ -111,6 +111,12 @@ fresh-life controls cover the correction without a permanent GUID exclusion;
 compiled SDK adoption needs the owned client's verified checkpoint and
 replacement, while its world stays running. See the playbook and
 [cached unit observations](unit-observation.md) for evidence and limits.
+
+V26 also makes the rogue's anchored-Swarm attack policy use its existing contact
+distance: defer out-of-contact targeted attacks and cooldowns, retain nearby
+area attacks, and reopen the normal path on fresh contact or phase end. The 29
+saved refusals bracketed by active-cycle samples and 25 synthetic cases
+verify the change in the SDK Lua engine; native performance remains unmeasured.
 
 ## Chat references
 

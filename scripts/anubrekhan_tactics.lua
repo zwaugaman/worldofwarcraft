@@ -1,7 +1,7 @@
 -- Encounter policy for the SDK clients. Native game packets decide every result.
 task.stop("concurrency_probe")
 concurrency_probe_state={armed=true,done=false,actions=0,failures={},blocked={},attempts={},spellbook={},
-    controller={kind="sdk_lua",autonomous=false,name="Anub'Rekhan role tactics v25"},
+    controller={kind="sdk_lua",autonomous=false,name="Anub'Rekhan role tactics v26"},
     suppressed={airborne=0,threat=0,offtank=0},phases={},locust={}}
 task.spawn("concurrency_probe",function()
     local c,s=concurrency_probe_config,concurrency_probe_state
@@ -839,6 +839,27 @@ task.spawn("concurrency_probe",function()
         return false
     end
     -- END verified boss finish policy
+    -- BEGIN anchored rogue contact
+    local function rogue_contact(target,swarm,maximum)
+        if class~="rogue" then return true end
+        if not swarm or not c.swarm_anchor then s.rogue_contact_hold=nil;return true end
+        local observed=unit(target)
+        local distance=observed and observed.distance
+        local known=type(distance)=="number" and distance==distance and distance>=0 and distance<math.huge
+        if observed and observed.guid==target and observed.alive==true and known and distance<=maximum then
+            s.rogue_contact_hold=nil;return true
+        end
+        local previous=s.rogue_contact_hold
+        local cycle=s.locust and s.locust.cycles
+        local same=previous and previous.target==target and previous.cycle==cycle
+        local hold=same and previous or {target=target,cycle=cycle,started_ms=now()}
+        hold.observed_ms=now();hold.distance=known and distance or nil;hold.maximum=maximum
+        hold.source="current client contact observation; anchored Swarm movement remains disabled"
+        s.rogue_contact_hold=hold
+        if not same then hold.stop_request=combat.stop() end
+        return false
+    end
+    -- END anchored rogue contact
     -- BEGIN range-aware hunter targeting
     local function hunter_target(target,guards,scarabs)
         if class~="hunter" or c.role~="DPS" then return target,target end
@@ -2198,9 +2219,12 @@ task.spawn("concurrency_probe",function()
                                 move_to(u.x+dx/length*16,u.y+dy/length*16,c.floor_z)
                             end
                         end
-                        if melee then
-                            await(move.face(target),2); await(combat.attack(target),2)
+                        -- BEGIN melee contact actions
+                        if melee and rogue_contact(target,swarm,melee_range) then
+                            await(move.face(target),2)
+                            if rogue_contact(target,swarm,melee_range) then await(combat.attack(target),2) end
                         end
+                        -- END melee contact actions
                         if class=="warrior" then
                             -- UNIT_FIELD_TARGET also follows random spell focus.
                             -- Only a recent native boss melee on another owned
@@ -2245,11 +2269,16 @@ task.spawn("concurrency_probe",function()
                             end
                         elseif class=="rogue" then
                             local cp=me.combo_points()
-                            if nearby_scarabs>=3 and cast("Fan of Knives",me_guid) then
-                            elseif cp and cp.target==target and cp.points>=4 then
-                                if not aura(me_guid,"Slice and Dice") then cast("Slice and Dice",target) else cast("Eviscerate",target) end
-                            else cast("Sinister Strike",target) end
-                            cast("Blade Flurry",me_guid,true); cast("Adrenaline Rush",me_guid,true)
+                            local area=nearby_scarabs>=3 and cast("Fan of Knives",me_guid)
+                            local contact=rogue_contact(target,swarm,melee_range)
+                            if not area and contact then
+                                if cp and cp.target==target and cp.points>=4 then
+                                    if not aura(me_guid,"Slice and Dice") then cast("Slice and Dice",target) else cast("Eviscerate",target) end
+                                else cast("Sinister Strike",target) end
+                            end
+                            if area or contact then
+                                cast("Blade Flurry",me_guid,true); cast("Adrenaline Rush",me_guid,true)
+                            end
                         elseif class=="mage" then
                             if power.current<power.max*.25 and cast("Evocation",me_guid) then
                             elseif cluster>=3 and cast_area("Blizzard",scarabs[1]) then
